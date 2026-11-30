@@ -68,7 +68,7 @@ def main():
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as error:
         print(f"Retaining publication inbox after error: {error}",file=sys.stderr)
         receipt["failed_notice_indexes"]=["notice collection"]
-    warnings = subprocess.run([sys.executable,str(ROOT/"collectors/warnings.py")],cwd=ROOT,timeout=180)
+    warnings = subprocess.run([sys.executable,str(ROOT/"collectors/operator_warnings.py")],cwd=ROOT,timeout=180)
     receipt["failed_warning_lists"] = ["domain warnings"] if warnings.returncode else []
     if warnings.returncode and previous.get("checked_at"):
         receipt["checked_at"] = previous["checked_at"]
