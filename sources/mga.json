@@ -13,7 +13,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=4f2ce9bc-6584-440c-8643-9314defffd0e&details=1&lang=EN",
       "operator_licence": true
@@ -24,7 +24,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=a78672d4-f566-4daf-adb8-24d0fcc30e7c&details=1&lang=EN",
       "operator_licence": true
@@ -35,7 +35,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=0ec7b461-65ad-4d99-b4de-f740a9e188c7&details=1&lang=EN",
       "operator_licence": true
@@ -46,7 +46,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=9d971e88-8e16-4751-b548-77358f11892e&details=1&lang=EN",
       "operator_licence": true
@@ -57,7 +57,7 @@
       "scope": "B2B - Critical Supply Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=f14d66a9-3f60-40ec-a19e-1f3c53c72473&details=1&lang=EN",
       "operator_licence": false
@@ -68,7 +68,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=f85625a1-7294-4ec6-9f22-9a205c5418df&details=1&lang=EN",
       "operator_licence": true
@@ -79,7 +79,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=18e5ae9e-1e50-44a8-b53c-e7166bc324c9&details=1&lang=EN",
       "operator_licence": true
@@ -90,7 +90,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=3b2eb6e4-d501-494c-9db7-372660d907c4&details=1&lang=EN",
       "operator_licence": true
@@ -101,7 +101,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=5394ea22-0083-4f8a-9815-f7650c8145be&details=1&lang=EN",
       "operator_licence": true
@@ -112,7 +112,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=726b906b-4fe8-4cf9-9294-0a6a8a808d90&details=1&lang=EN",
       "operator_licence": true
@@ -123,7 +123,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=0fd8240e-ac3d-423d-af63-1b1dec8d608a&details=1&lang=EN",
       "operator_licence": true
@@ -134,7 +134,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=0fd8240e-ac3d-423d-af63-1b1dec8d608a&details=1&lang=EN",
       "operator_licence": true
@@ -148,9 +148,9 @@
       "date": "2022-07-05",
       "date_basis": "issued",
       "url": "https://www.mga.org.mt/malta-gaming-authority-grants-national-lottery-licence-to-national-lottery-plc/",
+      "operator_licence": true,
       "status_url": "https://authorisation.mga.org.mt/verification.aspx?company=5ef999a9-cdc8-4c0b-8216-86d5843174d5&details=1&lang=EN",
-      "status_observed_at": "2026-11-27",
-      "operator_licence": true
+      "status_observed_at": "2026-11-30"
     },
     {
       "entity": "NetBet Enterprises Limited",
@@ -158,7 +158,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=c21f61fb-a60a-4b6c-8fde-3f2c6d2eedab&details=1&lang=EN",
       "operator_licence": true
@@ -169,7 +169,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=857d8d4f-71c6-4ea8-bb64-d925044c5b39&details=1&lang=EN",
       "operator_licence": true
@@ -180,7 +180,7 @@
       "scope": "B2B - Critical Supply Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=eb130853-a273-458f-89c4-0e8c4556d29e&details=1&lang=EN",
       "operator_licence": false
@@ -191,7 +191,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=70dabc73-7b15-4350-9248-06e9aecff9cb&details=1&lang=EN",
       "operator_licence": true
@@ -202,7 +202,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=1f03ea1f-18c9-49dc-b74e-7912ed310beb&details=1&lang=EN",
       "operator_licence": true
@@ -213,7 +213,7 @@
       "scope": "B2B - Critical Supply Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=47a747e0-8923-4414-9bb6-0be487aa690f&details=1&lang=EN",
       "operator_licence": false
@@ -224,7 +224,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=c7d2783d-bf5e-4a65-ab4a-cab0e484d127&details=1&lang=EN",
       "operator_licence": true
@@ -235,7 +235,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Surrendered",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=dcaa8168-8b7b-4ab6-9c6e-28d1d2f35766&details=1&lang=EN",
       "operator_licence": true
@@ -246,7 +246,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=dcaa8168-8b7b-4ab6-9c6e-28d1d2f35766&details=1&lang=EN",
       "operator_licence": true
@@ -257,7 +257,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=68341bc6-27d7-4a0c-a142-5e5f5526b206&details=1&lang=EN",
       "operator_licence": true
@@ -268,7 +268,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=ff43afe7-05e6-4e58-92fa-f2bccbd973bc&details=1&lang=EN",
       "operator_licence": true
@@ -279,7 +279,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Licensed",
       "active": true,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=c3524d82-7df6-4497-9174-d3fc80478cce&details=1&lang=EN",
       "operator_licence": true
@@ -290,7 +290,7 @@
       "scope": "B2B - Critical Supply Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=758a5588-7e2d-45e2-9247-bb5b7300e07f&details=1&lang=EN",
       "operator_licence": false
@@ -301,7 +301,7 @@
       "scope": "B2C - Gaming Service Licence",
       "status": "Cancelled",
       "active": false,
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "url": "https://authorisation.mga.org.mt/verification.aspx?company=ba08b59b-19a1-4972-97c9-5a1ed0f1961c&details=1&lang=EN",
       "operator_licence": true
@@ -505,7 +505,7 @@
     "https://authorisation.mga.org.mt/verification.aspx?company=1f03ea1f-18c9-49dc-b74e-7912ed310beb&details=1&lang=EN",
     "https://authorisation.mga.org.mt/verification.aspx?company=0ec7b461-65ad-4d99-b4de-f740a9e188c7&details=1&lang=EN"
   ],
-  "checked_at": "2026-11-27",
+  "checked_at": "2026-11-30",
   "enforcement_reviewed_at": "2026-11-27",
   "issued_decisions": {
     "MGA/B2C/003/2022": {
@@ -513,5 +513,5 @@
       "url": "https://www.mga.org.mt/malta-gaming-authority-grants-national-lottery-licence-to-national-lottery-plc/"
     }
   },
-  "licences_checked_at": "2026-11-27"
+  "licences_checked_at": "2026-11-30"
 }
