@@ -170,7 +170,7 @@ def render(stage, ed):
     schedule = "Register checks are scheduled for Fridays at 09:43 UTC. Each source keeps its own observation date."
     if status.get("failed_sources"):
         retained = ", ".join(regs[k]["name"] for k in status["failed_sources"] if k in regs)
-        schedule += " The "+status["last_attempt"][:10]+" check retained the previous snapshot for "+retained+"."
+        schedule += " The automated check on "+status["last_attempt"][:10]+" could not refresh "+retained+"."
     more = e(schedule)+"</p><p>"+more
     notes = read(ROOT/"config/field-notes.json")
     related = '<p><strong>Related investigation.</strong> '+link("https://coolcode.ca/registrarwatch/","Explore phishing reports by domain registrar")+' to see how a different industry measures reports against portfolio size.</p>'

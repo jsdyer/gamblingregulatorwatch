@@ -5,7 +5,7 @@
   "role": "Federal online gambling enforcement. Australian state and territory authorities issue the wagering licences listed by ACMA.",
   "register_url": "https://www.acma.gov.au/check-if-gambling-operator-legal",
   "enforcement_url": "https://www.acma.gov.au/investigations-online-gambling-providers",
-  "checked_at": "2026-11-27",
+  "checked_at": "2026-11-30",
   "coverage": "The ACMA export lists trading names and their licence holders. Some holders appear under several names, and a listing may describe a telephone-only or inactive service. Current-licence flags require a separate match on the Northern Territory licensing register. The selected domestic BetStop investigations and signed offshore warnings are an illustrative case series. One investigation can cover multiple services or sanctions. Public outcome dates for domestic cases and signed dates for offshore warnings are identified separately. Website-blocking requests concern specified services and are excluded from named-entity case counts. A national enforcement rate would require a matched reporting period and eligible population; this register also excludes unlicensed offshore services investigated by ACMA.",
   "actions_reviewed_at": "2026-11-27",
   "register_export_url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -20,7 +20,7 @@
     {
       "entity": "Alati, Mark",
       "name": "Mark Alati",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -29,7 +29,7 @@
     {
       "entity": "Allbets.com.au Pty Ltd",
       "name": "Allbets",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -38,7 +38,7 @@
     {
       "entity": "Anthony Doughty Partnership",
       "name": "Anthony John Doughty",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -47,7 +47,7 @@
     {
       "entity": "BaggyBet Pty Ltd",
       "name": "BaggyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -56,7 +56,7 @@
     {
       "entity": "BaggyBet Pty Ltd",
       "name": "Dafabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -65,7 +65,7 @@
     {
       "entity": "Ballr Pty Ltd",
       "name": "Ballr Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -74,7 +74,7 @@
     {
       "entity": "Barrington, Warren",
       "name": "Barringtonbookmaking.com",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -83,7 +83,7 @@
     {
       "entity": "BeazaBet Partnership",
       "name": "Beazabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -92,7 +92,7 @@
     {
       "entity": "Beirne Racing Pty Ltd",
       "name": "Bet Legends",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -101,7 +101,7 @@
     {
       "entity": "Bet Focus Pty Ltd",
       "name": "Teambet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -110,7 +110,7 @@
     {
       "entity": "Bet Holdings Pty Ltd",
       "name": "BearBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -119,7 +119,7 @@
     {
       "entity": "Bet Rush Pty Ltd",
       "name": "Bet Rush",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -128,7 +128,7 @@
     {
       "entity": "Bet Supreme Pty Ltd",
       "name": "Bet Supreme",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -137,7 +137,7 @@
     {
       "entity": "Bet You Can Pty Ltd",
       "name": "Bet You Can",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -146,7 +146,7 @@
     {
       "entity": "Bet777 Pty Ltd",
       "name": "Bet777",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -155,7 +155,7 @@
     {
       "entity": "Betaroo Pty Ltd",
       "name": "Betaroo",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -164,7 +164,7 @@
     {
       "entity": "BetAus Pty Ltd",
       "name": "BetAus Pty Ltd",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -173,7 +173,7 @@
     {
       "entity": "Betbetbet Partnership",
       "name": "BetBetBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -182,7 +182,7 @@
     {
       "entity": "Betchoice Corporation Pty Ltd",
       "name": "Unibet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -195,7 +195,7 @@
     {
       "entity": "Betestate Pty Ltd",
       "name": "BetEstate",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -204,7 +204,7 @@
     {
       "entity": "Betfair Pty Ltd",
       "name": "Betfair",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -217,7 +217,7 @@
     {
       "entity": "Betfair Pty Ltd",
       "name": "CrownBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -230,7 +230,7 @@
     {
       "entity": "BetFans Pty Ltd",
       "name": "BetFans",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -239,7 +239,7 @@
     {
       "entity": "Betfocus Pty Ltd",
       "name": "Betfocus",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -248,7 +248,7 @@
     {
       "entity": "Betgold Pty Ltd",
       "name": "BetGold",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -257,7 +257,7 @@
     {
       "entity": "Betlocal Pty Ltd",
       "name": "BetLocal",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -266,7 +266,7 @@
     {
       "entity": "BetMax Pty Ltd",
       "name": "Activebet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -279,7 +279,7 @@
     {
       "entity": "Betr Entertainment Aus Pty Ltd",
       "name": "betr",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -288,7 +288,7 @@
     {
       "entity": "Betsmarter Group Pty Ltd",
       "name": "Topbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -297,7 +297,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "BeastBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -306,7 +306,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "BetBull",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -315,7 +315,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Betcoin",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -324,7 +324,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Betnova",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -333,7 +333,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Betnow",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -342,7 +342,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "BetRaven",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -351,7 +351,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "BetStorm",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -360,7 +360,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "DashBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -369,7 +369,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "FalconBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -378,7 +378,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "FireBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -387,7 +387,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "IceBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -396,7 +396,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Midasbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -405,7 +405,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "MoonBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -414,7 +414,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Ninjabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -423,7 +423,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "Pandabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -432,7 +432,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "PuntZone",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -441,7 +441,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "RoyalBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -450,7 +450,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "RushBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -459,7 +459,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "SonicBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -468,7 +468,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "SpicyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -477,7 +477,7 @@
     {
       "entity": "Betting Services Australia Pty Ltd",
       "name": "StrikeBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -486,7 +486,7 @@
     {
       "entity": "Boncorp Holdings Pty Ltd",
       "name": "Picnicbet.com",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -495,7 +495,7 @@
     {
       "entity": "Bonus Kingdom Pty Ltd",
       "name": "TradieBET",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -504,7 +504,7 @@
     {
       "entity": "Booki.com.au Pty Ltd",
       "name": "Betit",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -517,7 +517,7 @@
     {
       "entity": "Booki.com.au Pty Ltd",
       "name": "EarlyCrow",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -530,7 +530,7 @@
     {
       "entity": "Booki.com.au Pty Ltd",
       "name": "Knucklebet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -543,7 +543,7 @@
     {
       "entity": "Booki.com.au Pty Ltd",
       "name": "PonyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -556,7 +556,7 @@
     {
       "entity": "Boombet Pty Ltd",
       "name": "BoomBet (not currently operational)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as not currently operational",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -565,7 +565,7 @@
     {
       "entity": "Boostbet Pty Ltd",
       "name": "Boostbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -574,7 +574,7 @@
     {
       "entity": "Bossbet Pty Ltd",
       "name": "Betzooka",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -583,7 +583,7 @@
     {
       "entity": "Bossbet Pty Ltd",
       "name": "BossBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -592,7 +592,7 @@
     {
       "entity": "BushBet Pty Ltd",
       "name": "BushBet (not currently operational)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as not currently operational",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -601,7 +601,7 @@
     {
       "entity": "Capital Bet Pty Ltd",
       "name": "Capital Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -610,7 +610,7 @@
     {
       "entity": "Carl Schultz",
       "name": "Parlay888 pty ltd",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -619,7 +619,7 @@
     {
       "entity": "Cash Cage Pty Ltd",
       "name": "Cash Cage",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -628,7 +628,7 @@
     {
       "entity": "Clarke, Garry",
       "name": "Garry Clarke",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -637,7 +637,7 @@
     {
       "entity": "ClearyBet Partnership",
       "name": "Clearybet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -646,7 +646,7 @@
     {
       "entity": "ClubBet Pty Ltd",
       "name": "ClubBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -655,7 +655,7 @@
     {
       "entity": "Collett, Russell",
       "name": "Russell Collett",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -664,7 +664,7 @@
     {
       "entity": "Cosgriff Holdings Pty Ltd",
       "name": "CossieBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -673,16 +673,16 @@
     {
       "entity": "Crispe, Stephen",
       "name": "GRSBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
       "scope": "Licensing authority in the ACMA export: Liquor & Gaming NSW."
     },
     {
-      "entity": "Crownsport Aust. Pty Ltd",
+      "entity": "Crownsport Aust.Pty Ltd",
       "name": "BetReal",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -691,7 +691,7 @@
     {
       "entity": "D McLauchlan & L McLauchlan Partnership",
       "name": "McBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -700,7 +700,7 @@
     {
       "entity": "D'Amore, Sandro",
       "name": "Sandro D'Amore",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -709,7 +709,7 @@
     {
       "entity": "Dabble Sports Pty Ltd",
       "name": "Dabble",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -722,7 +722,7 @@
     {
       "entity": "Deguara Bookmaking Pty Ltd",
       "name": "HOT Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -731,7 +731,7 @@
     {
       "entity": "Diviny, Philip",
       "name": "Philip Diviny",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -740,7 +740,7 @@
     {
       "entity": "Doherty, Leah-Jane",
       "name": "TechBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -749,7 +749,7 @@
     {
       "entity": "Doughty, Anthony",
       "name": "Business-Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -758,7 +758,7 @@
     {
       "entity": "Dwyer, David Darcy",
       "name": "Xcelbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -767,7 +767,7 @@
     {
       "entity": "Engellener, Gregory John",
       "name": "BetJoey",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -776,7 +776,7 @@
     {
       "entity": "Entain Group Pty Ltd",
       "name": "Ladbrokes",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -789,7 +789,7 @@
     {
       "entity": "Entain Group Pty Ltd",
       "name": "Neds",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -802,7 +802,7 @@
     {
       "entity": "FatBet Pty Ltd",
       "name": "FatBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -811,7 +811,7 @@
     {
       "entity": "Filipek Bookmaking Pty Ltd",
       "name": "Shane Filipek",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -820,7 +820,7 @@
     {
       "entity": "FR Watts & JT Herft",
       "name": "FR Watts & JT Herft",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -829,7 +829,7 @@
     {
       "entity": "Frank Hudson Partnership",
       "name": "BetBlitz",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -838,7 +838,7 @@
     {
       "entity": "G & N Oke Partnership",
       "name": "RedBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -847,7 +847,7 @@
     {
       "entity": "G & T Mansour",
       "name": "ChromaBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -856,7 +856,7 @@
     {
       "entity": "GemBet Pty Ltd",
       "name": "GemBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -865,7 +865,7 @@
     {
       "entity": "Giant Bet Pty Ltd",
       "name": "BetProfessor",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -874,7 +874,7 @@
     {
       "entity": "Girke, Paul",
       "name": "Placeabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -883,7 +883,7 @@
     {
       "entity": "Goldbet Pty Ltd",
       "name": "GoldBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -892,7 +892,7 @@
     {
       "entity": "Graham, William",
       "name": "Betabets",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -901,7 +901,7 @@
     {
       "entity": "Grant, John Edward",
       "name": "Johnny Grant Racing",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -910,7 +910,7 @@
     {
       "entity": "Harrak, Michael",
       "name": "Punt123.bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -919,7 +919,7 @@
     {
       "entity": "Harris Bookmaking Pty Ltd",
       "name": "Chasebet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -928,7 +928,7 @@
     {
       "entity": "Havabet Pty Ltd",
       "name": "HAVABET",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -937,7 +937,7 @@
     {
       "entity": "Hess, Russell James",
       "name": "Russell Hess",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -946,7 +946,7 @@
     {
       "entity": "Hillside (Australia New Media) Pty Ltd",
       "name": "bet365",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -959,7 +959,7 @@
     {
       "entity": "Hudson, Frank",
       "name": "Premiumbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -968,7 +968,7 @@
     {
       "entity": "IRPSX Pty Ltd",
       "name": "Bet Right",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -981,7 +981,7 @@
     {
       "entity": "IRPSX Pty Ltd",
       "name": "Infomarket",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -994,7 +994,7 @@
     {
       "entity": "J.S Walsh, J.D Walsh, M.J O'toole & P.W Jones",
       "name": "Wishbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1003,7 +1003,7 @@
     {
       "entity": "Jimmybet Partnership",
       "name": "Jimmy Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1012,7 +1012,7 @@
     {
       "entity": "Joyce, Damien James Behan",
       "name": "Damien Joyce",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1021,7 +1021,7 @@
     {
       "entity": "Juicybet Pty Ltd",
       "name": "JuicyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1030,7 +1030,7 @@
     {
       "entity": "Jungle Strategic Pty Ltd",
       "name": "Junglebet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1039,7 +1039,7 @@
     {
       "entity": "Justbet Pty Ltd",
       "name": "JustBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1048,7 +1048,7 @@
     {
       "entity": "Karangis, Ramon",
       "name": "Ramon Karangis",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1057,7 +1057,7 @@
     {
       "entity": "Kynoch, Patrick David",
       "name": "Pat Kynoch",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1066,7 +1066,7 @@
     {
       "entity": "Laird, Peter Douglas",
       "name": "Peter Laird",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1075,7 +1075,7 @@
     {
       "entity": "LaserBet Pty Ltd",
       "name": "LaserBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1084,7 +1084,7 @@
     {
       "entity": "Let's Bet Pty Ltd",
       "name": "Let's Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1093,7 +1093,7 @@
     {
       "entity": "Lumley Enterprises Pty Ltd",
       "name": "GetTheJump",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1106,7 +1106,7 @@
     {
       "entity": "Lynch, Grant",
       "name": "LightningBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1115,7 +1115,7 @@
     {
       "entity": "Lyndon Cleary Partnership",
       "name": "Lyndon Cleary",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1124,7 +1124,7 @@
     {
       "entity": "Lynn & Heaver Partnership",
       "name": "Lynn & Heaver",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1133,7 +1133,7 @@
     {
       "entity": "Mansour, Gavin",
       "name": "BetStation",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1142,7 +1142,7 @@
     {
       "entity": "MarantelliBet Partnership",
       "name": "MarantelliBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1151,7 +1151,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "Bet Nation",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1164,7 +1164,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "BetDeluxe",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1177,7 +1177,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "BetExpress",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1190,7 +1190,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "BetJet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1203,7 +1203,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "BigBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1216,7 +1216,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "MightyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1229,7 +1229,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "Noisy",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1242,7 +1242,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "PulseBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1255,7 +1255,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "Surge",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1268,7 +1268,7 @@
     {
       "entity": "Matchday Entertainment Pty Ltd",
       "name": "YesBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1281,7 +1281,7 @@
     {
       "entity": "Mcgrath & Mcgrath",
       "name": "Donnie Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1290,7 +1290,7 @@
     {
       "entity": "McLauchlan, David",
       "name": "BetBlaze",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1299,7 +1299,7 @@
     {
       "entity": "Merlehan Bookmaking Pty Ltd",
       "name": "BetDogs",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1308,7 +1308,7 @@
     {
       "entity": "Merlehan Bookmaking Pty Ltd",
       "name": "TopSport",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1317,7 +1317,7 @@
     {
       "entity": "Michener, Steven",
       "name": "BookiePrice",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1326,7 +1326,7 @@
     {
       "entity": "Millet, Carl",
       "name": "BetAces",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1335,7 +1335,7 @@
     {
       "entity": "Millett, Carl",
       "name": "Betchamps",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1344,7 +1344,7 @@
     {
       "entity": "Millett, Carl",
       "name": "XBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1353,7 +1353,7 @@
     {
       "entity": "Mills, Stephen",
       "name": "Steve Mills Bookmaking",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1362,7 +1362,7 @@
     {
       "entity": "Mintsports Pty Ltd",
       "name": "Bet Alpha",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1375,7 +1375,7 @@
     {
       "entity": "Mintsports Pty Ltd",
       "name": "Bet Buzz",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1388,7 +1388,7 @@
     {
       "entity": "Mintsports Pty Ltd",
       "name": "Bet Dragon",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1401,7 +1401,7 @@
     {
       "entity": "Mintsports Pty Ltd",
       "name": "MintBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1414,7 +1414,7 @@
     {
       "entity": "Mintsports Pty Ltd",
       "name": "Ripper Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1427,7 +1427,7 @@
     {
       "entity": "Moriarty, Vincent Thomas",
       "name": "Vincent Thomas Moriarty",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1436,7 +1436,7 @@
     {
       "entity": "Multis.com.au Pty Ltd",
       "name": "Multis.com.au",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1445,7 +1445,7 @@
     {
       "entity": "Murphy Racing Pty Ltd",
       "name": "Murphy Racing",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1454,7 +1454,7 @@
     {
       "entity": "MyBet Pty Ltd",
       "name": "MyBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1463,7 +1463,7 @@
     {
       "entity": "Nextbet Pty Ltd",
       "name": "Draftstars",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1476,7 +1476,7 @@
     {
       "entity": "Nextbet Pty Ltd",
       "name": "Nextbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1489,7 +1489,7 @@
     {
       "entity": "Nextbet Pty Ltd",
       "name": "PlayUp",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1502,7 +1502,7 @@
     {
       "entity": "Oke, Norman",
       "name": "Bet Dash",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1511,7 +1511,7 @@
     {
       "entity": "OnlyBetting Pty Ltd",
       "name": "OnlyBets",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1520,7 +1520,7 @@
     {
       "entity": "Opie, Mark",
       "name": "Oke Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1529,7 +1529,7 @@
     {
       "entity": "Palmer Bookmaking Pty Ltd",
       "name": "Palmerbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1538,7 +1538,7 @@
     {
       "entity": "Paolini, Daniel",
       "name": "EliteBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1547,7 +1547,7 @@
     {
       "entity": "Pendlebury Bookmaking Pty Limited",
       "name": "BlondeBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1556,7 +1556,7 @@
     {
       "entity": "Pendlebury Bookmaking Pty Limited",
       "name": "DependaBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1565,7 +1565,7 @@
     {
       "entity": "Pendlebury Bookmaking Pty Limited",
       "name": "Millennial Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1574,7 +1574,7 @@
     {
       "entity": "Pendlebury, Jeff",
       "name": "Pendlebury Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1583,7 +1583,7 @@
     {
       "entity": "Phillips, Eric Roger",
       "name": "Wannabet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1592,7 +1592,7 @@
     {
       "entity": "Pittaway, Archie Francis",
       "name": "Archie Francis Pittaway",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1601,7 +1601,7 @@
     {
       "entity": "PlayWest Pty Limited",
       "name": "PlayWest",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1610,7 +1610,7 @@
     {
       "entity": "Pointsbet Australia Pty Ltd",
       "name": "PointsBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1623,7 +1623,7 @@
     {
       "entity": "Puntaa Pty Ltd",
       "name": "Picklebet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1636,7 +1636,7 @@
     {
       "entity": "Puntnow Pty Ltd",
       "name": "Puntnow",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1645,7 +1645,7 @@
     {
       "entity": "Questbet Pty Ltd",
       "name": "QuestBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1654,7 +1654,7 @@
     {
       "entity": "Racing and Wagering Western Australia",
       "name": "TabTouch",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1663,7 +1663,7 @@
     {
       "entity": "RascalBet Pty Ltd",
       "name": "RascalBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1672,7 +1672,7 @@
     {
       "entity": "Readybet Partnership",
       "name": "Readybet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1681,7 +1681,7 @@
     {
       "entity": "Realbookie.com.au Partnership",
       "name": "RealBookie",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1690,7 +1690,7 @@
     {
       "entity": "RiverBet Partnership",
       "name": "RiverBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1699,7 +1699,7 @@
     {
       "entity": "Rooster Bet Pty Ltd",
       "name": "Rooster Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1708,7 +1708,7 @@
     {
       "entity": "Ryman, Mark",
       "name": "Colossalbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1717,7 +1717,7 @@
     {
       "entity": "Seal, Emanuel",
       "name": "Emanuel Seal",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1726,7 +1726,7 @@
     {
       "entity": "Single, Stephen",
       "name": "VIP Betting Services",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1735,7 +1735,7 @@
     {
       "entity": "Snap Entertainment Pty Ltd",
       "name": "YouBetcha.au",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1744,7 +1744,7 @@
     {
       "entity": "Sportsbet Pty Ltd",
       "name": "Sportsbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1757,7 +1757,7 @@
     {
       "entity": "Sprintbet Pty Ltd",
       "name": "Sprintbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1766,7 +1766,7 @@
     {
       "entity": "Star Sports Australia Pty Ltd",
       "name": "Star Sports",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1775,7 +1775,7 @@
     {
       "entity": "Steadman, Jason Lee",
       "name": "Jason Lee Steadman",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1784,7 +1784,7 @@
     {
       "entity": "SteakBet Pty Ltd",
       "name": "SteakBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1793,7 +1793,7 @@
     {
       "entity": "Swannie, Raymond",
       "name": "Raymond Swannie",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1802,7 +1802,7 @@
     {
       "entity": "Swift Bet Pty Ltd",
       "name": "Swift Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1811,7 +1811,7 @@
     {
       "entity": "Sylvester, Jason",
       "name": "Jason Sylvester",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1820,7 +1820,7 @@
     {
       "entity": "TAB Limited",
       "name": "TAB Limited",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1829,7 +1829,7 @@
     {
       "entity": "Tabcorp ACT Pty Ltd",
       "name": "Tabcorp ACT",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1838,7 +1838,7 @@
     {
       "entity": "Tabcorp Vic Pty Ltd",
       "name": "Tabcorp Vic Pty Ltd",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1847,7 +1847,7 @@
     {
       "entity": "TitanBet Pty Ltd",
       "name": "Titanbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1856,7 +1856,7 @@
     {
       "entity": "Track Pursuits Pty Ltd",
       "name": "BetGalaxy",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1865,7 +1865,7 @@
     {
       "entity": "Truebet Pty Ltd",
       "name": "TrueBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1874,7 +1874,7 @@
     {
       "entity": "UBET NT Pty Ltd",
       "name": "TAB (NT)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1887,7 +1887,7 @@
     {
       "entity": "UBET QLD Limited",
       "name": "TAB (QLD)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1896,7 +1896,7 @@
     {
       "entity": "UBET SA Pty Ltd",
       "name": "TAB (SA)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1905,7 +1905,7 @@
     {
       "entity": "UBET Tas Pty Ltd",
       "name": "TAB (TAS)",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1914,7 +1914,7 @@
     {
       "entity": "UltraBet Pty Ltd",
       "name": "UltraBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1923,7 +1923,7 @@
     {
       "entity": "UPCOZ Pty Ltd",
       "name": "UPCOZ",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1932,7 +1932,7 @@
     {
       "entity": "Vicbet Partnership",
       "name": "VicBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1941,7 +1941,7 @@
     {
       "entity": "VistaBet Pty Ltd",
       "name": "StableBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1950,7 +1950,7 @@
     {
       "entity": "Vuka Global Pty Ltd",
       "name": "Betway",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1963,7 +1963,7 @@
     {
       "entity": "Vuka Global Pty Ltd",
       "name": "EpicOdds",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -1976,7 +1976,7 @@
     {
       "entity": "W Woodcock and V Moriarty Partnership",
       "name": "Bet Bunker",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1985,7 +1985,7 @@
     {
       "entity": "Waterhouse, Robert",
       "name": "Rob Waterhouse",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -1994,7 +1994,7 @@
     {
       "entity": "Wayne Elliot Partnership",
       "name": "Awesome Bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2003,7 +2003,7 @@
     {
       "entity": "Wellbet Pty Ltd",
       "name": "Wellbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2012,7 +2012,7 @@
     {
       "entity": "Winners Bookmaking Pty Ltd",
       "name": "123bet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2021,7 +2021,7 @@
     {
       "entity": "Winners Bookmaking Pty Ltd",
       "name": "BetPinnacle",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2030,7 +2030,7 @@
     {
       "entity": "Winners Bookmaking Pty Ltd",
       "name": "Mgmbet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2039,7 +2039,7 @@
     {
       "entity": "Winners Bookmaking Pty Ltd",
       "name": "PuntSport",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2048,7 +2048,7 @@
     {
       "entity": "Winners Bookmaking Pty Ltd",
       "name": "Winners",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2057,7 +2057,7 @@
     {
       "entity": "Winnersbet Pty Ltd",
       "name": "WinnersBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2066,7 +2066,7 @@
     {
       "entity": "Wizbet Pty Ltd",
       "name": "WizBet",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2075,7 +2075,7 @@
     {
       "entity": "Woodcock Racing Pty Ltd",
       "name": "Woodcock Racing",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed in the ACMA provider export",
       "url": "https://www.acma.gov.au/data/interactive-gambling/json",
@@ -2084,7 +2084,7 @@
     {
       "entity": "Zinger Bookmaking Pty Ltd",
       "name": "Gamblr",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -2097,7 +2097,7 @@
     {
       "entity": "Zinger Bookmaking Pty Ltd",
       "name": "Next2Go",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -2110,7 +2110,7 @@
     {
       "entity": "Zinger Bookmaking Pty Ltd",
       "name": "PuntX",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",
@@ -2123,7 +2123,7 @@
     {
       "entity": "Zinger Bookmaking Pty Ltd",
       "name": "UpYaGo",
-      "date": "2026-11-27",
+      "date": "2026-11-30",
       "date_basis": "observed",
       "status": "Listed as licensed by the Northern Territory",
       "url": "https://dth.nt.gov.au/boards-and-committees/wagering-commission/licensed-wagering-operators",

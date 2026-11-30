@@ -19,7 +19,7 @@ def write_directories(stage, ed, checks, render_page, link, put):
             sections[-1] += " · "+link(reg["enforcement_url"],"Official enforcement source")
         sections[-1] += "</p>"
         if rid in checks.get("failed_sources",[]):
-            sections.append('<p>The latest automated register check failed. This page retains the previous successful snapshot.</p>')
+            sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
         rows = [("Included licence records",reg["licence_count"]),("Published enforcement records",reg["action_count"]),
                 ("Distinct qualifying entity–case pairs",reg["case_count"]),("Entities with multiple qualifying cases from this regulator",reg["repeat_count"]),
                 ("Entities with later licensing evidence here after a confirmed foreign penalty",reg["foreign_count"])]
