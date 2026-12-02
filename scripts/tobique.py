@@ -58,6 +58,7 @@ def tobique_calendar(operators, reg, link):
 <p>The holder list observed on <time>{escape(date_seen)}</time> contains <strong>{total:,} entries</strong> for {len(holders):,} named {holder_unit}. A company can appear under both licence classes.</p>
 <p>Choose a month to see the holders whose listed expiry falls there. A published expiry is a register entry. Renewal and enforcement decisions require their own evidence. Search by legal company name here. The Commission publishes website warnings in a separate list.</p>
 <ul class="chart-key">{legend_html}</ul><div class="expiry-bars">{"".join(bars)}</div></div>
+<p>{link("https://coolcode.ca/field-notes/checking-a-tobique-gaming-licence/", "Compare Castle Point Limitada’s two licence entries")} to see how the B2C operator and B2B supplier rows each carry their own expiry date.</p>
 <div class="licence-filters" hidden><label>Holder name<input id="holder-query" type="search" autocomplete="off" placeholder="Search the listed company names"></label>
 <label>Licence class<select id="holder-class"><option value="">All classes</option>{classes}</select></label>
 <label>Expiry month<select id="holder-month"><option value="">All months</option>{"".join(options)}</select></label>
