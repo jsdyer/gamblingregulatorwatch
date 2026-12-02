@@ -43,25 +43,19 @@ def main():
                     feature = page.locator(".featured-record")
                     expect(feature).to_contain_text(re.compile(r"(?<!\d)20\d{2}(?!\d)"))
                     assert feature.locator("a").count() > 0
-                    calendar = page.locator(".home-calendar")
-                    has_calendar = any(reg["id"] == "tobique" and reg["licence_count"] for reg in regulators)
-                    first_link = (calendar if has_calendar else feature).locator("a").first.bounding_box()
+                    picker = page.locator(".source-picker")
+                    links = picker.locator("a[data-source]")
+                    assert links.count() == len(regulators)
+                    expect(page.locator(".home-calendar")).to_have_count(0)
+                    first_link = links.first.bounding_box()
                     assert first_link["y"] + first_link["height"] <= height
-                    if has_calendar:
-                        bars = calendar.locator(".expiry-bar")
-                        details = calendar.locator("[data-expiry-detail]:visible")
-                        expect(details).to_have_count(1)
-                        assert sum(map(int, bars.locator(".bar-count").all_text_contents())) == next(
-                            reg["licence_count"] for reg in regulators if reg["id"] == "tobique")
-                        different = calendar.locator(".expiry-bar:not([aria-current])")
-                        choice = different.first if different.count() else bars.first
-                        month = choice.get_attribute("data-month")
-                        choice.press("Enter")
-                        expect(details).to_have_attribute("data-expiry-detail", month)
-                        expect(calendar.locator(".expiry-bar[aria-current]")).to_have_attribute("data-month", month)
-                        expect(details.get_by_role("link", name="See holder names →")).to_have_attribute(
-                            "href", "./regulators/tobique/#expiry-" + month)
-                        assert (dist / details.locator("p a").get_attribute("href") / "index.html").is_file()
+                    for rid in ("cga", "ksa", "tobique", "ukgc"):
+                        if any(r["id"] == rid for r in regulators):
+                            picker.locator(f'[data-source="{rid}"]').press("Enter")
+                            panel = picker.locator("[data-source-panel]:visible")
+                            expect(panel).to_have_attribute("data-source-panel", rid)
+                            expect(panel).to_contain_text(next(r["name"] for r in regulators if r["id"] == rid))
+                            assert panel.locator("a").first.get_attribute("href").startswith("./regulators/" + rid + "/")
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     screenshots = ROOT / "browser-checks"
                     screenshots.mkdir(exist_ok=True)
@@ -122,8 +116,38 @@ def main():
                         page.locator("#clear-holders").click()
                         assert visible.count() == sum(r["licence_count"] for r in regulators if r["id"] == "tobique")
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    for reg in regulators:
+                        if reg["id"] not in ("ksa", "cga") or not reg["licence_count"]:
+                            continue
+                        page.goto(url + "regulators/" + reg["id"] + "/")
+                        chart = page.locator("#licence-dates")
+                        assert chart.locator("li").count() == reg["licence_count"]
+                        summary = chart.locator("summary").first
+                        summary.press("Enter")
+                        group = chart.locator("details[open] ul")
+                        assert group.is_visible() and group.locator("li a").first.get_attribute("href").startswith("../../records/")
+                        page.goto(url + "regulators/" + reg["id"] + "/#" + group.get_attribute("id"))
+                        expect(chart.locator("details[open] ul")).to_be_visible()
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     assert not errors, errors
                     page.close()
+                static = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
+                page = static.new_page()
+                page.goto(url)
+                for rid in ("ksa", "cga"):
+                    if not any(reg["id"] == rid and reg["licence_count"] for reg in regulators):
+                        continue
+                    page.locator(f'.source-picker [data-source="{rid}"]').click()
+                    expect(page).to_have_url(url + "regulators/" + rid + "/")
+                    group = page.locator("#licence-dates details").first
+                    group.locator("summary").click()
+                    expect(group.locator("li").first).to_be_visible()
+                    fragment = group.locator("ul").get_attribute("id")
+                    page.goto(url)
+                    page.goto(url + "regulators/" + rid + "/#" + fragment)
+                    expect(page.locator("#" + fragment)).to_be_visible()
+                    page.goto(url)
+                static.close()
                 browser.close()
         finally:
             server.shutdown()

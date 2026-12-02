@@ -11,7 +11,7 @@ from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
 from directories import write_directories, write_notices
-from tobique import homepage_calendar
+from register_views import licence_rows, register_picker
 from cga_profile import cga_chronology, cga_summary, focus_record
 
 BASE = "https://coolcode.ca/gamblingregulatorwatch/"
@@ -144,7 +144,8 @@ def render(stage, ed):
     if check.exists():
         status.update(read(check))
     dump(stage/"data/status.json",status)
-    pages = ["", "records/"] + write_directories(stage,ed,status,shell,link,put)
+    register_rows = licence_rows(ed["operators"])
+    pages = ["", "records/"] + write_directories(stage,ed,status,shell,link,put,register_rows)
     inbox = ROOT/"sources/notice-index.json"
     warnings = read(ROOT/"sources/warnings.json")
     dump(stage/"data/warnings.json", warnings)
@@ -175,12 +176,11 @@ def render(stage, ed):
     feature = (f'<span class="feature-label">Featured operator record</span><time datetime="{e(a["date"])}">{e(a["date"])}</time>'
                f'<h2>{e(op["name"])}</h2><p>{e(feature_text)}</p>{link("./records/"+op["slug"]+"/","Read the operator record →")}')
     html = (stage/"index.html").read_text()
-    calendar = homepage_calendar(ops, regs["tobique"], link) if "tobique" in regs else ""
     featured_record = '<aside class="featured-record" aria-label="Featured public record">' + feature + '</aside>'
-    if not all(html.count(slot) == 1 for slot in ("{{HOME_CALENDAR}}", "{{FEATURE}}")):
-        raise ValueError("Missing opening calendar or featured evidence slot")
-    html = html.replace("{{HOME_CALENDAR}}", calendar or featured_record)
-    html = html.replace("{{FEATURE}}", featured_record if calendar else "")
+    if not all(html.count(slot) == 1 for slot in ("{{REGISTER_PICKER}}", "{{FEATURE}}")):
+        raise ValueError("Missing source picker or featured evidence slot")
+    html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link))
+    html = html.replace("{{FEATURE}}", featured_record)
     tool = read(ROOT/"tool.json")
     examples = {item["path"]: item["title"] for item in tool.get("use_cases", [])}
     available = {"regulators/"+r["id"]+"/" for r in ed["regulators"]}

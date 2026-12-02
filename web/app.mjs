@@ -350,24 +350,22 @@ function filtersChanged() {
   findOperators();
 }
 
-function enableExpiryPreview() {
-  const calendar = document.querySelector('.home-calendar');
-  if (!calendar) return;
-  const bars = calendar.querySelectorAll('.expiry-bar');
-  const details = calendar.querySelectorAll('[data-expiry-detail]');
-  for (const bar of bars) {
-    bar.addEventListener('click', event => {
+function enableRegisterPicker() {
+  const buttons = document.querySelectorAll('.source-picker [data-source]');
+  const panels = document.querySelectorAll('.source-picker [data-source-panel]');
+  for (const button of buttons) {
+    button.addEventListener('click', event => {
       if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
       event.preventDefault();
-      for (const option of bars) option.removeAttribute('aria-current');
-      bar.setAttribute('aria-current', 'true');
-      for (const detail of details) detail.hidden = detail.dataset.expiryDetail !== bar.dataset.month;
+      for (const choice of buttons) choice.removeAttribute('aria-current');
+      button.setAttribute('aria-current', 'true');
+      for (const panel of panels) panel.hidden = panel.dataset.sourcePanel !== button.dataset.source;
     });
   }
 }
 
 async function start() {
-  enableExpiryPreview();
+  enableRegisterPicker();
   const response = await fetch('./data/edition.json');
   if (!response.ok) throw new Error('Edition unavailable');
   edition = await response.json();

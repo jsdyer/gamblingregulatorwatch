@@ -30,7 +30,7 @@ def observation_date(reg):
     return reg.get("source_versions", {}).get("licences", {}).get("observed") or reg["checked_at"]
 
 
-def expiry_bar(month, counts, highest, href, current=False):
+def expiry_bar(month, counts, highest, href):
     key = month or "undated"
     full = month_name(month)
     short = date.fromisoformat(month + "-01").strftime("%b") if month else "No date"
@@ -38,9 +38,8 @@ def expiry_bar(month, counts, highest, href, current=False):
     unit = "entry" if total == 1 else "entries"
     bands = "".join(f'<i class="band band-{c}" data-class="{c}" style="height:{100*n/highest:.3f}%"></i>'
                     for c, n in counts.items())
-    active = ' aria-current="true"' if current else ''
     label = f"{full}, {total} licence {unit}"
-    return (f'<a class="expiry-bar" href="{escape(href, quote=True)}" data-month="{key}"{active} '
+    return (f'<a class="expiry-bar" href="{escape(href, quote=True)}" data-month="{key}" '
             f'aria-label="{label}" title="{label}"><span class="bar-count">{total}</span>'
             f'<span class="bar-track" aria-hidden="true">{bands}</span><span class="bar-month">{short}</span>'
             f'<small>{month[:4]}</small></a>')
@@ -53,35 +52,6 @@ def class_counts(group, categories):
 def chart_key(categories):
     return '<ul class="chart-key">' + "".join(
         f'<li><i class="band-{c}"></i>{CLASSES[c]}</li>' for c in categories) + '</ul>'
-
-
-def homepage_calendar(operators, reg, link):
-    months = grouped_expiries(operators)
-    if not months:
-        return ""
-    categories = sorted({row[2] for group in months.values() for row in group})
-    largest = max(len(group) for group in months.values())
-    # Use the most populated month, breaking ties in calendar order.
-    selected = next(month for month, group in months.items() if len(group) == largest)
-    bars, details = [], []
-    for month, group in months.items():
-        key = month or "undated"
-        counts = class_counts(group, categories)
-        href = "./regulators/tobique/#expiry-" + key
-        bars.append(expiry_bar(month, counts, largest, href, current=month == selected))
-        summary = " · ".join(f"{n} {c}" for c, n in counts.items() if n)
-        holder, slug, _, _ = min(group, key=lambda row: row[0].casefold())
-        hidden = " hidden" if month != selected else ""
-        details.append(f'<div data-expiry-detail="{key}"{hidden}><strong>{month_name(month)}</strong> '
-                       f'<span>{summary}</span> {link(href, "See holder names →")}'
-                       f'<p>Listed holder · {link("./records/" + slug + "/", holder)}</p></div>')
-    observed = escape(observation_date(reg))
-    return f'''<section class="expiry-desk home-calendar" aria-labelledby="home-calendar-title">
-<h2 id="home-calendar-title">Tobique licence expiries</h2>
-<p>Choose a month to inspect the expiry dates listed by the Commission.</p>{chart_key(categories)}
-<div class="expiry-bars">{"".join(bars)}</div>
-<div class="expiry-detail" aria-live="polite">{"".join(details)}</div>
-<p class="snapshot">{link(reg["register_url"], "Official holder list")} · Observed <time>{observed}</time>. Counts are licence entries. Renewal decisions are recorded separately.</p></section>'''
 
 
 def tobique_calendar(operators, reg, link):

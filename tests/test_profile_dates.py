@@ -5,7 +5,8 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import link
 from cga_profile import cga_chronology, cga_summary
-from tobique import homepage_calendar, tobique_calendar
+from tobique import tobique_calendar
+from register_views import licence_rows, register_picker, year_chart
 
 
 class RecordDates(unittest.TestCase):
@@ -34,18 +35,27 @@ class RecordDates(unittest.TestCase):
         self.assertNotIn("2027-02",calendar)
 
 
-    def test_home_calendar_links_undated_rows_and_uses_the_observation_date(self):
+    def test_source_picker_and_years_use_only_the_regulators_own_date_field(self):
+        row = dict(entity="Holder & Co", status="Listed", url="https://example.org/holder")
         op = {"slug": "holder", "licences": [
-            {"entity": "Holder & Co", "regulator": "tobique", "scope": "B2B service", "expiry_date": ""},
-            {"entity": "Holder & Co", "regulator": "tobique", "licence_class": "other", "expiry_date": ""},
+            dict(row, regulator="cga", expiry_date="2027-01-03"),
+            dict(row, regulator="cga", end_date="2026-09-08"),
+            dict(row, regulator="ukgc", end_date="2028-01-03"),
         ]}
-        reg = {"checked_at": "2026-12-02", "source_versions": {"licences": {"observed": "2026-11-30"}},
-               "register_url": "https://example.org/register"}
-        result = homepage_calendar([op], reg, link)
-        self.assertIn('./regulators/tobique/#expiry-undated', result)
-        self.assertIn('Date unavailable, 2 licence entries', result)
-        self.assertIn('1 B2B · 1 Unspecified', result)
-        self.assertIn('Holder &amp; Co', result)
-        self.assertIn('2026-11-30', result)
-        self.assertNotIn('2026-12-02', result)
-        self.assertEqual(homepage_calendar([], reg, link), "")
+        rows = licence_rows([op])
+        reg = {"id": "cga", "name": "Authority", "jurisdiction": "Curaçao", "checked_at": "2026-11-30",
+               "register_url": "https://example.org/register", "operator_count": 1, "licence_count": 2, "action_count": 0,
+               "source_versions": {"licences": {"as_of": "2026-11-20"}}}
+        uk = dict(reg, id="ukgc", jurisdiction="Great Britain", licence_count=1)
+        extra = dict(reg, id="new", jurisdiction="New jurisdiction", licence_count=0)
+        picker = register_picker([reg, uk, extra], rows, link)
+        self.assertIn("Listed expiries appear on 1 of 2 included entries.", picker)
+        self.assertIn("Register dated 2026-11-20", picker)
+        self.assertIn("./regulators/new/", picker)
+        self.assertIn("activity start and end dates", picker)
+        chart = year_chart(reg, rows["cga"], link)
+        self.assertIn('id="register-year-2027"', chart)
+        self.assertIn('id="register-year-undated"', chart)
+        self.assertIn("Holder &amp; Co", chart)
+        self.assertNotIn("2026-09-08", chart)
+        self.assertNotIn("2028-01-03", chart)

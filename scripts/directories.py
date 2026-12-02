@@ -1,9 +1,10 @@
 """Readable, source-linked pages for the eight authority files and review inbox."""
 from html import escape
 from tobique import tobique_calendar
+from register_views import year_chart
 
 
-def write_directories(stage, ed, checks, render_page, link, put):
+def write_directories(stage, ed, checks, render_page, link, put, register_rows):
     regs = {r["id"]: r for r in ed["regulators"]}
     urls = ["regulators/"]
     cards = []
@@ -27,6 +28,8 @@ def write_directories(stage, ed, checks, render_page, link, put):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
         if rid == "tobique":
             sections.append(tobique_calendar(ed["operators"], reg, link))
+        elif rid in {"cga", "ksa"}:
+            sections.append(year_chart(reg, register_rows.get(rid, []), link))
         sections.append(f'<p>{enc(reg["coverage"])}</p>')
         rows = [("Included licence records",reg["licence_count"]),("Published enforcement records",reg["action_count"]),
                 ("Distinct qualifying entity–case pairs",reg["case_count"]),("Entities with multiple qualifying cases from this regulator",reg["repeat_count"]),
