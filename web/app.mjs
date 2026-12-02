@@ -350,7 +350,24 @@ function filtersChanged() {
   findOperators();
 }
 
+function enableExpiryPreview() {
+  const calendar = document.querySelector('.home-calendar');
+  if (!calendar) return;
+  const bars = calendar.querySelectorAll('.expiry-bar');
+  const details = calendar.querySelectorAll('[data-expiry-detail]');
+  for (const bar of bars) {
+    bar.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      for (const option of bars) option.removeAttribute('aria-current');
+      bar.setAttribute('aria-current', 'true');
+      for (const detail of details) detail.hidden = detail.dataset.expiryDetail !== bar.dataset.month;
+    });
+  }
+}
+
 async function start() {
+  enableExpiryPreview();
   const response = await fetch('./data/edition.json');
   if (!response.ok) throw new Error('Edition unavailable');
   edition = await response.json();

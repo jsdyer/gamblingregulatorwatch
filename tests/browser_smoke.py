@@ -43,8 +43,25 @@ def main():
                     feature = page.locator(".featured-record")
                     expect(feature).to_contain_text(re.compile(r"(?<!\d)20\d{2}(?!\d)"))
                     assert feature.locator("a").count() > 0
-                    first_link = feature.locator("a").first.bounding_box()
+                    calendar = page.locator(".home-calendar")
+                    has_calendar = any(reg["id"] == "tobique" and reg["licence_count"] for reg in regulators)
+                    first_link = (calendar if has_calendar else feature).locator("a").first.bounding_box()
                     assert first_link["y"] + first_link["height"] <= height
+                    if has_calendar:
+                        bars = calendar.locator(".expiry-bar")
+                        details = calendar.locator("[data-expiry-detail]:visible")
+                        expect(details).to_have_count(1)
+                        assert sum(map(int, bars.locator(".bar-count").all_text_contents())) == next(
+                            reg["licence_count"] for reg in regulators if reg["id"] == "tobique")
+                        different = calendar.locator(".expiry-bar:not([aria-current])")
+                        choice = different.first if different.count() else bars.first
+                        month = choice.get_attribute("data-month")
+                        choice.press("Enter")
+                        expect(details).to_have_attribute("data-expiry-detail", month)
+                        expect(calendar.locator(".expiry-bar[aria-current]")).to_have_attribute("data-month", month)
+                        expect(details.get_by_role("link", name="See holder names →")).to_have_attribute(
+                            "href", "./regulators/tobique/#expiry-" + month)
+                        assert (dist / details.locator("p a").get_attribute("href") / "index.html").is_file()
                     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     screenshots = ROOT / "browser-checks"
                     screenshots.mkdir(exist_ok=True)

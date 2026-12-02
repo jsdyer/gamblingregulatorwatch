@@ -5,7 +5,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 from build import link
 from cga_profile import cga_chronology, cga_summary
-from tobique import tobique_calendar
+from tobique import homepage_calendar, tobique_calendar
 
 
 class RecordDates(unittest.TestCase):
@@ -32,3 +32,20 @@ class RecordDates(unittest.TestCase):
         self.assertIn('data-holder="Company &amp; Co" data-class="B2B"',calendar)
         self.assertIn('id="expiry-2027-01"',calendar)
         self.assertNotIn("2027-02",calendar)
+
+
+    def test_home_calendar_links_undated_rows_and_uses_the_observation_date(self):
+        op = {"slug": "holder", "licences": [
+            {"entity": "Holder & Co", "regulator": "tobique", "scope": "B2B service", "expiry_date": ""},
+            {"entity": "Holder & Co", "regulator": "tobique", "licence_class": "other", "expiry_date": ""},
+        ]}
+        reg = {"checked_at": "2026-12-02", "source_versions": {"licences": {"observed": "2026-11-30"}},
+               "register_url": "https://example.org/register"}
+        result = homepage_calendar([op], reg, link)
+        self.assertIn('./regulators/tobique/#expiry-undated', result)
+        self.assertIn('Date unavailable, 2 licence entries', result)
+        self.assertIn('1 B2B · 1 Unspecified', result)
+        self.assertIn('Holder &amp; Co', result)
+        self.assertIn('2026-11-30', result)
+        self.assertNotIn('2026-12-02', result)
+        self.assertEqual(homepage_calendar([], reg, link), "")
