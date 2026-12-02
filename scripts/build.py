@@ -11,6 +11,7 @@ from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
 from directories import write_directories, write_notices
+from cga_profile import cga_chronology, cga_summary, focus_record
 
 BASE = "https://coolcode.ca/gamblingregulatorwatch/"
 NAME = "Gambling Regulator Watch"
@@ -56,10 +57,13 @@ def action_text(a):
 
 
 def profile(op, regs):
+    authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
+    if authorities == {"cga"} and (answer := cga_summary(op, regs["cga"])):
+        return answer
     summary = []
     if op["actions"]:
         latest = op["actions"][0]
-        summary.append(f'{regs[latest["regulator"]]["name"]} published the most recent included action on {latest["date"]}.')
+        summary.append(f'{regs[latest["regulator"]]["name"]} records an action dated {latest["date"]} — {latest["title"]}.')
     if op["licences"]:
         names = sorted({regs[l["regulator"]]["name"] for l in op["licences"]})
         summary.append(f'Licence evidence appears in {", ".join(names)}.')
@@ -70,6 +74,12 @@ def profile_page(op, regs, note):
     summary = profile(op, regs)
     path = "records/" + op["slug"] + "/"
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
+    title = op["name"]+" — licence and enforcement records"
+    if cga := focus_record(op):
+        ref = cga.get("licence_id")
+        if all(row["regulator"] == "cga" for row in op["actions"] + op["licences"]):
+            title = op["name"] + " — Curaçao licence" + (" " + ref if ref else "")
+        rows.append(cga_chronology(op, regs["cga"], link))
     if op["identity"]:
         identity = op["identity"]
         refs = " · ".join(official(href, f"Identity source {i}") for i, href in enumerate(identity["urls"],1))
@@ -117,8 +127,9 @@ def profile_page(op, regs, note):
     rows.append("<h2>Coverage for this profile</h2>")
     for rid in dict.fromkeys(r["regulator"] for r in op["actions"] + op["licences"]):
         reg = regs[rid]
-        rows.append(f'<p><strong>{e(reg["name"])}</strong> — {e(reg["coverage"])} {official(reg["enforcement_url"],"Enforcement source") if reg.get("enforcement_url") else ""}</p>')
-    return shell(path, op["name"]+" — licence and enforcement records", summary, "".join(rows))
+        authority = link("../../regulators/"+rid+"/",reg["name"])
+        rows.append(f'<p><strong>{authority}</strong> — {e(reg["coverage"])} {official(reg["enforcement_url"],"Enforcement source") if reg.get("enforcement_url") else ""}</p>')
+    return shell(path, title, summary, "".join(rows))
 
 
 def render(stage, ed):
@@ -132,7 +143,7 @@ def render(stage, ed):
     if check.exists():
         status.update(read(check))
     dump(stage/"data/status.json",status)
-    pages = ["records/"] + write_directories(stage,ed,status,shell,link,put)
+    pages = ["", "records/"] + write_directories(stage,ed,status,shell,link,put)
     inbox = ROOT/"sources/notice-index.json"
     warnings = read(ROOT/"sources/warnings.json")
     dump(stage/"data/warnings.json", warnings)
@@ -151,7 +162,7 @@ def render(stage, ed):
     pair = next((p for p in op["foreign"] if p["licence"]["regulator"] == "agco" and p["action"]["regulator"] == "ukgc"),
                 op["foreign"][0] if op["foreign"] else None)
     a = pair["action"] if pair else op["actions"][0]
-    feature_text = a["title"]+". "+regs[a["regulator"]]["name"]+" published this record on "+a["date"]+"."
+    feature_text = a["title"]+". "+regs[a["regulator"]]["name"]+" records this action with the date "+a["date"]+"."
     if a.get("amount") and a.get("currency"):
         feature_text = regs[a["regulator"]]["name"]+" recorded a "+a["currency"]+" "+format(a["amount"],",")+" "+a["type"].lower()+"."
     if pair:
@@ -166,6 +177,10 @@ def render(stage, ed):
     if html.count("{{FEATURE}}") != 1:
         raise ValueError("Missing featured evidence slot")
     tool = read(ROOT/"tool.json")
+    examples = {item["path"]: item["title"] for item in tool.get("use_cases", [])}
+    available = {"regulators/"+r["id"]+"/" for r in ed["regulators"]}
+    available.update("records/"+op["slug"]+"/" for op in ed["operators"])
+    example_links = [link("./"+path, title) for path, title in examples.items() if path in available]
     more += " · "+link("./data/status.json","Source check status")+" · "+link("./data/edition.json","Download source-linked data")
     schedule = "Register checks are scheduled for Fridays at 09:43 UTC. Each source keeps its own observation date."
     if status.get("failed_sources"):
@@ -174,6 +189,8 @@ def render(stage, ed):
     more = e(schedule)+"</p><p>"+more
     notes = read(ROOT/"config/field-notes.json")
     related = '<p><strong>Related investigation.</strong> '+link("https://coolcode.ca/registrarwatch/","Explore phishing reports by domain registrar")+' to see how a different industry measures reports against portfolio size.</p>'
+    if example_links:
+        related += "<h3>Explore a register or company record</h3><ul>" + "".join("<li>"+item+"</li>" for item in example_links) + "</ul>"
     for note in notes.values():
         related += "<p>"+official(note["url"],note["title"])+"</p>"
     if 'rel="icon"' not in html:
@@ -187,7 +204,7 @@ def render(stage, ed):
                      if l["regulator"]=="mga" and l.get("licence_id") in notes),None)
         put(stage/page/"index.html",profile_page(op,regs,note))
         # Curate discovery around substantive decisions or cross-register evidence.
-        if note or op["actions"] or len({l["regulator"] for l in op["licences"]})>1:
+        if page in examples or note or op["actions"] or len({l["regulator"] for l in op["licences"]})>1:
             pages.append(page)
     ordered = sorted(ops,key=lambda op:op["name"].casefold())
     anchors = [f'<li>{link("./"+op["slug"]+"/",op["name"])}</li>' for op in ordered]

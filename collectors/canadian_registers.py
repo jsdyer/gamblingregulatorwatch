@@ -96,7 +96,7 @@ def read_register(authority, content, observed):
             current = exp.isoformat() >= observed
             status = 'Listed; expiry falls on or after observation' if current else 'Listed; published expiry has passed'
             result.append(record(entity, status, f'{category} remote gambling. Register observed {observed}. Published expiry {expiry}.',
-                                 active=current, expiry_date=expiry))
+                                 active=current, expiry_date=expiry, licence_class=category))
     elif authority == 'kahnawake':
         edition = dated_label(page, r'Updated\s+([A-Z]+ \d{1,2}, \d{4})')
         result = []

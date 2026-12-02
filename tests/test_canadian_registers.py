@@ -16,6 +16,7 @@ class CanadianRegisters(unittest.TestCase):
         self.assertIsNone(edition)
         self.assertEqual([r['active'] for r in records], [False, True])
         self.assertEqual([r['expiry_date'] for r in records], ['2026-11-26', '2026-11-28'])
+        self.assertEqual([r["licence_class"] for r in records], ["B2C", "B2B"])
         self.assertTrue(all(r['date_basis'] == 'observed' for r in records))
 
     def test_kahnawake_sites_are_grouped_and_source_does_not_issue_current_status(self):

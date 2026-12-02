@@ -50,5 +50,19 @@
         }
       }
     ]
-  }
+  },
+  "use_cases": [
+    {
+      "path": "regulators/tobique/",
+      "title": "Look up Tobique gaming licence holders by expiry month"
+    },
+    {
+      "path": "records/carrer-n-v-ef16f8d7ed/",
+      "title": "Read the Curaçao licence record for Carrer N.V."
+    },
+    {
+      "path": "records/bravalla-b-v-e4ae3f7195/",
+      "title": "Trace the effective date of Bravalla B.V.’s Curaçao revocation"
+    }
+  ]
 }

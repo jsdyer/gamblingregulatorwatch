@@ -4,7 +4,7 @@ Explore public gambling licence and enforcement records by legal entity, trading
 
 <!-- coolcode:guide -->
 Search by legal entity or a source-listed trading name. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals.
-Look up an exact website in the Tobique and Malta warning lists. The result preserves each regulator’s date, source and listing category.
+Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number.
 <!-- /coolcode:guide -->
 
 BML Group Limited’s Malta licence profile links to its historical corporate-registry entry in ICIJ and to the [CoolCode Field Note on Canadian connections in offshore records](https://coolcode.ca/field-notes/reading-offshore-records/). Corporate-registry appearances are stored separately from enforcement data.
@@ -52,6 +52,8 @@ Open [the local explorer](http://localhost:8000/). To run the desktop and phone 
 ## Expand or customize
 
 Regulator IDs live in `config/regulators.json`. Add the source definition, reviewed receipts and importer together. Use the exact legal name in each underlying document. Keep publication, observation, decision, effective and expiry dates separate. Store confirmed name variations with independent official receipts in `sources/identities.json`. Add a corroborated jurisdiction pair to `config/foreign-matches.json` with evidence from both authorities. Business names in search results are navigation aids.
+
+The Tobique calendar groups source rows by published expiry month. Companies appearing in two classes count twice in the chart. Changing a filter recomputes the monthly counts from matching rows. Curaçao timelines use the register edition dates in `source_versions` and the dated fields on each licence or decision. The homepage links matching `use_cases` from `tool.json` and includes those named profiles in the sitemap when their underlying records are present.
 
 Set `eligible` explicitly on an action after verifying its outcome. Reuse its `case_id` across all stages of a proceeding. Set `foreign_penalty` only on qualifying sanctions. Give a current licence observation its `date_basis`, any earlier official `status_as_of`, and its activity/scope. Supplier-only licences are excluded from an operating-licence finding. Include start and end dates for measured intervals only when the source supports both. Keep source-language receipts with every observation.
 

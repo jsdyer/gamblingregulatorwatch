@@ -88,6 +88,23 @@ def main():
                     if len(regulators) > 1:
                         assert page.locator("#compare-a").input_value() != page.locator("#compare-b").input_value()
                     expect(page.locator("#comparison")).to_contain_text("Distinct eligible cases")
+                    if any(reg["id"] == "tobique" and reg["licence_count"] for reg in regulators):
+                        page.goto(url + "regulators/tobique/")
+                        first = page.locator(".expiry-bar").first
+                        first.click()
+                        selected = first.get_attribute("data-month")
+                        expect(page.locator("#holder-month")).to_have_value(selected)
+                        visible = page.locator(".holder-table tr[data-holder]:visible")
+                        assert visible.count() == int(first.locator(".bar-count").inner_text())
+                        if selected != "undated":
+                            assert all(day.startswith(selected) for day in visible.locator("td:last-child").all_inner_texts())
+                        page.reload()
+                        expect(page.locator("#holder-month")).to_have_value(selected)
+                        page.locator("#holder-query").fill("absent-example-987654321")
+                        expect(page.locator("#holder-status")).to_contain_text("No matching entries")
+                        page.locator("#clear-holders").click()
+                        assert visible.count() == sum(r["licence_count"] for r in regulators if r["id"] == "tobique")
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
                     assert not errors, errors
                     page.close()
                 browser.close()

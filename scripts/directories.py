@@ -1,5 +1,6 @@
 """Readable, source-linked pages for the eight authority files and review inbox."""
 from html import escape
+from tobique import tobique_calendar
 
 
 def write_directories(stage, ed, checks, render_page, link, put):
@@ -12,14 +13,21 @@ def write_directories(stage, ed, checks, render_page, link, put):
         enc = lambda value: escape(str(value),quote=True)
         title = reg["name"]+" — licence and enforcement records"
         current = reg.get("checked_at") or ed["built_at"]
+        description = reg["coverage"]
+        if rid == "tobique":
+            title = "Tobique gaming licence holders and published expiry dates"
+            description = "Search the Tobique Gaming Commission holder list by company, licence class and expiry month. Check the dated B2C and B2B rows against the official register."
         sections = [f'<h1>{enc(reg["name"])}</h1><p>{enc(reg["jurisdiction"])} · Snapshot dated {enc(current)}</p>',
-                    f'<p>{enc(reg["role"])}</p><p>{enc(reg["coverage"])}</p>',
+                    f'<p>{enc(reg["role"])}</p>',
                     f'<p>{link(reg["register_url"],"Official register")}',]
         if reg.get("enforcement_url"):
             sections[-1] += " · "+link(reg["enforcement_url"],"Official enforcement source")
         sections[-1] += "</p>"
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
+        if rid == "tobique":
+            sections.append(tobique_calendar(ed["operators"], reg, link))
+        sections.append(f'<p>{enc(reg["coverage"])}</p>')
         rows = [("Included licence records",reg["licence_count"]),("Published enforcement records",reg["action_count"]),
                 ("Distinct qualifying entity–case pairs",reg["case_count"]),("Entities with multiple qualifying cases from this regulator",reg["repeat_count"]),
                 ("Entities with later licensing evidence here after a confirmed foreign penalty",reg["foreign_count"])]
@@ -49,7 +57,7 @@ def write_directories(stage, ed, checks, render_page, link, put):
         else:
             sections.append('<p>This edition contains no reviewed named-entity action for this authority. Enforcement activity may also be unpublished or reported elsewhere.</p>')
         sections.append(f'<p>{link("../../#regulators","Open the interactive comparison")} · {link("../","Browse all authorities")}</p>')
-        put(stage/route/"index.html",render_page(route,title,reg["coverage"],"".join(sections)))
+        put(stage/route/"index.html",render_page(route,title,description,"".join(sections)))
         cards.append(f'<li>{link("./"+rid+"/",reg["name"])} — {enc(reg["jurisdiction"])}. {reg["licence_count"]:,} licence records and {reg["action_count"]:,} published enforcement records.</li>')
     desc = "Compare licence records, enforcement coverage, reporting periods and official sources."
     body = '<h1>Gambling regulators and their public records</h1><p>'+desc+'</p><ul>'+''.join(cards)+'</ul>'
