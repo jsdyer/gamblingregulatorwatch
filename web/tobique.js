@@ -6,8 +6,12 @@
   const month = page.querySelector('#holder-month');
   const groups = [...page.querySelectorAll('tbody[data-month]')];
   const bars = [...page.querySelectorAll('.expiry-bar')];
+  const preview = page.querySelector('#holder-preview');
+  // Allow names copied with different punctuation, spacing or accent marks.
+  const normal = value => value.normalize('NFD').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
   function update() {
-    const term = search.value.trim().toLocaleLowerCase();
+    const term = normal(search.value);
+    const matchesToShow = [];
     const counts = new Map();
     let visible = 0;
     for (const group of groups) {
@@ -16,10 +20,15 @@
       const inMonth = !month.value || month.value === group.dataset.month;
       for (const row of group.querySelectorAll('[data-holder]')) {
         const kind = row.dataset.class;
-        const matches = row.dataset.holder.toLocaleLowerCase().includes(term)
+        const matches = normal(row.dataset.holder).includes(term)
           && (!category.value || kind === category.value);
         row.hidden = !matches;
         if (matches) {
+          if (term && inMonth && matchesToShow.length < 5) {
+            const item = document.createElement('li');
+            item.append(row.querySelector('a').cloneNode(true), ' · '+kind+' · published expiry '+row.cells[2].textContent);
+            matchesToShow.push(item);
+          }
           byClass.set(kind, (byClass.get(kind) || 0) + 1);
           total += 1;
         }
@@ -42,9 +51,12 @@
       if (month.value === bar.dataset.month) bar.setAttribute('aria-current', 'true');
       else bar.removeAttribute('aria-current');
     }
+    preview.replaceChildren(...matchesToShow);
+    preview.hidden = !matchesToShow.length;
     page.querySelector('#holder-status').textContent = visible
       ? visible.toLocaleString() + ' matching licence ' + (visible === 1 ? 'entry.' : 'entries.')
-      : 'No matching entries. Try another name, class or month.';
+        + (term && visible > matchesToShow.length ? ' First five shown here. See the table for all matches.' : '')
+      : 'No matching entries in this snapshot. Try the legal name, clear the filters or check the official register.';
   }
   function setMonthFromHash() {
     month.value = [...month.options].find(option => option.value && location.hash === '#expiry-'+option.value)?.value || '';

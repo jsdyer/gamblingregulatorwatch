@@ -9,6 +9,10 @@ Choose a month in the Tobique expiry calendar and filter its holder rows by lice
 
 BML Group Limited’s Malta licence profile links to its historical corporate-registry entry in ICIJ and to the [CoolCode Field Note on Canadian connections in offshore records](https://coolcode.ca/field-notes/reading-offshore-records/). Corporate-registry appearances are stored separately from enforcement data.
 
+On the Tobique profile, type a legal name to see up to five matching entries above the calendar. Search ignores accents, spacing and punctuation. The table contains all matches and remains available without JavaScript. Name matching helps locate possible entries. Verify the company name and class with the Commission before interpreting a date. The separate warning list covers domains.
+
+Tobique-only holder summaries use the saved observation date and each class’s listed expiry. Where a profile has one observed Malta verification seal, its opening summary gives the seal status and observation date separately from any dated decision. Check the issuing authority for later changes.
+
 ## Reading the evidence
 
 - **Published actions** include suspensions, notices, settlements and revisions. A timeline may contain several stages of one matter. Distinct qualifying cases group eligible stages by authority, legal entity and case ID. Two cases may concern different conduct.

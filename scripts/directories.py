@@ -16,12 +16,18 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
         current = reg.get("checked_at") or ed["built_at"]
         description = reg["coverage"]
         if rid == "tobique":
-            title = "Tobique gaming licence holders and published expiry dates"
-            description = "Search the Tobique Gaming Commission holder list by company, licence class and expiry month. Check the dated B2C and B2B rows against the official register."
-        sections = [f'<h1>{enc(reg["name"])}</h1><p>{enc(reg["jurisdiction"])} · Snapshot dated {enc(current)}</p>',
+            title = "Tobique gaming licence lookup by company"
+            description = "Look up a Tobique gambling licence by company. Compare operator and supplier expiry dates, check website warnings and verify the listing with the Commission."
+        heading = title if rid == "tobique" else reg["name"]
+        sections = [f'<h1>{enc(heading)}</h1><p>{enc(reg["jurisdiction"])} · Snapshot dated {enc(current)}</p>',
                     f'<p>{enc(reg["role"])}</p>',
                     f'<p>{link(reg["register_url"],"Official register")}',]
-        if reg.get("enforcement_url"):
+        if rid == "tobique":
+            sections[1] = (f'<p>The {enc(reg["name"])} lists remote gambling operators and suppliers. '
+                           'Use this dated copy to find a company, then check the official register for its current entry.</p>')
+            if reg.get("enforcement_url"):
+                sections[-1] += " · "+link(reg["enforcement_url"],"Official website warnings")
+        elif reg.get("enforcement_url"):
             sections[-1] += " · "+link(reg["enforcement_url"],"Official enforcement source")
         sections[-1] += "</p>"
         if rid in checks.get("failed_sources",[]):

@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build import link
+from build import link, profile
 from cga_profile import cga_chronology, cga_summary
 from tobique import tobique_calendar
 from register_views import licence_rows, register_picker, year_chart
@@ -34,6 +34,24 @@ class RecordDates(unittest.TestCase):
         self.assertIn('id="expiry-2027-01"',calendar)
         self.assertNotIn("2027-02",calendar)
 
+
+    def test_holder_summary_keeps_classes_separate_and_uses_source_date(self):
+        op = dict(name="Example Company", actions=[], licences=[
+            dict(regulator="tobique", scope="B2B remote gambling", expiry_date="2026-01-01"),
+            dict(regulator="tobique", licence_class="B2C", expiry_date="2027-06-03")])
+        reg = dict(checked_at="2026-12-01", source_versions={"licences":{"observed":"2026-11-25"}})
+        text = profile(op, {"tobique":reg})
+        self.assertIn("checked on 2026-11-25", text)
+        self.assertIn("B2B expiry 2026-01-01, B2C expiry 2027-06-03", text)
+
+    def test_malta_summary_keeps_seal_and_decision_dates_separate(self):
+        op = dict(name="Example", licences=[dict(regulator="mga", date_basis="observed",
+                  date="2026-11-25", licence_id="EX/9", status="Cancelled")],
+                  actions=[dict(regulator="mga", date="2025-10-04", title="Suspension")])
+        text = profile(op, {"mga":{"name":"Malta Gaming Authority"}})
+        self.assertIn("EX/9", text)
+        self.assertIn("“Cancelled” on 2026-11-25", text)
+        self.assertIn("2025-10-04 — Suspension", text)
 
     def test_source_picker_and_years_use_only_the_regulators_own_date_field(self):
         row = dict(entity="Holder & Co", status="Listed", url="https://example.org/holder")

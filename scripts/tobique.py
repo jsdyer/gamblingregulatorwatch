@@ -11,6 +11,22 @@ def month_name(month):
 CLASSES = {"B2B": "B2B · suppliers", "B2C": "B2C · operators", "Unspecified": "Class unavailable"}
 
 
+def licence_class(row):
+    # Historical editions included the class at the start of scope.
+    category = row.get("licence_class") or row.get("scope", "").partition(" ")[0]
+    return category if category in {"B2B", "B2C"} else "Unspecified"
+
+
+def holder_summary(op, reg):
+    rows = [row for row in op["licences"] if row["regulator"] == "tobique"]
+    if not rows:
+        return ""
+    dates = sorted((licence_class(row), row.get("expiry_date") or "unavailable") for row in rows)
+    entries = ", ".join(f"{kind} expiry {day}" for kind, day in dates)
+    return (f'The Tobique Gaming Commission list checked on {observation_date(reg)} shows '
+            f'{op["name"]} ({entries}). Check the register for changes.')
+
+
 def grouped_expiries(operators):
     months = defaultdict(list)
     for op in operators:
@@ -18,10 +34,7 @@ def grouped_expiries(operators):
             if row["regulator"] != "tobique":
                 continue
             expiry = row.get("expiry_date", "")
-            # Editions saved before licence_class was added begin scope with the published class.
-            category = row.get("licence_class") or row.get("scope", "").partition(" ")[0]
-            if category not in {"B2B", "B2C"}:
-                category = "Unspecified"
+            category = licence_class(row)
             months[expiry[:7]].append((row["entity"], op["slug"], category, expiry))
     return dict(sorted(months.items(), key=lambda item: (not item[0], item[0])))
 
@@ -80,16 +93,20 @@ def tobique_calendar(operators, reg, link):
     holder_unit = "company" if len(holders) == 1 else "companies"
     classes = "".join(f'<option value="{c}">{CLASSES[c]}</option>' for c in categories)
     return f'''<section class="licence-calendar" aria-labelledby="calendar-title">
-<div class="expiry-desk"><h2 id="calendar-title">Published licence expiries</h2>
-<p>The holder list observed on <time>{escape(date_seen)}</time> contains <strong>{total:,} entries</strong> for {len(holders):,} named {holder_unit}. A company can appear under both licence classes.</p>
-<p>Choose a month to see the holders whose listed expiry falls there. A published expiry is a register entry. Renewal and enforcement decisions require their own evidence. Search by legal company name here. The Commission publishes website warnings in a separate list.</p>
-{chart_key(categories)}<div class="expiry-bars">{"".join(bars)}</div></div>
-<p>{link("https://coolcode.ca/field-notes/checking-a-tobique-gaming-licence/", "Compare Castle Point Limitada’s two licence entries")} to see how the B2C operator and B2B supplier rows each carry their own expiry date.</p>
+<p>Look up the legal company named on the gambling site. B2C identifies an operator and B2B identifies a supplier. For a website address, {link("../../records/warnings/tobique/","search Tobique domain warnings")} separately. A missing warning cannot confirm a licence.</p>
 <div class="licence-filters" hidden><label>Holder name<input id="holder-query" type="search" autocomplete="off" placeholder="Search the listed company names"></label>
 <label>Licence class<select id="holder-class"><option value="">All classes</option>{classes}</select></label>
 <label>Expiry month<select id="holder-month"><option value="">All months</option>{"".join(options)}</select></label>
 <button id="clear-holders" type="button" class="quiet">Clear filters</button></div>
 <p id="holder-status" role="status">{total:,} licence entries.</p>
+<ul id="holder-preview" hidden></ul>
+<p><a href="#holder-list">Jump to matching records</a> · {link(reg["register_url"],"Verify with the Commission")}</p>
+<div class="expiry-desk"><h2 id="calendar-title">Published licence expiries</h2>
+<p>The holder list observed on <time>{escape(date_seen)}</time> contains <strong>{total:,} entries</strong> for {len(holders):,} named {holder_unit}. A company can appear under both licence classes.</p>
+<p>The bars count entries by published expiry month for the selected name and class. Pick a month to narrow the table. A listed expiry alone cannot tell you whether a licence was renewed or revoked.</p>
+{chart_key(categories)}<div class="expiry-bars">{"".join(bars)}</div></div>
+<p>{link("https://coolcode.ca/field-notes/checking-a-tobique-gaming-licence/", "How to check a Tobique gaming licence")} · Follow one company across the operator and supplier lists.</p>
+<h2 id="holder-list" tabindex="-1">Licence holders by expiry month</h2>
 <table class="holder-table"><thead><tr><th scope="col">Listed company</th><th scope="col">Class</th><th scope="col">Published expiry</th></tr></thead>{"".join(groups)}</table>
 <p>{link(reg["register_url"],"Open the Commission’s current licence holder list")} · {link("../../records/warnings/tobique/","Check Tobique domain warnings")}</p></section>
-<script defer src="../../tobique.js"></script>'''
+<script defer src="../../tobique.js?v=lookup"></script>'''

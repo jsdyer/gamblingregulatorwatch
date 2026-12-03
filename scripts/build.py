@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
+from tobique import holder_summary
 from directories import write_directories, write_notices
 from register_views import licence_rows, register_picker
 from cga_profile import cga_chronology, cga_summary, focus_record
@@ -57,16 +58,29 @@ def action_text(a):
     return a.get("summary") or a["title"]
 
 
+def observed_seal(op):
+    seals = [row for row in op["licences"] if row["regulator"] == "mga" and row.get("date_basis") == "observed"]
+    return seals[0] if len(seals) == 1 else None
+
+
 def profile(op, regs):
     authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
     if authorities == {"cga"} and (answer := cga_summary(op, regs["cga"])):
         return answer
+    if authorities == {"tobique"} and not op["actions"]:
+        return holder_summary(op, regs["tobique"])
     summary = []
+    seal = observed_seal(op)
+    if seal:
+        ref = " (" + seal["licence_id"] + ")" if seal.get("licence_id") else ""
+        summary.append(f'The Malta Gaming Authority seal for {op["name"]}{ref} '
+                       f'showed “{seal["status"]}” on {seal["date"]}.')
     if op["actions"]:
         latest = op["actions"][0]
         summary.append(f'{regs[latest["regulator"]]["name"]} records an action dated {latest["date"]} — {latest["title"]}.')
-    if op["licences"]:
-        names = sorted({regs[l["regulator"]]["name"] for l in op["licences"]})
+    others = [row for row in op["licences"] if row != seal]
+    if others:
+        names = sorted({regs[l["regulator"]]["name"] for l in others})
         summary.append(f'Licence evidence appears in {", ".join(names)}.')
     return " ".join(summary)
 
@@ -76,6 +90,16 @@ def profile_page(op, regs, note):
     path = "records/" + op["slug"] + "/"
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
     title = op["name"]+" — licence and enforcement records"
+    authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
+    if authorities == {"tobique"} and op["licences"] and not op["actions"]:
+        title = op["name"] + " — Tobique gaming licence records"
+        rows.append('<p>' + official(regs["tobique"]["register_url"], "Check the Commission’s current list")
+                    + ' · ' + link("../../regulators/tobique/", "Search all Tobique licence holders") + '</p>')
+    if seal := observed_seal(op):
+        rows.append('<p>' + official(seal["url"], "Check the Malta Gaming Authority seal") + '</p>')
+    if authorities == {"mga"}:
+        title = op["name"] + (" — Malta gaming licence and decisions" if op["licences"] and op["actions"]
+                              else " — Malta Gaming Authority records")
     if cga := focus_record(op):
         ref = cga.get("licence_id")
         if all(row["regulator"] == "cga" for row in op["actions"] + op["licences"]):

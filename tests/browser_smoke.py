@@ -101,6 +101,15 @@ def main():
                     expect(page.locator("#comparison")).to_contain_text("Distinct eligible cases")
                     if any(reg["id"] == "tobique" and reg["licence_count"] for reg in regulators):
                         page.goto(url + "regulators/tobique/")
+                        holder = page.locator(".holder-table [data-holder]").first.get_attribute("data-holder")
+                        page.locator("#holder-query").fill(".".join(holder.upper()))
+                        preview = page.locator("#holder-preview li")
+                        expect(preview.first).to_contain_text("published expiry")
+                        assert 1 <= preview.count() <= 5
+                        assert preview.first.locator("a").get_attribute("href").startswith("../../records/")
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                        page.locator("#clear-holders").click()
+                        expect(page.locator("#holder-preview")).to_be_hidden()
                         first = page.locator(".expiry-bar").first
                         first.click()
                         selected = first.get_attribute("data-month")
