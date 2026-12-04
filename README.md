@@ -24,7 +24,7 @@ Tobique-only holder summaries use the saved observation date and each class’s 
 
 ## Updates
 
-GitHub Actions is configured for **Friday at 09:43 UTC**, with manual dispatch. Each register importer validates its data before replacing the saved source. The job tests the code, rebuilds the explorer, source-linked profiles and sitemap, and publishes the same edition to GitHub Pages. A push rebuilds the existing snapshots. A green code build alone gives no evidence of a new source download.
+GitHub Actions is configured for **Friday at 09:43 UTC**, with manual dispatch. Each register importer validates its data before replacing the saved source. The job tests the code, rebuilds the explorer, source-linked profiles and sitemap, and publishes the same edition to GitHub Pages. A push to main that changes a collector, the regulator list or the refresh script also runs collection, so a parser repair is tested against official sources. Other pushes rebuild the existing snapshots. A green code build alone gives no evidence of a new source download.
 
 The release includes the source observation date, register scope and underlying decision dates. Each authority has an independent refresh result. A partial run can publish successful sources alongside the last valid records for failed sources, exposes that fact in the source status and raises a workflow failure after deployment. If every import fails, publication stops. Git history preserves committed editions. The separate notice index collects official publication links for Ontario, Kahnawà:ke and Malta. Newly seen links enter the review queue. Human-reviewed actions and identity proofs require review when publications or appeal outcomes change. The Australia index includes a manual source link.
 
@@ -52,6 +52,10 @@ python -m http.server 8000 --directory dist
 ```
 
 Open [the local explorer](http://localhost:8000/). To run the desktop and phone checks, install `tests/browser-requirements.txt`, run `python -m playwright install chromium`, and then `python tests/browser_smoke.py`. The offline build uses the included source snapshots. To perform real source downloads, run `python scripts/refresh.py`, inspect `sources/check.json`, and rebuild.
+
+Australian downloads retry transient failures up to twice. Failed imports retain their previous dates. The final reporting job names any sources retained after publication.
+
+Dutch enforcement receipts in `collectors/ksa-reviewed.json` normally pin the regulator page text. For the Council of State ruling of November 25, 2026 (ECLI:NL:RVS:2026:6773), the public link still opens the court page. The collector verifies the complete ruling and summary against the [Dutch judiciary XML edition](https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RVS:2026:6773). This keeps changes to page controls outside the checksum. If a digest changes, review the judgment, including remedies and dates, update any affected action stages and only then record the new digest from `judgment_digest` or `page_digest`.
 
 ## Expand or customize
 

@@ -2,8 +2,10 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch, MagicMock
+from urllib.error import HTTPError
 
-from collectors.acma import EXPORT, NT, licences, refresh
+from collectors.acma import EXPORT, NT, licences, refresh, fetch
 
 
 REGISTER = [{'trading_name':'Example Sports','license_holder':'Example Pty Ltd','url':'https://sports.example',
@@ -15,6 +17,25 @@ TERRITORY = '''<table summary="Sports bookmakers and betting exchange operators 
 
 
 class AcmaSource(unittest.TestCase):
+    @patch('collectors.acma.time.sleep')
+    @patch('collectors.acma.urlopen')
+    def test_retry_is_bounded_and_does_not_repeat_denials(self, open_url, sleep):
+        response = MagicMock()
+        response.__enter__.return_value.read.return_value = b'official response'
+        open_url.side_effect = [TimeoutError(), response]
+        self.assertEqual(fetch(EXPORT), b'official response')
+        sleep.assert_called_once_with(3)
+        open_url.reset_mock()
+        open_url.side_effect = TimeoutError()
+        with self.assertRaises(TimeoutError):
+            fetch(EXPORT)
+        self.assertEqual(open_url.call_count, 3)
+        open_url.reset_mock()
+        open_url.side_effect = HTTPError(EXPORT, 403, 'Denied', None, None)
+        with self.assertRaises(HTTPError):
+            fetch(EXPORT)
+        open_url.assert_called_once()
+
     def test_active_depends_on_territory_register_match(self):
         row, = licences(REGISTER, TERRITORY, '2026-11-27')
         self.assertEqual((row['url'], row['date'], row['status_as_of']), (NT, '2026-11-27', '2026-11-26'))

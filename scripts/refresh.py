@@ -55,8 +55,6 @@ def main():
                "source_checks": dict(previous.get("source_checks",{}))}
     if previous.get("checked_at"):
         receipt["checked_at"] = previous["checked_at"]
-    if all(results.values()):
-        receipt["checked_at"] = timestamp
     receipt["source_checks"].update({k:timestamp for k,ok in results.items() if ok})
     inbox = ROOT/"sources/notice-index.json"
     try:
@@ -68,12 +66,14 @@ def main():
     except (OSError,ValueError,KeyError,subprocess.SubprocessError) as error:
         print(f"Retaining publication inbox after error: {error}",file=sys.stderr)
         receipt["failed_notice_indexes"]=["notice collection"]
-    warnings = subprocess.run([sys.executable,str(ROOT/"collectors/operator_warnings.py")],cwd=ROOT,timeout=180)
-    receipt["failed_warning_lists"] = ["domain warnings"] if warnings.returncode else []
-    if warnings.returncode and previous.get("checked_at"):
-        receipt["checked_at"] = previous["checked_at"]
-    elif warnings.returncode:
-        receipt.pop("checked_at", None)
+    try:
+        warnings = subprocess.run([sys.executable,str(ROOT/"collectors/operator_warnings.py")],cwd=ROOT,timeout=180)
+        receipt["failed_warning_lists"] = ["domain warnings"] if warnings.returncode else []
+    except (OSError, subprocess.SubprocessError) as error:
+        print(f"Retaining warning lists after error: {error}", file=sys.stderr)
+        receipt["failed_warning_lists"] = ["domain warnings"]
+    if not any(receipt[key] for key in ("failed_sources", "failed_notice_indexes", "failed_warning_lists")):
+        receipt["checked_at"] = timestamp
     path.write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {sum(results.values())} of {len(results)} register imports.")
 

@@ -5,6 +5,9 @@ from html import unescape
 from html.parser import HTMLParser
 import json
 import re
+import time
+from http.client import IncompleteRead, RemoteDisconnected
+from urllib.error import HTTPError, URLError
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 from urllib.parse import urlsplit
@@ -18,8 +21,20 @@ FIELDS = {'trading_name', 'license_holder', 'licensing_authority', 'url'}
 
 
 def fetch(url):
-    with urlopen(Request(url, headers={'User-Agent':'CoolCode Gambling Regulator Watch/1.0'}), timeout=45) as response:
-        return response.read()
+    request = Request(url, headers={'User-Agent':'CoolCode Gambling Regulator Watch/1.0'})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=95) as response:
+                return response.read()
+        except HTTPError as error:
+            if error.code not in (408, 500, 502, 503, 504) or attempt == 2:
+                raise
+        except (TimeoutError, URLError, IncompleteRead, RemoteDisconnected, ConnectionResetError):
+            if attempt == 2:
+                raise
+        delay = (3, 10)[attempt]
+        print(f"Temporary download failure for {url}. Retrying in {delay} seconds.", flush=True)
+        time.sleep(delay)
 
 
 def clean(text):

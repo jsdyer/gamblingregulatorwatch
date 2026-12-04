@@ -5,8 +5,11 @@ import hashlib
 import json
 from pathlib import Path
 from urllib.parse import urlparse
-from lxml import html
-from public_register_io import arguments, download, write_output
+from lxml import etree, html
+if __package__:
+    from .public_register_io import arguments, download, write_output
+else:
+    from public_register_io import arguments, download, write_output
 
 BASE = "https://kansspelautoriteit.nl"
 API = BASE + "/api/gambling-providers"
@@ -20,6 +23,34 @@ def page_digest(page):
         raise ValueError("KSA source layout changed")
     text = " ".join(article[0].text_content().split())
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def judgment_digest(page, ecli):
+    """Pin the complete official ruling and summary, independent of website controls."""
+    root = etree.fromstring(page, parser=etree.XMLParser(resolve_entities=False, no_network=True))
+    if root.tag != "open-rechtspraak" or root.getroottree().docinfo.doctype:
+        raise ValueError("Expected a Rechtspraak judgment export")
+    parts = [ecli]
+    for tag, suffix in (("inhoudsindicatie", "INH"), ("uitspraak", "DOC")):
+        nodes = root.findall("{http://www.rechtspraak.nl/schema/rechtspraak-1.0}" + tag)
+        if len(nodes) != 1 or nodes[0].get("id") != ecli + ":" + suffix:
+            raise ValueError("Unexpected judgment identity or missing text")
+        text = " ".join("".join(nodes[0].itertext()).split())
+        if not text:
+            raise ValueError("Empty judgment text")
+        parts.append(text)
+    return hashlib.sha256("\n".join(parts).encode("utf-8")).hexdigest()
+
+
+def verify_receipt(url, receipt, cache):
+    if isinstance(receipt, str):
+        actual, expected = page_digest(download(url, cache)), receipt
+    else:
+        ecli = receipt["ecli"]
+        source = "https://data.rechtspraak.nl/uitspraken/content?id=" + ecli
+        actual, expected = judgment_digest(download(source, cache), ecli), receipt["sha256"]
+    if actual != expected:
+        raise ValueError("KSA decision text changed. Check amounts, objections and appeal outcomes before republishing: " + url)
 
 
 def collect(args):
@@ -53,9 +84,7 @@ def collect(args):
         terms.append(data)
     review=json.loads(Path(__file__).with_name("ksa-reviewed.json").read_text())
     def check(item):
-        u,expected=item
-        if page_digest(download(u,args.cache))!=expected:
-            raise ValueError("KSA decision text changed. Check amounts, objections and appeal outcomes before republishing: "+u)
+        verify_receipt(*item, args.cache)
     with ThreadPoolExecutor(max_workers=4) as pool: list(pool.map(check,review["receipts"].items()))
     actions=review["actions"]
     if len({r["id"] for r in actions})!=len(actions) or any(r["url"] not in review["receipts"] for r in actions):
