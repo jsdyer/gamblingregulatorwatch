@@ -3,7 +3,7 @@
 Explore public gambling licence and enforcement records by legal entity, trading name or authority. Choose a jurisdiction on the opening screen to inspect its sources and see which dates are available. Use **Compare regulators** to inspect the population, period and source behind a count. The operator and regulator directories also work with JavaScript disabled.
 
 <!-- coolcode:guide -->
-Search by legal entity or a source-listed trading name. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals.
+Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals.
 Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number.
 <!-- /coolcode:guide -->
 

@@ -2,7 +2,7 @@
   "id": "gamblingregulatorwatch",
   "title": "Gambling Regulator Watch",
   "task_label": "Gambling Operator Licences and Enforcement Records",
-  "description": "Look up a gambling operator, trace regulatory decisions and compare licence records across jurisdictions.",
+  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public registers.",
   "category": "explorers",
   "tags": [
     "gambling",

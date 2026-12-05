@@ -9,6 +9,13 @@ site="https://coolcode.ca/gamblingregulatorwatch/"
 ed=json.loads((root/"data/edition.json").read_text())
 sitemap=[item.text for item in ET.parse(root/"sitemap.xml").findall('.//{*}loc')]
 assert len(sitemap)==len(set(sitemap))
+# Individual profiles can be opened directly, including ones outside the sitemap.
+icon = root / "favicon.svg"
+assert icon.is_file() and ET.parse(icon).getroot().tag == "{http://www.w3.org/2000/svg}svg"
+for page in root.rglob("*.html"):
+ head = html.fromstring(page.read_bytes().partition(b"</head>")[0])
+ links = head.xpath('//link[@rel="icon"]/@href')
+ assert len(links) == 1 and (page.parent / urlsplit(links[0]).path).resolve() == icon, page
 n=0
 for u in sitemap:
  p=root/u.removeprefix(site)/"index.html"

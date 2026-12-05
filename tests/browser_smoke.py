@@ -62,6 +62,21 @@ def main():
                     page.screenshot(path=str(screenshots / f"{name}.png"), full_page=True)
 
                     query = page.get_by_role("searchbox", name="Operator or regulator")
+                    panel = picker.locator("[data-source-panel]:visible")
+                    rid = panel.get_attribute("data-source-panel")
+                    panel.get_by_role("button", name="Find operators here").press("Enter")
+                    expect(page.locator("#regulator-filter")).to_have_value(rid)
+                    expect(page.locator("#operators-title")).to_be_focused()
+                    if panel.get_by_role("button", name="Operators with actions").count():
+                        panel.get_by_role("button", name="Operators with actions").click()
+                        expect(page.locator("#record-filter")).to_have_value("actions")
+                    ref = next(l["licence_id"] for op in operators for l in op["licences"] if l.get("licence_id"))
+                    page.locator("#quick-query").fill(ref)
+                    page.locator("#quick-query").press("Enter")
+                    expect(query).to_have_value(ref)
+                    expect(page.locator("#regulator-filter")).to_have_value("")
+                    expect(page.locator("#record-filter")).to_have_value("")
+                    expect(page.locator(".matched-id a").first).to_contain_text(ref)
                     query.fill(person["name"])
                     row = page.locator("#operator-list article").filter(has=page.get_by_role("link", name=person["name"], exact=True)).first
                     expect(row).to_be_visible()

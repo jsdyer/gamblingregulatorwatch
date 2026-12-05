@@ -111,6 +111,15 @@ export function matchesRecord(operator, recordType, regId = '') {
   return cases.size >= 2;
 }
 
+// Keep punctuation in licence references so distinct identifiers stay distinct.
+export function licenceMatch(operator, query, regulator = '') {
+  const term = normalize(query);
+  if (!term) return undefined;
+  return operator.licences.find(record =>
+    (!regulator || record.regulator === regulator) &&
+    normalize(record.licence_id).includes(term));
+}
+
 function findOperators() {
   const query = normalize(element('query').value);
   const regId = element('regulator-filter').value;
@@ -121,7 +130,7 @@ function findOperators() {
     const authorities = membership(operator);
     if (regId && !authorities.has(regId)) return false;
     if (query && !normalize(operator.name).includes(query) && !otherNames(operator).some(name => normalize(name).includes(query)) &&
-        ![...authorities].some(id => matchingIds.has(id))) return false;
+        ![...authorities].some(id => matchingIds.has(id)) && !licenceMatch(operator, query, regId)) return false;
     return matchesRecord(operator, recordType, regId);
   });
   renderRegulatorMatches(regulatorMatch.filter(reg => !regId || reg.id === regId));
@@ -152,6 +161,13 @@ function renderList() {
     const query = normalize(element('query').value);
     const alias = query && otherNames(operator).find(name => normalize(name).includes(query));
     if (alias) body.append(node('p', 'Source-listed name or site: ' + alias));
+    const licence = licenceMatch(operator, query, element('regulator-filter').value);
+    if (licence) {
+      const line = node('p', 'Matching licence · ', 'matched-id');
+      const title = licence.licence_id + ' · ' + authorityName(licence.regulator);
+      line.append(sourceLink(title, licence.url) || localLink(title, profileURL(operator)));
+      body.append(line);
+    }
     const button = node('button', 'Preview', 'quiet');
     button.type = 'button';
     button.setAttribute('aria-label', 'Preview records for ' + operator.name);
@@ -350,6 +366,38 @@ function filtersChanged() {
   findOperators();
 }
 
+function searchFromOpening(query, regulator, recordType) {
+  element('query').value = query;
+  element('regulator-filter').value = regulator;
+  element('record-filter').value = recordType;
+  filtersChanged();
+  element('operators-title').tabIndex = -1;
+  element('operators-title').focus({preventScroll:true});
+  element('operators').scrollIntoView({block:'start'});
+}
+
+function enableSearchShortcuts() {
+  const quick = element('quick-search');
+  quick.addEventListener('submit', event => {
+    event.preventDefault();
+    searchFromOpening(element('quick-query').value.trim(), '', '');
+  });
+  quick.hidden = false;
+  for (const panel of document.querySelectorAll('[data-source-panel]')) {
+    const id = panel.dataset.sourcePanel;
+    const actions = node('div', undefined, 'register-actions');
+    const options = [['Find operators here', '']];
+    if (regulators.get(id).action_count) options.push(['Operators with actions', 'actions']);
+    for (const [label, type] of options) {
+      const button = node('button', label);
+      button.type = 'button';
+      button.addEventListener('click', () => searchFromOpening('', id, type));
+      actions.append(button);
+    }
+    panel.append(actions);
+  }
+}
+
 function enableRegisterPicker() {
   const buttons = document.querySelectorAll('.source-picker [data-source]');
   const panels = document.querySelectorAll('.source-picker [data-source-panel]');
@@ -406,6 +454,7 @@ async function start() {
   element('load-status').hidden = true;
   element('operator-workspace').hidden = false;
   element('comparison-workspace').hidden = !sorted.length;
+  enableSearchShortcuts();
   findOperators();
   renderComparison();
   const slug = new URLSearchParams(location.search).get('operator');

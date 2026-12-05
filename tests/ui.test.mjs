@@ -41,3 +41,12 @@ test('record names and domains remain searchable aliases of the labelled legal e
     actions:[{entity:'Parent Limited', title:'Case about a different company'}]};
   assert.deepEqual(otherNames(entity), ['Parent Limited', 'Example Brand', 'example.test']);
 });
+
+test('licence references preserve punctuation, accept partial matches and respect jurisdiction', async () => {
+  const {licenceMatch} = await import('../web/app.mjs');
+  const op = {licences:[{regulator:'one'}, {regulator:'two', licence_id:'OGL/123/4'}]};
+  assert.equal(licenceMatch(op,' ogl/123 ','two'), op.licences[1]);
+  assert.equal(licenceMatch(op,'123','one'), undefined);
+  assert.equal(licenceMatch(op,'1234'), undefined);
+  assert.equal(licenceMatch(op,''), undefined);
+});

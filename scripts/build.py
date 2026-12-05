@@ -46,10 +46,10 @@ def shell(path, title, desc, body):
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {NAME}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="{root}style.css"><link rel="icon" href="{root}favicon.svg">
+<link rel="stylesheet" href="{root}style.css"><link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=2"><meta name="theme-color" content="#212442">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="gamblingregulatorwatch"><a class="skip" href="#main">Skip to evidence</a>
-<header class="masthead"><div class="wrap masthead-inner">{link(root, NAME)} {link("https://coolcode.ca/", "CoolCode.ca")}</div></header>
+<header class="masthead"><div class="wrap masthead-inner record-brand">{link(root, NAME)} {link("https://coolcode.ca/", "CoolCode.ca")}</div></header>
 <main class="wrap profile" id="main">{body}</main>
 <footer class="wrap">{link(root+"records/", "All operator records")} · {link(root+"#coverage", "Sources and coverage")} · {link("https://coolcode.ca/report/?tool=gamblingregulatorwatch", "Report a correction")}</footer></body></html>'''
 

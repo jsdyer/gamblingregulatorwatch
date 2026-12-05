@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Gambling Regulator Watch · Operator Licences and Enforcement Records · CoolCode</title>
-  <meta name="description" content="Find gambling operators by legal name, read published regulatory actions and compare the coverage of licence and enforcement records by regulator.">
+  <meta name="description" content="Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public registers.">
   <link rel="canonical" href="https://coolcode.ca/gamblingregulatorwatch/">
-  <meta name="theme-color" content="#173c35">
-  <link rel="icon" href="./favicon.svg">
+  <meta name="theme-color" content="#212442">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
   <link rel="stylesheet" href="./style.css">
   <script type="module" src="./app.mjs"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
@@ -23,17 +23,22 @@
 <main id="main" class="wrap">
   <div class="opening">
     <div class="introduction">
+      <div class="identity">Independent register search</div>
       <h1>Gambling<br><em>Regulator Watch</em></h1>
-      <p>Find a gambling operator by legal name. Read its published licence records and regulatory decisions.</p>
-      <a class="directory-link" href="#operators">Search operators</a> · <a class="directory-link" href="./records/">Browse all profiles</a>
+      <p>Look up a gambling operator and follow its licence records and regulatory decisions back to the issuing authority.</p>
+      <form id="quick-search" role="search" aria-label="Search all registers" hidden>
+        <label for="quick-query">Company, brand or licence number</label>
+        <div><input type="search" id="quick-query" autocomplete="off" placeholder="Search all registers" required><button>Search</button></div>
+      </form>
+      <a class="directory-link" href="./records/warnings/">Check domain warnings</a> · <a class="directory-link" href="./records/">Browse all profiles</a>
     </div>
     {{REGISTER_PICKER}}
   </div>
 
   <section id="operators" class="desk" aria-labelledby="operators-title">
-    <div class="section-top"><div><h2 id="operators-title">Find an operator</h2><p>Search a legal name, brand, regulator or jurisdiction.</p></div><p class="edition" id="edition"></p></div>
+    <div class="section-top"><div><h2 id="operators-title">Find an operator</h2><p>Search by legal name, brand, published licence number, regulator or jurisdiction. Some registers omit licence numbers.</p></div><p class="edition" id="edition"></p></div>
     <div class="search-controls">
-      <label>Operator or regulator<input id="query" type="search" autocomplete="off" placeholder="Name, brand or jurisdiction"></label>
+      <label>Operator or regulator<input id="query" type="search" autocomplete="off" placeholder="Name, number or jurisdiction"></label>
       <label>Regulator<select id="regulator-filter"><option value="">All regulators</option></select></label>
       <label>Show operators with<select id="record-filter">
         <option value="">Any included record</option><option value="licences">A licence record</option>
