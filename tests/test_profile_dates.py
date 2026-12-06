@@ -77,3 +77,14 @@ class RecordDates(unittest.TestCase):
         self.assertIn("Holder &amp; Co", chart)
         self.assertNotIn("2026-09-08", chart)
         self.assertNotIn("2028-01-03", chart)
+
+class DirectoryTest(unittest.TestCase):
+    def test_regulator_scope_and_escaping(self):
+        from directories import operator_directory
+        regs = {"mga": {"name": "Malta"}, "other": {"name": "Other"}}
+        ops = [{"slug":"one", "name":"A & B", "actions":[], "licences":[
+            {"regulator":"mga", "licence_id":"MGA/1"}, {"regulator":"other", "licence_id":"OTHER/2"}]}]
+        html = operator_directory(ops, regs, link, "../../records/", only="mga")
+        self.assertIn("A &amp; B", html)
+        self.assertIn("MGA/1", html)
+        self.assertNotIn("OTHER/2", html)

@@ -18,7 +18,11 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
         if rid == "tobique":
             title = "Tobique gaming licence lookup by company"
             description = "Look up a Tobique gambling licence by company. Compare operator and supplier expiry dates, check website warnings and verify the listing with the Commission."
-        heading = title if rid == "tobique" else reg["name"]
+        if rid == "mga":
+            title = "Malta Gaming Authority (MGA) licence lookup and enforcement records"
+            description = ("Search the included Malta gaming records by company or licence number. "
+                           "Read dated decisions and follow the official MGA register to verify a listing.")
+        heading = title if rid in {"tobique", "mga"} else reg["name"]
         sections = [f'<h1>{enc(heading)}</h1><p>{enc(reg["jurisdiction"])} · Snapshot dated {enc(current)}</p>',
                     f'<p>{enc(reg["role"])}</p>',
                     f'<p>{link(reg["register_url"],"Official register")}',]
@@ -32,6 +36,10 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
         sections[-1] += "</p>"
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
+        if rid == "mga":
+            sections.append('<p>This collection covers selected companies. A missing result cannot establish licence status.</p>'
+                            '<p><a href="#decisions">Jump to decisions and notices</a></p>'
+                            + operator_directory(ed["operators"], regs, link, "../../records/", only=rid))
         if rid == "tobique":
             sections.append(tobique_calendar(ed["operators"], reg, link))
         elif rid in {"cga", "ksa"}:
@@ -59,12 +67,12 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
                 if a["regulator"]==rid:
                     rows.append((a["date"],op,a))
         if rows:
-            sections.append('<h2>Included decisions and notices</h2><ul>')
+            sections.append('<h2 id="decisions">Included decisions and notices</h2><ul>')
             for _,op,a in sorted(rows,key=lambda item:item[0],reverse=True):
                 sections.append(f'<li>{enc(a["date"])} · {link("../../records/"+op["slug"]+"/",op["name"])} · {enc(a["title"])} · {link(a["url"],"Official record")}</li>')
             sections.append('</ul>')
         else:
-            sections.append('<p>This edition contains no reviewed named-entity action for this authority. Enforcement activity may also be unpublished or reported elsewhere.</p>')
+            sections.append('<p id="decisions">This edition contains no reviewed named-entity action for this authority. Enforcement activity may also be unpublished or reported elsewhere.</p>')
         sections.append(f'<p>{link("../../#regulators","Open the interactive comparison")} · {link("../","Browse all authorities")}</p>')
         put(stage/route/"index.html",render_page(route,title,description,"".join(sections)))
         cards.append(f'<li>{link("./"+rid+"/",reg["name"])} — {enc(reg["jurisdiction"])}. {reg["licence_count"]:,} licence records and {reg["action_count"]:,} published enforcement records.</li>')
@@ -96,3 +104,28 @@ def write_notices(stage,inbox,render_page,link,put):
                 nodes.append("<li>"+link(n["url"],n["title"])+" · "+escape(date)+" · "+state+"</li>")
             nodes.append('</ul>')
     put(stage/"notices/index.html", render_page("notices/","Official gambling notices to review","Browse recently listed publications in selected official regulator indexes.",''.join(nodes)))
+
+
+def operator_directory(operators, regs, link, prefix, only=None):
+    rows = []
+    for op in sorted(operators, key=lambda op: op["name"].casefold()):
+        records = [r for r in op["licences"] + op["actions"] if only is None or r["regulator"] == only]
+        if not records:
+            continue
+        authorities = sorted({r["regulator"] for r in records})
+        numbers = sorted({r["licence_id"] for r in records if r.get("licence_id")})
+        names = " · ".join(regs[r]["name"] for r in authorities)
+        info = " · ".join([names, *numbers])
+        rows.append(f'<li data-authorities="{escape(" ".join(authorities))}">'
+                    + link(prefix + op["slug"] + "/", op["name"]) + f'<small>{escape(info)}</small></li>')
+    select = ""
+    if not only:
+        options = "".join(f'<option value="{escape(key)}">{escape(reg["name"])}</option>' for key, reg in regs.items())
+        select = f'<label>Authority<select id="authority-filter"><option value="">All authorities</option>{options}</select></label>'
+    script = "../" if not only else "../../"
+    return ('<div class="directory-search" hidden><label>Company or licence number'
+            '<input id="operator-filter" type="search" autocomplete="off"></label>' + select +
+            '<button type="button" id="clear-directory">Clear filters</button>'
+            '<p role="status" id="directory-total"></p></div>'
+            '<ul class="record-index">' + "".join(rows) + '</ul>'
+            f'<script defer src="{script}directory.js"></script>')

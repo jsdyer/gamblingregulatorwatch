@@ -11,7 +11,7 @@ from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
 from tobique import holder_summary
-from directories import write_directories, write_notices
+from directories import write_directories, write_notices, operator_directory
 from register_views import licence_rows, register_picker
 from cga_profile import cga_chronology, cga_summary, focus_record
 
@@ -45,7 +45,7 @@ def shell(path, title, desc, body):
     return f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {NAME}</title><meta name="description" content="{e(desc)}">
-<link rel="canonical" href="{BASE}{path}"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
+<link rel="canonical" href="{BASE}{path}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
 <link rel="stylesheet" href="{root}style.css"><link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=2"><meta name="theme-color" content="#212442">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
 <body data-tool-id="gamblingregulatorwatch"><a class="skip" href="#main">Skip to evidence</a>
@@ -85,12 +85,25 @@ def profile(op, regs):
     return " ".join(summary)
 
 
-def profile_page(op, regs, note):
+def profile_page(op, regs, note, status):
     summary = profile(op, regs)
     path = "records/" + op["slug"] + "/"
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
     title = op["name"]+" — licence and enforcement records"
     authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
+    checks = []
+    for rid in sorted(authorities):
+        reg = regs[rid]
+        checked = reg.get("checked_at") or "date unavailable"
+        warning = ""
+        if rid in status.get("failed_sources", []):
+            warning = f'<strong>Earlier records retained. The check on {e(status["last_attempt"][:10])} was incomplete.</strong> '
+        checks.append('<p>' + warning + link("../../regulators/"+rid+"/", reg["name"])
+                      + ' · Last successful source check ' + e(checked) + ' · '
+                      + official(reg["register_url"], "Open official register") + '</p>')
+    rows.insert(1, '<aside class="verify-register" aria-label="Verify the dated evidence">'
+                   'Check the official source for current status. The dates below describe this collection.'
+                   + ''.join(checks) + '</aside>')
     if authorities == {"tobique"} and op["licences"] and not op["actions"]:
         title = op["name"] + " — Tobique gaming licence records"
         rows.append('<p>' + official(regs["tobique"]["register_url"], "Check the Commission’s current list")
@@ -227,19 +240,22 @@ def render(stage, ed):
     html = html.replace("</main>", '<section class="coverage"><div><h2>Sources and updates</h2></div><div class="coverage-copy"><p>'+more+'</p>'+related+'</div></section></main>')
     html = add_search_metadata(html,tool,category="ReferenceApplication")
     put(stage/"index.html",html)
+    # These frequently opened single-register records include dated licence evidence.
+    reviewed = {"just-entertainment-b-v-0fa2d1f8c3", "3-102-087919-s-r-l-6945b32de8"}
     for op in ops:
         page = "records/"+op["slug"]+"/"
         note = next((notes[l["licence_id"]] for l in op["licences"]
                      if l["regulator"]=="mga" and l.get("licence_id") in notes),None)
-        put(stage/page/"index.html",profile_page(op,regs,note))
+        put(stage/page/"index.html",profile_page(op,regs,note,status))
         # Curate discovery around substantive decisions or cross-register evidence.
-        if page in examples or note or op["actions"] or len({l["regulator"] for l in op["licences"]})>1:
+        if op["slug"] in reviewed or page in examples or note or op["actions"] or len({l["regulator"] for l in op["licences"]})>1:
             pages.append(page)
-    ordered = sorted(ops,key=lambda op:op["name"].casefold())
-    anchors = [f'<li>{link("./"+op["slug"]+"/",op["name"])}</li>' for op in ordered]
-    body = (f'<h1>Gambling operator records</h1><p>Find licence entries and regulatory decisions for {len(ops):,} named entities. Latest included source snapshot {e(ed["built_at"])}.</p>'
-            f'<p>{link("./warnings/","Search regulator domain warnings")} · {link("../#operators","Search and filter records")} · {link("../#coverage","Read the coverage notes")}</p><ul class="record-index">'+''.join(anchors)+'</ul>')
-    put(stage/"records/index.html",shell("records/","Gambling operator records by legal name","Browse published gambling licences and enforcement records by legal entity.",body))
+    body = (f'<h1>Gambling operator records</h1><p>Find licence entries and regulatory decisions for {len(ops):,} named entities. '
+            'Each authority has its own coverage and check date. Verify current status with the official register.</p>'
+            f'<p>{link("./warnings/","Search regulator domain warnings")} · {link("../#operators","Explore decisions")} · {link("../#coverage","Read the coverage notes")}</p>'
+            + operator_directory(ops, regs, link, "./"))
+    put(stage/"records/index.html",shell("records/","Gambling licence lookup by company or licence number",
+        "Filter published gambling records by legal name, licence number or regulator. Check dated decisions and follow links to the official registers.",body))
     root = ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")
     for path in sorted(pages):
         ET.SubElement(ET.SubElement(root,"url"),"loc").text=BASE+path

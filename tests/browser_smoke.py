@@ -38,6 +38,13 @@ def main():
                     page = browser.new_page(viewport={"width": width, "height": height})
                     errors = []
                     page.on("pageerror", lambda e: errors.append(str(e)))
+                    page.goto(url + "records/")
+                    page.fill("#operator-filter", person["name"])
+                    assert page.locator(f'.record-index a[href="./{person["slug"]}/"]').is_visible()
+                    page.fill("#operator-filter", "no-match-987654321")
+                    expect(page.locator("#directory-total")).to_contain_text("No match")
+                    page.click("#clear-directory")
+                    expect(page.locator(".record-index li:visible")).to_have_count(len(operators))
                     page.goto(url)
                     expect(page.locator("#operator-workspace")).to_be_visible()
                     feature = page.locator(".featured-record")

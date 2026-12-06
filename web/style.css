@@ -235,3 +235,10 @@ footer.wrap { padding-block: 1rem; }
   #quick-search { margin:.8rem 0 .5rem }
   .directory-link { font-size:.85rem }
 }
+
+.directory-search,.verify-register { padding:1rem; margin:1rem 0; background:var(--tint); border-left:4px solid var(--accent) }
+.directory-search { display:flex; flex-wrap:wrap; gap:.8rem; align-items:end }
+.directory-search label { flex:1 1 15rem; min-width:0 }
+.directory-search :is(input,select) { display:block; width:100%; min-width:0; padding:.65rem; margin-top:.25rem; font:inherit }
+.directory-search p { flex-basis:100%; margin:0 }
+.record-index small { display:block; color:var(--muted); margin-top:.2rem }

@@ -70,3 +70,5 @@ The build creates static paths under `records/` for the named entities. The chil
 Search terms and filters are processed in the browser. The live CoolCode deployment uses the shared aggregate tool counter. See the operator's source record to verify a specific question or report a correction through the site's issue link.
 
 The Friday source refresh checks the official Malta and Tobique warning lists independently. On a failed download or layout change, the previous list retains its original check date. The search runs locally over those saved lists.
+
+The operator directory filters legal names, licence references and authorities locally. The Malta page includes the same search within its selected records. Company profiles show separate source check dates, retained data warnings and official register links.
