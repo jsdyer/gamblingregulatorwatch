@@ -14,7 +14,7 @@ import revenue
 import duty
 from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
-from directories import write_directories, write_notices, operator_directory
+from directories import independent_note, write_directories, write_notices, operator_directory
 from register_views import licence_rows, register_picker
 from cga_profile import cga_chronology, cga_summary, focus_record
 
@@ -109,6 +109,7 @@ def profile_page(op, regs, note, status, schedules):
         checks.append('<p>' + warning + link("../../regulators/"+rid+"/", reg["name"])
                       + ' · Last successful source check ' + e(checked) + ' · '
                       + official(reg["register_url"], "Open official register") + '</p>')
+        checks.append(independent_note(status, rid))
         if reg.get("context_url"):
             checks.append('<p>'+official(reg["context_url"],reg["context_label"])+'</p>')
     rows.insert(1, '<aside class="verify-register" aria-label="Verify the dated evidence">'
@@ -256,7 +257,8 @@ def render(stage, ed):
     if status.get("failed_sources"):
         retained = ", ".join(regs[k]["name"] for k in status["failed_sources"] if k in regs)
         schedule += " The automated check on "+status["last_attempt"][:10]+" could not refresh "+retained+"."
-    more = e(schedule)+"</p><p>"+more
+    followups = "".join(independent_note(status, rid) for rid in regs)
+    more = e(schedule)+"</p>"+followups+"<p>"+more
     notes = read(ROOT/"config/field-notes.json")
     related = '<p><strong>Related investigation.</strong> '+link("https://coolcode.ca/registrarwatch/","Explore phishing reports by domain registrar")+' to see how a different industry measures reports against portfolio size.</p>'
     if example_links:

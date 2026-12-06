@@ -32,6 +32,8 @@ GitHub Actions is configured for **Friday at 09:43 UTC**, with manual dispatch. 
 
 The release includes the source observation date, register scope and underlying decision dates. Each authority has an independent refresh result. A partial run can publish successful sources alongside the last valid records for failed sources, exposes that fact in the source status and raises a workflow failure after deployment. If every import fails, publication stops. Git history preserves committed editions. The separate notice index collects official publication links for Ontario, Kahnawà:ke and Malta. Newly seen links enter the review queue. Human-reviewed actions and identity proofs require review when publications or appeal outcomes change. The Australia index includes a manual source link.
 
+A separate review can appear in `sources/check.json` under `independent_checks`. Give each authority a UTC `checked_at`, a `kind` of `direct` or `partial`, and a short `note`. Only a successful full import for that authority can update its `source_checks` timestamp and clear its entry in `failed_sources`. An indexed copy or a subset of documents leaves the saved records and direct check date intact. Keep the last automated attempt and all-source completion dates unchanged. Run the tests and rebuild to publish the notes on the explorer, authority pages and company profiles. The next automated collection replaces the receipt, with earlier notes available in Git history.
+
 | Authority | Automatic register coverage | Enforcement coverage |
 | --- | --- | --- |
 | Kahnawà:ke Gaming Commission | Public interactive permit-holder directory | Selected notices with documented procedural stages |

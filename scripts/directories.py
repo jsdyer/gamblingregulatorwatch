@@ -5,6 +5,15 @@ from licence_fees import PATH as FEE_PATH
 from register_views import year_chart
 
 
+def independent_note(checks, rid):
+    item = checks.get("independent_checks", {}).get(rid)
+    if not item:
+        return ""
+    title = "Independent check" if item["kind"] == "direct" else "Partial check"
+    return (f'<p><strong>{title} · {escape(item["checked_at"][:10])}</strong> '
+            f'{escape(item["note"])}</p>')
+
+
 def write_directories(stage, ed, checks, render_page, link, put, register_rows, schedules, accounts):
     regs = {r["id"]: r for r in ed["regulators"]}
     urls = ["regulators/"]
@@ -51,6 +60,7 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             sections.append('<p>'+link("../../regulator-revenue/#"+rid, "Where does this regulator’s income come from?")+'</p>')
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
+        sections.append(independent_note(checks, rid))
         if rid == "mga":
             sections.append('<p>This collection covers selected companies. A missing result cannot establish licence status.</p>'
                             '<p><a href="#decisions">Jump to decisions and notices</a></p>'
