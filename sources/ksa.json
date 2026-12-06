@@ -7,7 +7,7 @@
   "enforcement_url": "https://kansspelautoriteit.nl/sanctiebesluiten",
   "checked_at": "2026-12-06",
   "observed_at": "2026-12-06",
-  "coverage": "Full Kansspelwijzer provider feed, 525 published permission rows across the online, land-based and lottery categories. Licence numbers, scopes, validity dates and holder names come directly from the register. Contact details are excluded. The enforcement collection is a reviewed selection of 20 named proceedings, including dated stages of objections and court review. It is not a complete incident register and cannot support a national enforcement rate. Contingent payments under compliance orders are distinct from fines.",
+  "coverage": "Full Kansspelwijzer provider feed, 523 published permission rows across the online, land-based and lottery categories. Licence numbers, scopes, validity dates and holder names come directly from the register. Contact details are excluded. The enforcement collection is a reviewed selection of 20 named proceedings, including dated stages of objections and court review. It is not a complete incident register and cannot support a national enforcement rate. Contingent payments under compliance orders are distinct from fines.",
   "licences": [
     {
       "entity": "21 Heads Up Limited",
@@ -5397,21 +5397,6 @@
       "end_date": "2031-06-01"
     },
     {
-      "entity": "Ozdemir Beheer B.V.",
-      "status": "Listed; outside published term",
-      "licence_id": "10419",
-      "record_id": "378",
-      "date": "2026-12-06",
-      "date_basis": "Official register observed; published licence term checked",
-      "start_date": "2016-12-05",
-      "url": "https://kansspelautoriteit.nl/kansspelwijzer/ozdemir-beheer-b-v",
-      "scope": "Speelautomaat of speelcasino; Exploitatie speelautomaat",
-      "active": false,
-      "eligible": false,
-      "operator_licence": false,
-      "end_date": "2026-12-05"
-    },
-    {
       "entity": "P.D. de Vries Speelautomaten B.V.",
       "status": "Listed; within published term",
       "licence_id": "16089",
@@ -7593,22 +7578,6 @@
       "eligible": true,
       "operator_licence": false,
       "end_date": "2033-07-18"
-    },
-    {
-      "entity": "V.V. Olympia ’60",
-      "status": "Listed; outside published term",
-      "licence_id": "26068",
-      "record_id": "553",
-      "date": "2026-12-06",
-      "date_basis": "Official register observed; published licence term checked",
-      "start_date": "2026-06-09",
-      "url": "https://kansspelautoriteit.nl/kansspelwijzer/v-v-olympia-60",
-      "scope": "Loterij; Eenmalige loterij",
-      "active": false,
-      "eligible": false,
-      "operator_licence": true,
-      "end_date": "2026-12-05",
-      "decision_url": "https://kansspelautoriteit.nl/v-v-olympia-60"
     },
     {
       "entity": "VG Activa B.V.",
