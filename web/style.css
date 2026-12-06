@@ -285,3 +285,28 @@ footer.wrap { padding-block: 1rem; }
   .income-years,.income-row { column-gap:.4rem; font-size:.9rem; }
   .income-years { padding:.5rem; }
 }
+
+/* UK Remote Gaming Duty */
+.duty-kicker { color:#633049; font-weight:750; letter-spacing:.045em }
+.profile .duty-kicker+h1 { font-size:clamp(2.15rem,5vw,3.75rem); max-width:28ch }
+#duty-lab { margin-block:1.6rem; font-variant-numeric:tabular-nums }
+.duty-examples,.duty-key { display:flex; flex-wrap:wrap; gap:.55rem 1rem }
+.duty-examples button { background:white; color:var(--navy); min-height:44px }
+.duty-examples button[aria-pressed=true] { background:var(--navy); color:white }
+.duty-examples button[aria-pressed=true]::before { content:'✓ ' }
+.duty-inputs { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.8rem; margin:1.15rem 0 }
+.duty-inputs label { font-weight:650 }
+.duty-board,#rates>div { border-radius:.7rem; padding:clamp(1rem,3vw,1.6rem) }
+.duty-board { background:#192443; color:white }
+#tax { display:block; font:750 clamp(2.1rem,5vw,3.6rem)/1.25 var(--sans); color:#ffcb70 }
+.duty-track { height:1.45rem; margin:.85rem 0 .5rem; border-radius:.22rem; overflow:hidden; background:#434f66 }
+.duty-track i { display:inline-block; vertical-align:top; height:100% }
+#paid,.duty-key span:first-child::before { background:#90cff6 }
+#balance,.duty-key span:last-child::before { background:#fff }
+.duty-key span::before { content:''; display:inline-block; width:.7rem; height:.7rem; margin-right:.45rem; border-radius:.15rem }
+#basis { margin:.95rem 0 0 }
+#rates { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr)); gap:.75rem; margin:1rem 0 }
+#rates>div { background:white; border:1px solid var(--line) }
+#rates .duty-track { background:#107168 }
+#rates .duty-track i { background:#f4b64a }
+#change,.duty-error { font-weight:700 }

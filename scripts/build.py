@@ -11,6 +11,7 @@ from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
 import revenue
+import duty
 from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
 from directories import write_directories, write_notices, operator_directory
@@ -110,6 +111,8 @@ def profile_page(op, regs, note, status, schedules):
     if applicable:
         links = [link("../../"+FEE_PATH+"#"+rid, schedules[rid]["place"]) for rid in sorted(applicable)]
         rows.append("<p>Explore public fee examples for "+", ".join(links)+". The register does not show this company’s bill.</p>")
+    if "ukgc" in applicable:
+        rows.append('<p>UK tax example · <a href="../../remote-gaming-duty/">How does a remote casino split stakes between prizes and duty?</a> Activities vary by licence.</p>')
     if authorities == {"tobique"} and op["licences"] and not op["actions"]:
         title = op["name"] + " — Tobique gaming licence records"
         rows.append('<p>' + official(regs["tobique"]["register_url"], "Check the Commission’s current list")
@@ -196,7 +199,9 @@ def render(stage, ed):
     accounts = read(ROOT/"config/regulator-revenue.json")
     put(stage/revenue.PATH/"index.html", shell(revenue.PATH, revenue.TITLE, revenue.DESCRIPTION,
         revenue.revenue_page(accounts, regs, link)))
-    pages = ["", "records/", FEE_PATH, revenue.PATH] + write_directories(
+    put(stage/duty.PATH/"index.html", shell(duty.PATH, duty.TITLE, duty.DESCRIPTION,
+        duty.duty_page(read(ROOT/"config/duty.json"))))
+    pages = ["", "records/", FEE_PATH, revenue.PATH, duty.PATH] + write_directories(
         stage,ed,status,shell,link,put,register_rows,schedules,accounts)
     inbox = ROOT/"sources/notice-index.json"
     warnings = read(ROOT/"sources/warnings.json")

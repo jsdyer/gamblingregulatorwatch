@@ -63,6 +63,8 @@ def register_picker(regulators, rows, link, schedules=()):
             more = link(route, "Open authority profile")
         if key in schedules:
             more += " · " + link("./licence-fees/#"+key, "Explore licence fees")
+        if key == "ukgc":
+            more += " · " + link("./remote-gaming-duty/", "Compare UK casino duty")
         panels.append(f'<div data-source-panel="{key}"{hidden}><h3>{escape(regulator["name"])}</h3>'
                       f'<dl>{counts}</dl><p>{escape(text)}</p><div class="source-links">{more}'
                       f' · {link(regulator["register_url"], "Official register")}</div>'

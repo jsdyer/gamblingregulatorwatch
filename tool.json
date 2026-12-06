@@ -2,7 +2,7 @@
   "id": "gamblingregulatorwatch",
   "title": "Gambling Regulator Watch",
   "task_label": "Gambling Operator Licences and Enforcement Records",
-  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public licence fees.",
+  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare licence fees, regulator revenue and UK casino duty.",
   "category": "explorers",
   "tags": [
     "gambling",
@@ -13,6 +13,7 @@
     "public records",
     "licence fees",
     "regulator revenue",
+    "UK Remote Gaming Duty",
     "domain warnings"
   ],
   "icon": "landmark",
@@ -54,6 +55,10 @@
     ]
   },
   "use_cases": [
+    {
+      "path": "remote-gaming-duty/",
+      "title": "How much UK tax does an online casino pay?"
+    },
     {
       "path": "regulator-revenue/",
       "title": "How much money do gambling regulators make?"

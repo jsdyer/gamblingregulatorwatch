@@ -1,0 +1,9 @@
+{
+  "reviewed": "2026-12-06",
+  "examples": [
+    ["£1 million in stakes", 1000000, 950000, 0],
+    ["Smaller margin", 1000000, 990000, 0],
+    ["Prizes exceed stakes", 1000000, 1030000, 0],
+    ["Next period after that loss", 1000000, 950000, 30000]
+  ]
+}

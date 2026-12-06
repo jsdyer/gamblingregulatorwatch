@@ -50,6 +50,7 @@ def account(key, data, name, link):
 {note}<p>{esc(data["context"])}</p>
 <aside class="fee-roster"><h3>{esc(data["question"])}</h3>{esc(data["answer"])}</aside>
 <p class="fee-source">Accounts reviewed <time>{checked}</time> · {sources}</p>
+{'<p><a href="../remote-gaming-duty/">Compare UK casino duty before and after April 2026</a>. HMRC collects this separately.</p>' if key == 'ukgc' else ''}
 <p>{link("../licence-fees/#"+key, "Try the "+data["place"]+" fee calculator")} ·
 {link("../regulators/"+key+"/", "See licence and enforcement records")} · <a href="#choose">Other regulators</a></p>
 </section>'''

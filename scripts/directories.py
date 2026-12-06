@@ -39,6 +39,8 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             fee = schedules[rid]
             sections.append('<p>'+link("../../"+FEE_PATH+"#"+rid, "Explore "+fee["place"]+" licence fees")
                             +' · Fee schedule reviewed '+enc(fee["checked"])+'</p><p>'+enc(fee["summary"])+'</p>')
+        if rid == "ukgc":
+            sections.append('<p>'+link("../../remote-gaming-duty/", "What happens to £1 million in online casino stakes?")+'</p>')
         if rid in accounts:
             sections.append('<p>'+link("../../regulator-revenue/#"+rid, "Where does this regulator’s income come from?")+'</p>')
         if rid in checks.get("failed_sources",[]):
