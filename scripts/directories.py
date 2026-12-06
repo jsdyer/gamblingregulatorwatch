@@ -1,10 +1,11 @@
 """Readable, source-linked pages for the eight authority files and review inbox."""
 from html import escape
 from tobique import tobique_calendar
+from licence_fees import PATH as FEE_PATH
 from register_views import year_chart
 
 
-def write_directories(stage, ed, checks, render_page, link, put, register_rows):
+def write_directories(stage, ed, checks, render_page, link, put, register_rows, schedules):
     regs = {r["id"]: r for r in ed["regulators"]}
     urls = ["regulators/"]
     cards = []
@@ -34,6 +35,10 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
         elif reg.get("enforcement_url"):
             sections[-1] += " · "+link(reg["enforcement_url"],"Official enforcement source")
         sections[-1] += "</p>"
+        if rid in schedules:
+            fee = schedules[rid]
+            sections.append('<p>'+link("../../"+FEE_PATH+"#"+rid, "Explore "+fee["place"]+" licence fees")
+                            +' · Fee schedule reviewed '+enc(fee["checked"])+'</p><p>'+enc(fee["summary"])+'</p>')
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
         if rid == "mga":
@@ -77,7 +82,7 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows):
         put(stage/route/"index.html",render_page(route,title,description,"".join(sections)))
         cards.append(f'<li>{link("./"+rid+"/",reg["name"])} — {enc(reg["jurisdiction"])}. {reg["licence_count"]:,} licence records and {reg["action_count"]:,} published enforcement records.</li>')
     desc = "Compare licence records, enforcement coverage, reporting periods and official sources."
-    body = '<h1>Gambling regulators and their public records</h1><p>'+desc+'</p><ul>'+''.join(cards)+'</ul>'
+    body = '<h1>Gambling regulators and their public records</h1><p>'+desc+'</p><p>'+link('../'+FEE_PATH,'Compare public licence fees')+'</p><ul>'+''.join(cards)+'</ul>'
     put(stage/"regulators/index.html",render_page("regulators/","Gambling regulator records by jurisdiction",desc,body))
     return urls
 

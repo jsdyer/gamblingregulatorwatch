@@ -2,7 +2,7 @@
   "id": "gamblingregulatorwatch",
   "title": "Gambling Regulator Watch",
   "task_label": "Gambling Operator Licences and Enforcement Records",
-  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public registers.",
+  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public licence fees.",
   "category": "explorers",
   "tags": [
     "gambling",
@@ -11,6 +11,7 @@
     "enforcement",
     "operators",
     "public records",
+    "licence fees",
     "domain warnings"
   ],
   "icon": "landmark",
@@ -34,7 +35,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Weekly",
-    "detail": "Public licensing registers, regulatory decisions and annual reports. Source coverage and appeal status are shown for each authority.",
+    "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates.",
     "probes": [
       {
         "label": "Latest source snapshot",
@@ -52,6 +53,10 @@
     ]
   },
   "use_cases": [
+    {
+      "path": "licence-fees/",
+      "title": "Compare online gambling licence costs and annual fees"
+    },
     {
       "path": "regulators/tobique/",
       "title": "Look up Tobique gaming licence holders by expiry month"

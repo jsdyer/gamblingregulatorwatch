@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
+from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
 from directories import write_directories, write_notices, operator_directory
 from register_views import licence_rows, register_picker
@@ -85,7 +86,7 @@ def profile(op, regs):
     return " ".join(summary)
 
 
-def profile_page(op, regs, note, status):
+def profile_page(op, regs, note, status, schedules):
     summary = profile(op, regs)
     path = "records/" + op["slug"] + "/"
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
@@ -104,6 +105,10 @@ def profile_page(op, regs, note, status):
     rows.insert(1, '<aside class="verify-register" aria-label="Verify the dated evidence">'
                    'Check the official source for current status. The dates below describe this collection.'
                    + ''.join(checks) + '</aside>')
+    applicable = {row["regulator"] for row in op["licences"]} & schedules.keys()
+    if applicable:
+        links = [link("../../"+FEE_PATH+"#"+rid, schedules[rid]["place"]) for rid in sorted(applicable)]
+        rows.append("<p>Explore public fee examples for "+", ".join(links)+". The register does not show this company’s bill.</p>")
     if authorities == {"tobique"} and op["licences"] and not op["actions"]:
         title = op["name"] + " — Tobique gaming licence records"
         rows.append('<p>' + official(regs["tobique"]["register_url"], "Check the Commission’s current list")
@@ -182,7 +187,12 @@ def render(stage, ed):
         status.update(read(check))
     dump(stage/"data/status.json",status)
     register_rows = licence_rows(ed["operators"])
-    pages = ["", "records/"] + write_directories(stage,ed,status,shell,link,put,register_rows)
+    schedules = read(ROOT/"config/licence-fees.json")
+    put(stage/FEE_PATH/"index.html", shell(FEE_PATH,
+        "Online gambling licence costs and annual fees by regulator",
+        "Compare Curaçao, Ontario, Kahnawà:ke, Malta and British gambling fees. Try different site counts, permits and revenue against official schedules.",
+        fee_page(schedules, regs, link, register_rows.get("cga", []))))
+    pages = ["", "records/", FEE_PATH] + write_directories(stage,ed,status,shell,link,put,register_rows,schedules)
     inbox = ROOT/"sources/notice-index.json"
     warnings = read(ROOT/"sources/warnings.json")
     dump(stage/"data/warnings.json", warnings)
@@ -216,11 +226,12 @@ def render(stage, ed):
     featured_record = '<aside class="featured-record" aria-label="Featured public record">' + feature + '</aside>'
     if not all(html.count(slot) == 1 for slot in ("{{REGISTER_PICKER}}", "{{FEATURE}}")):
         raise ValueError("Missing source picker or featured evidence slot")
-    html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link))
+    html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules))
     html = html.replace("{{FEATURE}}", featured_record)
     tool = read(ROOT/"tool.json")
     examples = {item["path"]: item["title"] for item in tool.get("use_cases", [])}
     available = {"regulators/"+r["id"]+"/" for r in ed["regulators"]}
+    available.add(FEE_PATH)
     available.update("records/"+op["slug"]+"/" for op in ed["operators"])
     example_links = [link("./"+path, title) for path, title in examples.items() if path in available]
     more += " · "+link("./data/status.json","Source check status")+" · "+link("./data/edition.json","Download source-linked data")
@@ -246,7 +257,7 @@ def render(stage, ed):
         page = "records/"+op["slug"]+"/"
         note = next((notes[l["licence_id"]] for l in op["licences"]
                      if l["regulator"]=="mga" and l.get("licence_id") in notes),None)
-        put(stage/page/"index.html",profile_page(op,regs,note,status))
+        put(stage/page/"index.html",profile_page(op,regs,note,status,schedules))
         # Curate discovery around substantive decisions or cross-register evidence.
         if op["slug"] in reviewed or page in examples or note or op["actions"] or len({l["regulator"] for l in op["licences"]})>1:
             pages.append(page)

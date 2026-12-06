@@ -1,0 +1,52 @@
+{
+  "cga": {
+    "place":"Curaçao", "currency":"EUR", "checked":"2026-12-06",
+    "title":"Who gets the annual fee?",
+    "summary":"One full year for a consumer operator (B2C) costs €47,450. The Treasury gets €24,490 for the licence and the regulator gets €22,960 for supervision. A supplier (B2B) pays €24,490 for supervision alone.",
+    "note":"The initial year is prorated. The separate €4,592 base application fee applies to either class. Ownership checks and other charges can add costs.",
+    "source":"Curaçao Gaming Authority · LOK fees, version 2.0, 15 October 2025, pp. 4–6 (PDF)",
+    "url":"https://gamingcontrol.spin-cdn.com/media/online_gaming_policies_and_guidelines/20261012_license_fees_under_the_national_ordinance_on_games_of_chance_15_oct_2025.pdf#page=4",
+    "label":"Licences of the same class", "min":1, "presets":[1,10,100],
+    "rates":{"treasury":24490,"supervision":22960,"supplier":24490}
+  },
+  "agco": {
+    "place":"Ontario", "currency":"CAD", "checked":"2026-12-06",
+    "title":"What if one operator runs several sites?",
+    "summary":"Ontario charges CAD $100,000 a year for each registered internet gaming site. Three separately registered sites would cost CAD $300,000 a year.",
+    "note":"Count sites that require separate registrations. A brand, web address or company entry alone does not tell you that number. HST does not apply to this fee. The registrar can also charge investigation costs.",
+    "source":"Alcohol and Gaming Commission of Ontario · Internet Gaming Fees, operator row",
+    "url":"https://www.agco.ca/en/lottery-and-gaming/internet-gaming-fees",
+    "label":"Separately registered sites", "min":1, "presets":[3,1,10],
+    "rates":{"site":100000}
+  },
+  "kahnawake": {
+    "place":"Kahnawà:ke", "currency":"USD", "checked":"2026-12-06",
+    "title":"What changes on January 1, 2027?",
+    "summary":"For a new Client Provider Authorization, the published application fee rises from US$35,000 to US$40,000. Each new Key Person Permit goes from US$5,000 to US$6,000. With two such permits the combined application fees go from US$45,000 to US$52,000.",
+    "note":"The Commission uses the date it receives the complete application, even if approval comes later. Both application fees include the first annual charge. Ordinary annual fees stay at US$20,000 plus US$1,000 per permit. This example excludes five-year renewals, technical assessments and any other charges.",
+    "source":"Kahnawà:ke Gaming Commission · fee change notice, 13 August 2026",
+    "url":"https://gamingcommission.ca/increase-of-fees/",
+    "label":"New Key Person Permits with one new authorization", "min":1, "presets":[2,1,5],
+    "rates":{"old":35000,"new":40000,"oldPermit":5000,"newPermit":6000,"annual":20000,"annualPermit":1000}
+  },
+  "mga": {
+    "place":"Malta", "currency":"EUR", "checked":"2026-12-06",
+    "title":"How much does revenue change the fee?",
+    "summary":"An established Type 1 consumer gaming operator pays a €25,000 fixed annual fee plus a compliance contribution. At €3 million of qualifying gaming revenue, the contribution adds €37,500 for a combined €62,500.",
+    "note":"This example covers one Type 1 licence for a full, ordinary financial year. Each slice of qualifying gaming revenue has its own rate. The contribution has a €15,000 floor and €375,000 cap. First-year minimum relief and qualifying start-up exemptions can change the result. The €5,000 application charge, taxes and share capital are separate.",
+    "source":"Malta Gaming Authority · licence fees and taxation, December 2024, sections 1.1–1.3 (PDF)",
+    "url":"https://www.mga.org.mt/app/uploads/Guidance-Note-Licence-Fees-and-Taxation.pdf#page=3",
+    "label":"Annual Type 1 gaming revenue in whole euros", "min":0, "presets":[3000000,500000,100000000],
+    "rates":{"fixed":25000,"floor":15000,"cap":375000,"slices":[[3000000,125],[4500000,100],[5000000,85],[7500000,70],[10000000,55],[null,40]]}
+  },
+  "ukgc": {
+    "place":"Great Britain", "currency":"GBP", "checked":"2026-12-06",
+    "title":"What happens at a fee threshold?",
+    "summary":"For a standalone remote casino licence, the standard annual fee jumps from £27,337 to £51,975 when annual gross gambling yield reaches £10.5 million. Try moving just £1 across the threshold.",
+    "note":"Use gross gambling yield for the licensed activity, roughly stakes less winnings. The band sets both the application and annual fees. The first annual fee is reduced by 25%. From £1.6 billion, each complete additional £200 million adds £272,324 to the standard annual fee. Combined, ancillary, linked and host licences fall outside this example.",
+    "source":"Gambling Commission · remote casino application and annual fees, effective 1 October 2026",
+    "url":"https://www.gamblingcommission.gov.uk/licensees-and-businesses/licences-and-fees/remote-casino-operating-licence",
+    "label":"Annual gross gambling yield in whole pounds", "min":0, "presets":[10500000,10499999,1800000000],
+    "rates":{"bands":[[0,"F1",8185,7000],[250000,"F2",14483,12375],[875000,"F3",25628,19569],[3000000,"G1",40475,27337],[10500000,"G2",55060,51975],[36750000,"H1",74902,112556],[130000000,"H2",101895,394875],[455000000,"I1",122274,1181625],[1600000000,"J1",165069,1453949]],"step":200000000,"extra":272324,"firstPercent":75}
+  }
+}

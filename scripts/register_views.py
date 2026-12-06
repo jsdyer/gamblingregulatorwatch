@@ -37,7 +37,7 @@ def source_date(regulator):
     return "Source checked " + (version.get("observed") or regulator["checked_at"])
 
 
-def register_picker(regulators, rows, link):
+def register_picker(regulators, rows, link, schedules=()):
     options, panels = [], []
     for regulator in sorted(regulators, key=lambda reg: reg["jurisdiction"].casefold()):
         rid = regulator["id"]
@@ -61,6 +61,8 @@ def register_picker(regulators, rows, link):
         else:
             text = DATE_NOTES.get(rid, "See the authority profile for the dates and scope of these records.")
             more = link(route, "Open authority profile")
+        if key in schedules:
+            more += " · " + link("./licence-fees/#"+key, "Explore licence fees")
         panels.append(f'<div data-source-panel="{key}"{hidden}><h3>{escape(regulator["name"])}</h3>'
                       f'<dl>{counts}</dl><p>{escape(text)}</p><div class="source-links">{more}'
                       f' · {link(regulator["register_url"], "Official register")}</div>'
