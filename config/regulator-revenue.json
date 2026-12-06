@@ -1,0 +1,71 @@
+{
+  "agco": {
+    "place": "Ontario",
+    "scope": "Gaming licence fees and regulatory charges",
+    "currency": "C$",
+    "ends": ["2024-03-31", "2025-03-31"],
+    "totals": [64709000, 70297000],
+    "rows": {
+      "Gaming licences and registrations": [21199000, 22712000],
+      "Land-based casino operator charges": [25525000, 29174000],
+      "Ontario Lottery and Gaming Corporation charges": [10842000, 12886000],
+      "Internet gaming operator charges": [5543000, 3616000],
+      "Gaming applicant eligibility assessments": [1600000, 1909000]
+    },
+    "context": "The AGCO reported C$22.712 million in gaming licence and registration fees. We added its separate C$47.585 million in gaming regulatory charges. This covers more than online gambling and excludes other sectors such as liquor and horse racing.",
+    "note": "The heading above notes 9 and 10 says 2022. We used the 2025 and 2024 column labels. The full licence fee and gaming charge totals match those years in the statement of operations.",
+    "question": "Do operators pay for their own oversight?",
+    "answer": "Yes. Under their agreements, casino and internet gaming operators cover regulatory costs. The AGCO counts these charges when it invoices them. Internet operators’ charges fell by C$1.927 million even as the combined total rose. Their licence fees sit in the broader gaming line above.",
+    "checked": "2026-12-06",
+    "sources": {
+      "AGCO 2024–25 accounts, notes 9 and 10 (PDF, C$ thousands)": "https://www.agco.ca/sites/default/files/2026-01/AGCO%20Annual%20Report%202024%E2%80%932025%20EN_x.pdf#page=53",
+      "Statement of operations": "https://www.agco.ca/sites/default/files/2026-01/AGCO%20Annual%20Report%202024%E2%80%932025%20EN_x.pdf#page=39",
+      "How the AGCO bills operators (accounting policies)": "https://www.agco.ca/sites/default/files/2026-01/AGCO%20Annual%20Report%202024%E2%80%932025%20EN_x.pdf#page=44"
+    }
+  },
+  "mga": {
+    "place": "Malta",
+    "scope": "Total authority revenue",
+    "currency": "€",
+    "ends": ["2024-12-31", "2025-12-31"],
+    "totals": [84142197, 84283551],
+    "rows": {
+      "Compliance contributions and levies": [73756953, 74500415],
+      "Licence fees": [8568214, 7881266],
+      "Application fees": [140000, 180000],
+      "Other revenue": [1667030, 1721870],
+      "Difference in the published figures": [10000, 0]
+    },
+    "note": "In note 5 the four printed 2024 lines add to €84,132,197. The published total is €10,000 higher. We show that gap separately so you can reproduce the total without assigning it to a fee.",
+    "context": "Of every €100 the Malta Gaming Authority reported as revenue in 2025, about €88 came from contributions and levies. Licence fees accounted for about €9. After expenses and other adjustments, the authority reported a €70,876,200 surplus.",
+    "question": "What happens to dormant player balances?",
+    "answer": "The accounts describe remote operators passing funds to the authority after more than 30 months without transactions or when surrendering a licence. At year end €8,736,119 in unclaimed funds sat under payables. The separate €773,232 released during 2025 appears below operating surplus, outside the revenue chart.",
+    "checked": "2026-12-06",
+    "sources": {
+      "MGA 2025 accounts, note 5 (PDF, euros)": "https://www.mga.org.mt/app/uploads/MGA_Annual_Report_2025.pdf#page=130",
+      "Income and surplus": "https://www.mga.org.mt/app/uploads/MGA_Annual_Report_2025.pdf#page=119",
+      "Unclaimed funds, note 15": "https://www.mga.org.mt/app/uploads/MGA_Annual_Report_2025.pdf#page=136"
+    }
+  },
+  "ukgc": {
+    "place": "Great Britain",
+    "scope": "Gambling Act 2005 fee income",
+    "currency": "£",
+    "ends": ["2024-03-31", "2025-03-31"],
+    "totals": [25825000, 27442000],
+    "rows": {
+      "Operator annual fees": [23865000, 25224000],
+      "Operator application fees": [1209000, 1473000],
+      "Personal licences": [751000, 745000]
+    },
+    "context": "Annual operator fees supplied about £92 of every £100 in Gambling Act fees for the year to March 2025. This measure excludes other income and separate National Lottery funding.",
+    "question": "Does the Gambling Commission keep the fines?",
+    "answer": "It can recover costs. Its 2024–25 accounts show £878,000 in fines and penalties for the Consolidated Fund. After £44,000 in collection costs, £834,000 was payable to the fund. That is the amount due for the year. Cash transfers can happen later.",
+    "checked": "2026-12-06",
+    "sources": {
+      "Commission 2024–25 accounts, note 4a (£ thousands)": "https://www.gamblingcommission.gov.uk/report/annual-report-and-accounts-2024-to-2025/annual-report-2024-to-2025-fee-cash-receipts-a-gambling-act-2005-income",
+      "Funding and other income": "https://www.gamblingcommission.gov.uk/report/annual-report-and-accounts-2024-to-2025/annual-report-2024-to-2025-income-financial-performance-analysis",
+      "Fines payable, note 17": "https://www.gamblingcommission.gov.uk/report/annual-report-and-accounts-2024-to-2025/annual-report-2024-to-2025-amounts-of-income-to-the-consolidated-fund"
+    }
+  }
+}

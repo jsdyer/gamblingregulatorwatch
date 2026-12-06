@@ -10,6 +10,7 @@ from xml.etree import ElementTree as ET
 from model import ROOT, load_edition, read, url
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
+import revenue
 from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
 from directories import write_directories, write_notices, operator_directory
@@ -192,7 +193,11 @@ def render(stage, ed):
         "Online gambling licence costs and annual fees by regulator",
         "Compare Curaçao, Ontario, Kahnawà:ke, Malta and British gambling fees. Try different site counts, permits and revenue against official schedules.",
         fee_page(schedules, regs, link, register_rows.get("cga", []))))
-    pages = ["", "records/", FEE_PATH] + write_directories(stage,ed,status,shell,link,put,register_rows,schedules)
+    accounts = read(ROOT/"config/regulator-revenue.json")
+    put(stage/revenue.PATH/"index.html", shell(revenue.PATH, revenue.TITLE, revenue.DESCRIPTION,
+        revenue.revenue_page(accounts, regs, link)))
+    pages = ["", "records/", FEE_PATH, revenue.PATH] + write_directories(
+        stage,ed,status,shell,link,put,register_rows,schedules,accounts)
     inbox = ROOT/"sources/notice-index.json"
     warnings = read(ROOT/"sources/warnings.json")
     dump(stage/"data/warnings.json", warnings)

@@ -5,7 +5,7 @@ from licence_fees import PATH as FEE_PATH
 from register_views import year_chart
 
 
-def write_directories(stage, ed, checks, render_page, link, put, register_rows, schedules):
+def write_directories(stage, ed, checks, render_page, link, put, register_rows, schedules, accounts):
     regs = {r["id"]: r for r in ed["regulators"]}
     urls = ["regulators/"]
     cards = []
@@ -39,6 +39,8 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             fee = schedules[rid]
             sections.append('<p>'+link("../../"+FEE_PATH+"#"+rid, "Explore "+fee["place"]+" licence fees")
                             +' · Fee schedule reviewed '+enc(fee["checked"])+'</p><p>'+enc(fee["summary"])+'</p>')
+        if rid in accounts:
+            sections.append('<p>'+link("../../regulator-revenue/#"+rid, "Where does this regulator’s income come from?")+'</p>')
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
         if rid == "mga":

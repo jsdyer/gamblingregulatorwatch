@@ -265,3 +265,23 @@ footer.wrap { padding-block: 1rem; }
 .fee-result div:nth-child(2) { --bar:var(--accent); }
 .fee-result div:nth-child(3) { --bar:var(--navy); }
 @media(max-width:640px) { .fee-demo { grid-template-columns:minmax(0,1fr); } }
+
+/* Annual accounts remain readable and switch units without JavaScript. */
+.income-nav { display:flex; flex-wrap:wrap; gap:.5rem; margin:1rem 0; }
+.income-nav a { background:var(--navy); color:white; border-radius:.35rem; padding:.7rem 1rem; }
+.income { background:white; padding:clamp(.8rem,3vw,1.6rem); margin:1.4rem 0; border-top:4px solid #176757; font-variant-numeric:tabular-nums; }
+.profile .income h2 { border:0; margin:0; padding:0; }
+.income-years,.income-row { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.2rem 1rem; margin:1rem 0; }
+.income-years { padding:.85rem; background:var(--navy); color:white; border-radius:.4rem; }
+.income-years strong { display:block; font-size:clamp(.96rem,3.5vw,2rem); }
+.income-row strong { grid-column:1/-1; }
+.income input { width:1.25rem; height:1.25rem; min-height:0; vertical-align:middle; accent-color:#176757; }
+.income label { display:inline-block; padding:.8rem .35rem; cursor:pointer; font-weight:700; }
+.income .fee-bar { --share:var(--amount); }
+.income input:checked ~ .income-row .fee-bar { --share:var(--part); }
+.income input:checked ~ .absolute,.income input:checked ~ .income-row .absolute,
+.income input:not(:checked) ~ .portion,.income input:not(:checked) ~ .income-row .portion { display:none; }
+@media(max-width:430px) {
+  .income-years,.income-row { column-gap:.4rem; font-size:.9rem; }
+  .income-years { padding:.5rem; }
+}

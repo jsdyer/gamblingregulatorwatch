@@ -78,6 +78,7 @@ def fee_page(schedules, regs, link, cga_rows=()):
 <h1>What does a gambling licence cost?</h1>
 <p>Try a different number of sites, permits or licences. In Malta and Great Britain you can change the gaming revenue instead. Each example uses the currency and rules of its own regulator.</p>
 <nav id="compare" aria-label="Choose a fee schedule">''' + "".join(jumps) + '''</nav>
+<p><a href="../regulator-revenue/">How much money do regulators make?</a> Explore two years of accounts for Ontario, Malta and Great Britain.</p>
 <p>These examples show selected charges. A register entry cannot tell us what a company paid. Taxes, professional services and other business costs are outside the calculations. Bars share a scale only within each example.</p>
 <p>We review fees separately from the weekly register checks. Follow the dated sources for changes. Your inputs stay in this browser. For a Canadian dollar comparison, enter an amount and date in <a href="https://coolcode.ca/fxreceipt/">FX Receipt</a>.</p>
 <noscript>The worked examples and official schedules are below. Enable JavaScript to change the figures.</noscript>''' + "".join(cards) + '</div><script type="module" src="../fees.mjs"></script>'

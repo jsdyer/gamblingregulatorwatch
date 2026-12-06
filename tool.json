@@ -12,6 +12,7 @@
     "operators",
     "public records",
     "licence fees",
+    "regulator revenue",
     "domain warnings"
   ],
   "icon": "landmark",
@@ -35,7 +36,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Weekly",
-    "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates.",
+    "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates. Annual accounts have separate review dates.",
     "probes": [
       {
         "label": "Latest source snapshot",
@@ -53,6 +54,10 @@
     ]
   },
   "use_cases": [
+    {
+      "path": "regulator-revenue/",
+      "title": "How much money do gambling regulators make?"
+    },
     {
       "path": "licence-fees/",
       "title": "Compare online gambling licence costs and annual fees"
