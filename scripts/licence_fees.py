@@ -60,26 +60,28 @@ def fee_page(schedules, regs, link, cga_rows=()):
         jumps.append(link("#" + rid, place))
         buttons = "".join(f'<button type="button" class="quiet" data-value="{n}">{n:,}</button>' for n in presets)
         rates = escape(json.dumps(item["rates"], separators=(",", ":")), quote=True)
+        references = " · ".join(link(url(address), label) for label,address in item.get("references", []))
+        references = " · "+references if references else ""
         cohort = roster_example(regs[rid], cga_rows, item["rates"], link) if rid == "cga" and cga_rows else ""
         cards.append(f'''<section class="fee-card" id="{escape(rid)}" data-rates="{rates}" data-currency="{item["currency"]}">
 <p class="fee-place">{escape(place)} · {item["currency"]}</p>
 <h2>{escape(item["title"])}</h2><p>{escape(item["summary"])}</p>
+<p>{escape(item["note"])}</p>
 <div class="fee-demo" hidden>
 <div><label for="units-{rid}">{escape(item["label"])}</label>
 <input type="number" id="units-{rid}" min="{item["min"]}" step="1" required value="{presets[0]}">
 <div class="fee-presets"><span>Try</span>{buttons}</div></div>
 <div class="fee-result" aria-live="polite" aria-atomic="true"></div></div>
-<p>{escape(item["note"])}</p>
 {cohort}
-<p class="fee-source">{link(url(item["url"]), item["source"])} · Reviewed <time>{item["checked"]}</time></p>
+<p class="fee-source">{link(url(item["url"]), item["source"])}{references} · Reviewed <time>{item["checked"]}</time></p>
 <p>{link("../regulators/"+rid+"/", "Explore "+place+" records")} · {link("#compare", "Other schedules ↑")}</p>
 </section>''')
     return '''<div class="fees"><p class="fee-place">Public fee schedules</p>
 <h1>What does a gambling licence cost?</h1>
-<p>Try a different number of sites, permits or licences. In Malta and Great Britain you can change the gaming revenue instead. Each example uses the currency and rules of its own regulator.</p>
+<p>Alberta charges an application fee and an annual registration. Ontario charges by registered site. Nevada collects two years up front. Choose a place to see what the payment covers and what can cost extra.</p>
 <nav id="compare" aria-label="Choose a fee schedule">''' + "".join(jumps) + '''</nav>
 <p><a href="../remote-gaming-duty/">How much UK tax does an online casino pay?</a> Try changing cash prizes or carrying a loss forward.</p>
 <p><a href="../regulator-revenue/">How much money do regulators make?</a> Explore two years of accounts for Ontario, Malta and Great Britain.</p>
-<p>These examples show selected charges. A register entry cannot tell us what a company paid. Taxes, professional services and other business costs are outside the calculations. Bars share a scale only within each example.</p>
+<p>Each total includes <strong>only the named charges</strong> in the currency shown. Multi-year examples hold rates constant and assume successful approvals. Taxes, professional services and other business costs are extra. A register entry cannot tell us what a company paid. Bars share a scale only within each example.</p>
 <p>We review fees separately from the weekly register checks. Follow the dated sources for changes. Your inputs stay in this browser. For a Canadian dollar comparison, enter an amount and date in <a href="https://coolcode.ca/fxreceipt/">FX Receipt</a>.</p>
 <noscript>The worked examples and official schedules are below. Enable JavaScript to change the figures.</noscript>''' + "".join(cards) + '</div><script type="module" src="../fees.mjs"></script>'

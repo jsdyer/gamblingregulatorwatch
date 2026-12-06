@@ -22,6 +22,10 @@ class Fees(unittest.TestCase):
             card = doc.get_element_by_id(key)
             self.assertIn(fee["summary"],card.text_content())
             self.assertIn(fee["url"],card.xpath('.//a/@href'))
+            self.assertIn(fee["note"],card.text_content())
+            for label, address in fee.get("references",[]):
+                self.assertIn(address,card.xpath('.//a/@href'))
+                self.assertIn(label,card.text_content())
             self.assertIn("../regulators/"+key+"/",card.xpath('.//a/@href'))
             self.assertEqual(card.find('.//time').text,fee["checked"])
 

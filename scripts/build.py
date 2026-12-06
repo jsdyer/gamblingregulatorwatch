@@ -117,7 +117,7 @@ def profile_page(op, regs, note, status, schedules):
     applicable = {row["regulator"] for row in op["licences"]} & schedules.keys()
     if applicable:
         links = [link("../../"+FEE_PATH+"#"+rid, schedules[rid]["place"]) for rid in sorted(applicable)]
-        rows.append("<p>Explore public fee examples for "+", ".join(links)+". The register does not show this company’s bill.</p>")
+        rows.append("<p>Explore public fee examples for "+", ".join(links)+". The example may cover a different activity or licence class. This register does not show the company’s bill.</p>")
     if "ukgc" in applicable:
         rows.append('<p>UK tax example · <a href="../../remote-gaming-duty/">How does a remote casino split stakes between prizes and duty?</a> Activities vary by licence.</p>')
     if authorities == {"tobique"} and op["licences"] and not op["actions"]:
@@ -201,7 +201,7 @@ def render(stage, ed):
     schedules = read(ROOT/"config/licence-fees.json")
     put(stage/FEE_PATH/"index.html", shell(FEE_PATH,
         "Online gambling licence costs and annual fees by regulator",
-        "Compare Curaçao, Ontario, Kahnawà:ke, Malta and British gambling fees. Try different site counts, permits and revenue against official schedules.",
+        "Compare gambling fees in Alberta, Ontario, Kahnawà:ke, Michigan, Nevada, New Jersey, Curaçao, Malta and Great Britain. Check deposits, annual charges and exclusions.",
         fee_page(schedules, regs, link, register_rows.get("cga", []))))
     accounts = read(ROOT/"config/regulator-revenue.json")
     put(stage/revenue.PATH/"index.html", shell(revenue.PATH, revenue.TITLE, revenue.DESCRIPTION,

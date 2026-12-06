@@ -5,7 +5,26 @@ export function fees(id, r, n) {
   const row = (title, value, detail) => ({title, value, detail});
   const times = amount => number(n) + ' × ' + number(amount);
   let rows;
-  if (id === 'cga') {
+  const period = n === 1 ? 'year 1' : 'years 1–'+number(n);
+  const later = (years,rate) => number(years)+' × '+number(rate);
+  if (id === 'aglc') {
+    rows = [row('Total for '+period,r.application+n*r.annual,
+      number(r.application)+' application + '+times(r.annual)+' annual registration')];
+  } else if (id === 'mgcb') {
+    rows = [row('Total for '+period,r.application+r.issue+(n-1)*r.annual,
+      number(r.application)+' application + '+number(r.issue)+' issue fee'+
+      (n>1?' + '+later(n-1,r.annual)+' for later years':''))];
+  } else if (id === 'ngc') {
+    const renewals=Math.max(0,n-2);
+    rows = [row('Amount due for '+period,r.issue+renewals*r.annual,
+      number(r.issue)+' covers years 1 and 2'+(renewals?' + '+later(renewals,r.annual)+' for renewals':''))];
+  } else if (id === 'njccc') {
+    const balance=r.issueMinimum-r.deposit;
+    rows = [row('Minimum total for '+period,r.deposit+balance+(n-1)*r.renewalMinimum+n*r.responsible,
+      number(r.deposit)+' deposit + '+number(balance)+' issuance balance'+
+      (n>1?' + '+later(n-1,r.renewalMinimum)+' for renewals':'')+
+      ' + '+times(r.responsible)+' for responsible gaming')];
+  } else if (id === 'cga') {
     rows = [
       row('Consumer licences · full year', n * (r.treasury + r.supervision),
         number(n*r.treasury)+' to the Treasury + '+number(n*r.supervision)+' to the regulator'),

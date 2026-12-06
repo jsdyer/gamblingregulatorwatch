@@ -1,13 +1,14 @@
 {
-  "cga": {
-    "place":"Curaçao", "currency":"EUR", "checked":"2026-12-06",
-    "title":"Who gets the annual fee?",
-    "summary":"One full year for a consumer operator (B2C) costs €47,450. The Treasury gets €24,490 for the licence and the regulator gets €22,960 for supervision. A supplier (B2B) pays €24,490 for supervision alone.",
-    "note":"The initial year is prorated. The separate €4,592 base application fee applies to either class. Ownership checks and other charges can add costs.",
-    "source":"Curaçao Gaming Authority · LOK fees, version 2.0, 15 October 2025, pp. 4–6 (PDF)",
-    "url":"https://gamingcontrol.spin-cdn.com/media/online_gaming_policies_and_guidelines/20261012_license_fees_under_the_national_ordinance_on_games_of_chance_15_oct_2025.pdf#page=4",
-    "label":"Licences of the same class", "min":1, "presets":[1,10,100],
-    "rates":{"treasury":24490,"supervision":22960,"supplier":24490}
+  "aglc": {
+    "place":"Alberta", "currency":"CAD", "checked":"2026-12-06",
+    "title":"What does one Alberta operator registration cost?",
+    "summary":"The application costs CAD $50,000 once. Add CAD $150,000 for the first annual registration and the two charges total CAD $200,000. Each additional year adds CAD $150,000 at the same rate.",
+    "note":"This example assumes one approved iGaming operator registration. A count of brands or websites cannot establish how many registrations a company pays for. Supplier fees, compliance work and Alberta’s separate revenue sharing are outside the total. Operating also requires an agreement with Alberta iGaming Corporation.",
+    "source":"AGLC · iGaming registration fees (PDF)",
+    "url":"https://aglc.ca/sites/aglc.ca/files/aglc_files/AGLC%20iGaming%20Registrations%20and%20Fees.pdf",
+    "references":[["Alberta’s market rules and revenue split","https://www.alberta.ca/albertas-igaming-strategy"]],
+    "label":"Years of registration, including the first", "min":1, "presets":[1,2,5],
+    "rates":{"application":50000,"annual":150000}
   },
   "agco": {
     "place":"Ontario", "currency":"CAD", "checked":"2026-12-06",
@@ -28,6 +29,48 @@
     "url":"https://gamingcommission.ca/increase-of-fees/",
     "label":"New Key Person Permits with one new authorization", "min":1, "presets":[2,1,5],
     "rates":{"old":35000,"new":40000,"oldPermit":5000,"newPermit":6000,"annual":20000,"annualPermit":1000}
+  },
+  "mgcb": {
+    "place":"Michigan", "currency":"USD", "checked":"2026-12-06",
+    "title":"Why does a US$100,000 licence start at US$150,000?",
+    "summary":"An eligible internet gaming operator pays US$50,000 to apply and US$100,000 when the board issues the licence. The annual charge is US$50,000 in each later year.",
+    "note":"This example assumes approval and no application fee refund. The board can charge extra investigation costs. Eligibility is limited to qualifying casino licensees and tribes. A listed platform provider can be a different business. Sports betting, supplier and underlying casino charges are separate.",
+    "source":"Michigan Legislature · MCL 432.306, subsections 1, 6 and 9 (PDF)",
+    "url":"https://www.legislature.mi.gov/documents/mcl/pdf/mcl-432-306.pdf",
+    "label":"Years licensed, including the first", "min":1, "presets":[1,2,5],
+    "rates":{"application":50000,"issue":100000,"annual":50000}
+  },
+  "ngc": {
+    "place":"Nevada", "currency":"USD", "checked":"2026-12-06",
+    "title":"Why does the second year add nothing in Nevada?",
+    "summary":"A January 1 start costs US$500,000 up front for two calendar years of interactive gaming. The next US$250,000 buys year three. Each annual renewal after that costs the same at the published rate.",
+    "note":"Even a one-year example includes the full two-year initial payment. Later starts can qualify for proration under NRS 463.765. This example excludes that adjustment, investigation costs, other casino or sportsbook licences, service provider charges and revenue-based fees.",
+    "source":"Nevada Gaming Control Board · Operator of Interactive Gaming",
+    "url":"https://www.gaming.nv.gov/divisions/tax-license-division/license-fees-and-tax-rate-schedule/",
+    "references":[["Nevada statute and proration rule","https://www.leg.state.nv.us/NRS/NRS-463.html#NRS463Sec765"]],
+    "label":"Calendar years from a January 1 start", "min":1, "presets":[1,2,3,5],
+    "rates":{"issue":500000,"annual":250000}
+  },
+  "njccc": {
+    "place":"New Jersey", "currency":"USD", "checked":"2026-12-06",
+    "title":"Does New Jersey add the deposit twice?",
+    "summary":"No. For an approved internet gaming permit, the US$100,000 deposit counts toward the minimum US$400,000 issuance fee. That leaves at least US$300,000. A separate US$250,000 responsible gaming fee brings the first year to at least US$650,000.",
+    "note":"The deposit is nonrefundable. This example uses one approved permit at the statutory minimum. Each renewal costs at least US$250,000 plus the annual US$250,000 responsible gaming charge. Regulatory costs can raise permit fees. The underlying casino licence, affiliate approvals and sports wagering charges are separate. The Atlantic City hotel directory cannot tell you how many internet permits a company holds.",
+    "source":"New Jersey Division of Gaming Enforcement · Fee schedule (PDF)",
+    "url":"https://www.nj.gov/oag/ge/docs/Reports/fee_schedule.pdf",
+    "references":[["Casino Control Act § 5:12-95.29, minimums and deposit credit (PDF)","https://www.nj.gov/casinos/casinos/law/act/docs_article06c/cca-article06C.pdf#page=11"]],
+    "label":"Permit years, including the first", "min":1, "presets":[1,2,5],
+    "rates":{"deposit":100000,"issueMinimum":400000,"renewalMinimum":250000,"responsible":250000}
+  },
+  "cga": {
+    "place":"Curaçao", "currency":"EUR", "checked":"2026-12-06",
+    "title":"Who gets the annual fee?",
+    "summary":"One full year for a consumer operator (B2C) costs €47,450. The Treasury gets €24,490 for the licence and the regulator gets €22,960 for supervision. A supplier (B2B) pays €24,490 for supervision alone.",
+    "note":"The initial year is prorated. The separate €4,592 base application fee applies to either class. Ownership checks and other charges can add costs.",
+    "source":"Curaçao Gaming Authority · LOK fees, version 2.0, 15 October 2025, pp. 4–6 (PDF)",
+    "url":"https://gamingcontrol.spin-cdn.com/media/online_gaming_policies_and_guidelines/20261012_license_fees_under_the_national_ordinance_on_games_of_chance_15_oct_2025.pdf#page=4",
+    "label":"Licences of the same class", "min":1, "presets":[1,10,100],
+    "rates":{"treasury":24490,"supervision":22960,"supplier":24490}
   },
   "mga": {
     "place":"Malta", "currency":"EUR", "checked":"2026-12-06",

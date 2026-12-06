@@ -31,7 +31,9 @@ for (const card of document.querySelectorAll('.fee-card')) {
       bar.className='fee-bar';
       bar.style.setProperty('--share',100*value/max+'%');
       bar.setAttribute('aria-hidden','true');
-      block.append(element('span',title),element('strong',money.format(value)),bar,element('small',detail));
+      block.append(element('span',title),element('strong',money.format(value)));
+      if (rows.length>1) block.append(bar);
+      block.append(element('small',detail));
       return block;
     }));
   }

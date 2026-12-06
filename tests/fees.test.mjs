@@ -33,3 +33,24 @@ test('British band boundaries, first-year discount and complete top-band increme
 test('reject invalid units and imprecise totals',()=>{
   for(const n of [NaN,0,-1,1.1,Number.MAX_SAFE_INTEGER]) assert.equal(fees('agco',schedules.agco.rates,n),null);
 });
+
+test('Alberta applies once and pays registration each year',()=>{
+  assert.deepEqual(amounts('aglc',1),[200000]);
+  assert.deepEqual(amounts('aglc',5),[800000]);
+});
+test('Michigan charges the later annual fee only after issue',()=>{
+  assert.deepEqual(amounts('mgcb',1),[150000]);
+  assert.deepEqual(amounts('mgcb',2),[200000]);
+});
+test('Nevada January issue prepays two years, then renews annually',()=>{
+  assert.deepEqual([1,2,3,5].map(n=>amounts('ngc',n)[0]),[500000,500000,750000,1250000]);
+});
+test('New Jersey credits the deposit and charges responsible gaming every year',()=>{
+  assert.deepEqual(amounts('njccc',1),[650000]);
+  assert.deepEqual(amounts('njccc',2),[1150000]);
+  assert.equal(fees('njccc',{...schedules.njccc.rates,deposit:150000},1)[0].value,650000);
+  assert.match(fees('njccc',schedules.njccc.rates,1)[0].title,/Minimum/);
+  for(const id of ['aglc','mgcb','ngc','njccc']){
+    for(const n of [0,-1,1.5,Number.MAX_SAFE_INTEGER])assert.equal(fees(id,schedules[id].rates,n),null);
+  }
+});
