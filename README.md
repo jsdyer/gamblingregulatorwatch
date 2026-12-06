@@ -53,7 +53,7 @@ python -m http.server 8000 --directory dist
 
 Open [the local explorer](http://localhost:8000/). To run the desktop and phone checks, install `tests/browser-requirements.txt`, run `python -m playwright install chromium`, and then `python tests/browser_smoke.py`. The offline build uses the included source snapshots. To perform real source downloads, run `python scripts/refresh.py`, inspect `sources/check.json`, and rebuild.
 
-Australian downloads retry transient failures up to twice. Failed imports retain their previous dates. The final reporting job names any sources retained after publication.
+Australian and Curaçao downloads retry transient failures up to twice. If the Curaçao certificate service remains unavailable, the earlier register and its dated certificate observations stay together. Failed imports retain their previous dates. The final reporting job names any sources retained after publication.
 
 Dutch enforcement receipts in `collectors/ksa-reviewed.json` normally pin the regulator page text. For the Council of State ruling of November 25, 2026 (ECLI:NL:RVS:2026:6773), the public link still opens the court page. The collector verifies the complete ruling and summary against the [Dutch judiciary XML edition](https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RVS:2026:6773). This keeps changes to page controls outside the checksum. If a digest changes, review the judgment, including remedies and dates, update any affected action stages and only then record the new digest from `judgment_digest` or `page_digest`.
 

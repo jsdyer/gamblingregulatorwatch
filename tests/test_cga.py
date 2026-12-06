@@ -2,7 +2,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
-from unittest.mock import patch
+from unittest.mock import MagicMock, patch
+from urllib.error import HTTPError
 
 from collectors import cga
 
@@ -45,6 +46,36 @@ class CGACertificateTests(unittest.TestCase):
             cga.apply_certificate(self.row(), 'https://cert.cga.cw/token?id=2', b'<html>Service unavailable</html>', '2026-11-27')
         with self.assertRaises(ValueError):
             cga.apply_certificate(self.row(), 'https://example.org/token?id=2', self.certificate(), '2026-11-27')
+
+    @patch('collectors.cga.time.sleep')
+    @patch('collectors.cga.urlopen')
+    def test_transient_certificate_errors_retry_with_a_limit(self, fetch, sleep):
+        url = 'https://cert.cga.cw/token?id=2'
+        failed = HTTPError(url, 525, 'Handshake failed', None, None)
+        response = MagicMock()
+        response.__enter__.return_value.geturl.return_value = url
+        response.__enter__.return_value.read.return_value = self.certificate()
+        fetch.side_effect = [failed, response]
+        self.assertEqual(cga.download(url), self.certificate())
+        sleep.assert_called_once_with(3)
+        fetch.reset_mock()
+        fetch.side_effect = failed
+        with self.assertRaises(HTTPError):
+            cga.download(url)
+        self.assertEqual(fetch.call_count, 3)
+
+    @patch('collectors.cga.time.sleep')
+    @patch('collectors.cga.urlopen')
+    def test_denials_and_insecure_redirects_fail_immediately(self, fetch, sleep):
+        url = 'https://cert.cga.cw/token?id=2'
+        fetch.side_effect = HTTPError(url, 403, 'Denied', None, None)
+        with self.assertRaises(HTTPError):
+            cga.download(url)
+        fetch.side_effect = None
+        fetch.return_value.__enter__.return_value.geturl.return_value = 'http://cert.cga.cw/token?id=2'
+        with self.assertRaises(ValueError):
+            cga.download(url)
+        sleep.assert_not_called()
 
     def test_source_failure_leaves_previous_file_byte_identical(self):
         with TemporaryDirectory() as directory:

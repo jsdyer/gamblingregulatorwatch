@@ -2,11 +2,14 @@
 from datetime import datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
+from http.client import IncompleteRead, RemoteDisconnected
 from io import BytesIO
 import json
 from pathlib import Path
 from tempfile import NamedTemporaryFile
 import re
+import time
+from urllib.error import HTTPError, URLError
 from urllib.parse import urljoin, urlsplit
 from urllib.request import Request, urlopen
 
@@ -65,10 +68,24 @@ class CertificateText(HTMLParser):
 
 def download(url):
     request = Request(url, headers={'User-Agent': 'CoolCode public register research (+https://coolcode.ca/)'})
-    with urlopen(request, timeout=45) as response:
-        if urlsplit(url).hostname == 'cert.cga.cw' and urlsplit(response.geturl()).hostname != 'cert.cga.cw':
-            raise ValueError('Certificate redirected away from the official CGA platform')
-        return response.read()
+    delays = (3, 10)
+    for attempt in range(len(delays) + 1):
+        try:
+            with urlopen(request, timeout=45) as response:
+                if urlsplit(url).hostname == 'cert.cga.cw':
+                    target = urlsplit(response.geturl())
+                    if target.scheme != 'https' or target.hostname != 'cert.cga.cw':
+                        raise ValueError('Certificate redirected away from the official CGA platform')
+                return response.read()
+        except HTTPError as error:
+            if error.code not in (408, 500, 502, 503, 504, 522, 524, 525) or attempt == len(delays):
+                raise
+        except (TimeoutError, URLError, IncompleteRead, RemoteDisconnected, ConnectionResetError):
+            if attempt == len(delays):
+                raise
+        delay = delays[attempt]
+        print(f'Temporary download failure for {urlsplit(url).hostname}. Retrying in {delay} seconds.', flush=True)
+        time.sleep(delay)
 
 
 def longdate(value):
