@@ -39,17 +39,26 @@ def source_date(regulator):
 
 def register_picker(regulators, rows, link, schedules=()):
     options, panels = [], []
-    for regulator in sorted(regulators, key=lambda reg: reg["jurisdiction"].casefold()):
+    # Keep the Canadian sources together and first, including Indigenous authorities.
+    def order(reg):
+        region = 0 if reg["id"] in {"aglc","agco","kahnawake","tobique"} else 1 if "United States" in reg["jurisdiction"] else 2
+        return region, reg["jurisdiction"].casefold()
+    previous = None
+    for regulator in sorted(regulators, key=order):
+        group = order(regulator)[0]
+        if group != previous:
+            options.append('<strong class="region-label">'+["Canada","United States","Other jurisdictions"][group]+'</strong>')
+            previous = group
         rid = regulator["id"]
         route = "./regulators/" + rid + "/"
-        region = regulator["jurisdiction"]
+        region = regulator["jurisdiction"].removesuffix(", Canada").removesuffix(", United States")
         key = escape(rid, quote=True)
-        is_first = not options
+        is_first = not panels
         selected = ' aria-current="true"' if is_first else ''
         hidden = '' if is_first else ' hidden'
         options.append(f'<a href="{escape(route, quote=True)}" data-source="{key}"{selected}>{escape(region)}</a>')
         counts = "".join(f'<div><dt>{caption}</dt><dd>{regulator[field]:,}</dd></div>'
-                         for field, caption in [("operator_count", "Named entities"), ("licence_count", "Licence entries"),
+                         for field, caption in [("operator_count", "Named entities"), ("licence_count", escape(regulator.get("listing_label", "Licence entries"))),
                                                 ("action_count", "Action records")])
         if rid in DATE_FIELDS:
             field, label, chart_label = DATE_FIELDS[rid]
@@ -61,6 +70,9 @@ def register_picker(regulators, rows, link, schedules=()):
         else:
             text = DATE_NOTES.get(rid, "See the authority profile for the dates and scope of these records.")
             more = link(route, "Open authority profile")
+        if regulator.get("lookup"):
+            text = regulator["role"] + " This collection covers listings only. No enforcement review is included."
+            more = link(route, regulator["lookup"])
         if key in schedules:
             more += " · " + link("./licence-fees/#"+key, "Explore licence fees")
         if key == "ukgc":
@@ -70,7 +82,7 @@ def register_picker(regulators, rows, link, schedules=()):
                       f' · {link(regulator["register_url"], "Official register")}</div>'
                       f'<p class="source-edition">{escape(source_date(regulator))}</p></div>')
     return ('<section class="source-picker" aria-labelledby="source-title"><h2 id="source-title">Explore a register</h2>'
-            '<p>Choose a jurisdiction to see the records included in this edition.</p>'
+            '<p>Choose a jurisdiction. Each directory counts different things.</p>'
             '<nav aria-label="Choose a jurisdiction">' + "".join(options) + '</nav>'
             '<div class="source-panel" aria-live="polite">' + "".join(panels) + '</div></section>')
 

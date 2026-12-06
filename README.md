@@ -3,6 +3,7 @@
 Explore public gambling licence and enforcement records by legal entity, trading name or authority. Choose a jurisdiction on the opening screen to inspect its sources and see which dates are available. Use **Compare regulators** to inspect the population, period and source behind a count. The operator and regulator directories also work with JavaScript disabled.
 
 <!-- coolcode:guide -->
+Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites.
 Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals.
 Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number.
 Compare public fees in Curaçao, Ontario, Kahnawà:ke, Malta and Great Britain. Change site counts, permits or gaming revenue to see what each regulator charges under the dated schedule. Company records do not disclose invoices.
@@ -35,6 +36,10 @@ The release includes the source observation date, register scope and underlying 
 | --- | --- | --- |
 | Kahnawà:ke Gaming Commission | Public interactive permit-holder directory | Selected notices with documented procedural stages |
 | Tobique Gaming Commission | Published B2B and B2C licence list with expiry | Named-entity cases only where supported by a decision |
+| AGLC / Alberta | AiGC site listings, published hosts and operator credits | Listings only |
+| Michigan Gaming Control Board | Casino headings, tribes where listed, platforms and authorized activities | Listings only |
+| Nevada Gaming Commission | Interactive gaming operator listings | Listings only |
+| New Jersey Casino Control Commission | Atlantic City hotel licensees, parent names and internet affiliates. The separate online approval list is linked directly. | Listings only |
 | AGCO / Ontario | iGaming Ontario contracted operators and trading sites | Selected AGCO decisions, proposals and settlements |
 | Kansspelautoriteit | Full public Kansspelwijzer permission feed | Reviewed Dutch cases and later decisions, including appeals |
 | Gambling Commission, Great Britain | Operating licence and activity export | Public business action register and selected historical receipts |
@@ -61,6 +66,10 @@ Australian and Curaçao downloads retry transient failures up to twice. If the C
 Dutch enforcement receipts in `collectors/ksa-reviewed.json` normally pin the regulator page text. For the Council of State ruling of November 25, 2026 (ECLI:NL:RVS:2026:6773), the public link still opens the court page. The collector verifies the complete ruling and summary against the [Dutch judiciary XML edition](https://data.rechtspraak.nl/uitspraken/content?id=ECLI:NL:RVS:2026:6773). This keeps changes to page controls outside the checksum. If a digest changes, review the judgment, including remedies and dates, update any affected action stages and only then record the new digest from `judgment_digest` or `page_digest`.
 
 ## Expand or customize
+
+For the four additional North American directories, run `python collectors/north_america.py aglc`, substituting `mgcb`, `ngc` or `njccc` as needed. The weekly workflow runs each independently through `scripts/refresh.py`. It retains the previous dated snapshot on a failed download, ambiguous parse, duplicate, empty response or drop greater than 25%. Investigate drops against the official directory. If verified, save the previous file outside the checkout before collecting a replacement and review the diff before publication. Run the build, unit tests, browser checks and `python scripts/check_pages.py` above before pushing to main. The scheduled workflow records each successful check in `data/status.json` under `source_checks` and lists stale sources in `failed_sources`.
+
+The source definitions and parsers live in `collectors/north_america.py`. Only regulator and public directory links are clickable. Published gambling hosts are plain search text. Keep each row’s actual scope when extending a parser. Never count site cards as separate licences, infer an issue date from an observation or assume a shared brand proves ownership. Review the jurisdiction group in `scripts/register_views.py` when adding a Canadian source.
 
 [UK Remote Gaming Duty](https://coolcode.ca/gamblingregulatorwatch/remote-gaming-duty/) compares two fixed periods, independent of weekly licence checks. Review HMRC Notice 455a and Finance Act 2026 section 86 using the links on the page. Builds warn after 180 days and the next published page marks the review due. Update the assumptions and dates in `scripts/duty.py`, the rates in `web/duty-model.mjs` and labels in `web/duty.mjs` together if the rules change. Recheck tests and examples before advancing `reviewed` in `config/duty.json`. Each preset lists a label and three whole-pound values for stakes, qualifying prizes and eligible losses carried in. The first opens by default. Run the checks above, including `python scripts/check_pages.py` after the build, then publish through the main branch workflow.
 

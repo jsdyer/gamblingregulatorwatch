@@ -20,7 +20,9 @@ def collect(regulator):
         cached = ROOT/"sources"/filename
         captured = work/"sources"/filename
         shutil.copy2(cached, captured)
-        if regulator in {"agco", "tobique", "kahnawake"}:
+        if regulator in {"aglc", "mgcb", "njccc", "ngc"}:
+            args = ["north_america.py", regulator]
+        elif regulator in {"agco", "tobique", "kahnawake"}:
             args = ["canadian_registers.py", regulator]
         else:
             args = [regulator+".py"]

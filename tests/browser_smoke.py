@@ -102,6 +102,10 @@ def main():
                     picker = page.locator(".source-picker")
                     links = picker.locator("a[data-source]")
                     assert links.count() == len(regulators)
+                    assert picker.locator("[data-source-panel]:visible").count() == 1
+                    assert links.first.get_attribute("aria-current") == "true"
+                    if any(r["id"] == "aglc" for r in regulators):
+                        assert links.first.get_attribute("data-source") == "aglc"
                     expect(page.locator(".home-calendar")).to_have_count(0)
                     first_link = links.first.bounding_box()
                     assert first_link["y"] + first_link["height"] <= height
@@ -209,6 +213,21 @@ def main():
                         page.goto(url + "regulators/" + reg["id"] + "/#" + group.get_attribute("id"))
                         expect(chart.locator("details[open] ul")).to_be_visible()
                         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                    for reg in regulators:
+                        if not reg.get("lookup"):
+                            continue
+                        rid = reg["id"]
+                        entry = next(r for op in operators for r in op["licences"] if r["regulator"] == rid)
+                        page.goto(url+"regulators/"+rid+"/")
+                        expect(page.locator("h1")).to_have_text(reg["lookup"])
+                        page.fill("#operator-filter",entry["name"])
+                        results = page.locator(".record-index li:visible")
+                        assert results.count() and entry["name"] in results.first.inner_text()
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+                        if reg.get("context_url"):
+                            expect(page.get_by_role("link",name=reg["context_label"])).to_have_attribute("href",reg["context_url"])
+                        results.first.locator("a").click()
+                        expect(page.locator("main")).to_contain_text(entry["name"])
                     assert not errors, errors
                     page.close()
                 static = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})

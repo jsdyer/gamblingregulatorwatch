@@ -18,8 +18,8 @@
       if (!item.hidden) count++;
     }
     document.querySelector("#directory-total").textContent = count
-      ? count.toLocaleString("en-CA") + " of " + rows.length.toLocaleString("en-CA") + " companies shown."
-      : "No match in this collection. Try a shorter legal name or check the official register.";
+      ? count.toLocaleString("en-CA") + " of " + rows.length.toLocaleString("en-CA") + " profiles shown."
+      : "No match in this collection. Try a shorter name or check the official register.";
   }
   panel.hidden = false;
   input.addEventListener("input", filter);

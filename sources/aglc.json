@@ -1,0 +1,532 @@
+{
+  "id": "aglc",
+  "name": "Alberta Gaming, Liquor and Cannabis (AGLC)",
+  "jurisdiction": "Alberta, Canada",
+  "role": "AGLC registers and regulates operators. Alberta iGaming Corporation (AiGC) signs operating agreements and publishes the site directory.",
+  "register_url": "https://www.abigaming.ca/operators/registered-igaming-sites",
+  "context_url": "https://aglc.ca/igaming",
+  "context_label": "How Alberta registration works",
+  "listing_label": "Online site listings",
+  "lookup": "Who operates each Alberta site?",
+  "coverage": "Each row is a site in the AiGC directory. Search by site, published host or operator. Several sites can name one operator or share a host. We preserve the operator wording, so spelling variants can count separately. The directory does not establish individual licence numbers, fees paid or enforcement history.",
+  "checked_at": "2026-12-06",
+  "licences": [
+    {
+      "entity": "VHL Ontario Ltd o/a Evoke PLC",
+      "name": "888",
+      "domain": "www.888.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.888.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Alberta Captain Cooks Casino",
+      "domain": "ab.captaincooks.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.captaincooks.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Alberta Casino Classic",
+      "domain": "ab.casinoclassic.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.casinoclassic.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Alberta Golden Tiger",
+      "domain": "www.ab.goldentiger.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.ab.goldentiger.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Alberta Grand Mondial Casino",
+      "domain": "ab.grandmondial.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.grandmondial.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment",
+      "name": "Alberta Luxury Casino",
+      "domain": "ab.luxury.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.luxury.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Bally’s Canada, Inc",
+      "name": "Bally Bet Sportsbook & Casino",
+      "domain": "play.ballybet.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · play.ballybet.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Hillside (Sports) MP Limited",
+      "name": "Bet365 Casino",
+      "domain": "casino.ab.bet365.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · casino.ab.bet365.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Hillside (Sports) MP Limited",
+      "name": "Bet365 Sportsbook",
+      "domain": "www.ab.bet365.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.ab.bet365.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "2786638 Alberta Inc. o/a BET99",
+      "name": "BET99",
+      "domain": "ab.bet99.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.bet99.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Bet MGM Canada, Inc.",
+      "name": "BetMGM Sportsbook & Casino",
+      "domain": "www.betmgm.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.betmgm.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Goldrush Alberta Ltd.",
+      "name": "BetNova Sportsbook & Casino",
+      "domain": "playbetnova.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · playbetnova.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "RushStreet Interactive Canada, ULC",
+      "name": "BetRivers Casino & Sportsbook",
+      "domain": "ab.betrivers.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.betrivers.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Betty Gaming CA Ltd.",
+      "name": "Betty Casino",
+      "domain": "betty.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · betty.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "BV (Canada) Ltd.",
+      "name": "BetVictor Sportsbook & Casino",
+      "domain": "www.betvictor.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.betvictor.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Cadway Limited",
+      "name": "Betway",
+      "domain": "betway.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · betway.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "American Wagering, Inc.",
+      "name": "Caesars Palace Online Casino",
+      "domain": "caesarspalaceonline.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · caesarspalaceonline.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "American Wagering, Inc.",
+      "name": "Caesars Sportsbook",
+      "domain": "sportsbook.caesars.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · sportsbook.caesars.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "CasinoTime Inc.",
+      "name": "Casino Time",
+      "domain": "alberta.casinotime.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · alberta.casinotime.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Golden Nebula Limited",
+      "name": "CasinoDays",
+      "domain": "casinodays.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · casinodays.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "DZBT Marketing Limited",
+      "name": "DAZN Bet Sportsbook and Casino",
+      "domain": "ab.daznbet.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.daznbet.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Delta iGaming Inc.",
+      "name": "Delta Casino",
+      "domain": "ab.deltacasino.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.deltacasino.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Crown DK Can Ltd.",
+      "name": "DraftKings Sportsbook & Casino",
+      "domain": "www.draftkings.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.draftkings.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "FanDuel Canada ULC",
+      "name": "FanDuel Casino",
+      "domain": "casino.fanduel.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · casino.fanduel.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "FanDuel Canada ULC",
+      "name": "FanDuel Sportsbook",
+      "domain": "sportsbook.fanduel.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · sportsbook.fanduel.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "GNOG CAN Ltd",
+      "name": "Golden Nugget Casino",
+      "domain": "www.goldennuggetcasino.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.goldennuggetcasino.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Score Media and Gaming, Inc.",
+      "name": "Hollywood Casino",
+      "domain": "hollywoodcasino.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · hollywoodcasino.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "American Wagering, Inc.",
+      "name": "Horseshoe Casino",
+      "domain": "horseshoeonlinecasino.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · horseshoeonlinecasino.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Cadtree Limited",
+      "name": "Jackpot City",
+      "domain": "www.jackpotcity.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.jackpotcity.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Ellipse Entertainment",
+      "name": "Lucky Liner",
+      "domain": "www.luckyliner.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.luckyliner.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "L7 Entertainment Ltd.",
+      "name": "LuckyDays Casino",
+      "domain": "luckydays.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · luckydays.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Skill On Net Ltd.",
+      "name": "Mega Casino",
+      "domain": "www.megacasino.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.megacasino.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Bally’s Canada, Inc",
+      "name": "Monopoly Casino & Sportsbook",
+      "domain": "play.monopolycasino.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · play.monopolycasino.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Electraworks Maple Limited",
+      "name": "PartyCasino",
+      "domain": "www.ab.partycasino.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.ab.partycasino.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Skill On Net Ltd.",
+      "name": "PlayOJO",
+      "domain": "www.playojo.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.playojo.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Trillium Ventures Limited",
+      "name": "PowerPlay",
+      "domain": "ab.powerplay.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.powerplay.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Pure Casino Entertainment Limited Partnership",
+      "name": "PureCasino.ca",
+      "domain": "purecasino.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · purecasino.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Cadtree Limited",
+      "name": "Royal Vegas",
+      "domain": "www.royalvegas.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.royalvegas.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Cadtree Limited",
+      "name": "Ruby Fortune",
+      "domain": "www.rubyfortune.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.rubyfortune.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Skill On Net Ltd.",
+      "name": "Slots Magic",
+      "domain": "www.slotsmagic.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.slotsmagic.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Cadtree Limited",
+      "name": "Spin Casino",
+      "domain": "www.spincasino.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.spincasino.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Skill On Net Ltd.",
+      "name": "SpinGenie",
+      "domain": "ab.spingenie.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.spingenie.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Electraworks Maple Limited",
+      "name": "Sports Interaction",
+      "domain": "www.ab.sportsinteraction.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · www.ab.sportsinteraction.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Stake Canada Ltd.",
+      "name": "Stake",
+      "domain": "ab.stake.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.stake.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Pala Interactive Canada Inc.",
+      "name": "Stardust Casino",
+      "domain": "ab.stardustcasino.com",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.stardustcasino.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Score Media and Gaming, Inc.",
+      "name": "theScore Bet Sportsbook",
+      "domain": "sportsbook.thescore.bet",
+      "status": "AiGC site listing",
+      "scope": "Published host · sportsbook.thescore.bet",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Score Media and Gaming, Inc.",
+      "name": "theScore Casino",
+      "domain": "thescore.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · thescore.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Tonybet Northpoint Limited",
+      "name": "Tonybet Sportsbook & Casino",
+      "domain": "tonybetalberta.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · tonybetalberta.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "G2 Digital AB, LLC",
+      "name": "Vegas Club Casino",
+      "domain": "ab.playvegasclub.ca",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.playvegasclub.ca",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Yukon Gold Casino",
+      "domain": "ab.yukongold.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.yukongold.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    },
+    {
+      "entity": "Apollo Entertainment Ltd.",
+      "name": "Zodiac Casino",
+      "domain": "ab.zodiac.casino",
+      "status": "AiGC site listing",
+      "scope": "Published host · ab.zodiac.casino",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.abigaming.ca/operators/registered-igaming-sites"
+    }
+  ],
+  "actions": [],
+  "source_versions": {
+    "licences": {
+      "observed": "2026-12-06",
+      "sha256": "14ec694cd8be747ce904f76f2c18866dd668a96ed908786ad69286760c3e3417"
+    }
+  }
+}

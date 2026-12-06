@@ -1,0 +1,132 @@
+{
+  "id": "njccc",
+  "name": "New Jersey Casino Control Commission",
+  "jurisdiction": "New Jersey, United States",
+  "role": "The Commission lists Atlantic City casino hotels, their licensees and a separate category for internet gaming affiliates.",
+  "register_url": "https://nj.gov/casinos/services/info/",
+  "context_url": "https://www.njoag.gov/about/divisions-and-offices/division-of-gaming-enforcement-home/internet-gaming-sites/",
+  "context_label": "Check approved New Jersey internet gaming sites with the Division of Gaming Enforcement",
+  "listing_label": "Licensee and affiliate entries",
+  "lookup": "Who holds the Atlantic City casino licences?",
+  "coverage": "Each hotel entry identifies a physical casino licensee. A hotel can have separate management and owner licences. Parent companies have their own labels. Internet affiliates appear separately. Check approved online sites separately with the Division of Gaming Enforcement.",
+  "checked_at": "2026-12-06",
+  "licences": [
+    {
+      "entity": "Premier Entertainment A.C., LLC",
+      "name": "Bally's Atlantic City",
+      "parent_company": "Bally's Corporation",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · Bally's Corporation",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Marina District Development Company, LLC",
+      "name": "Borgata Hotel Casino & Spa",
+      "parent_company": "MGM Resorts International",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · MGM Resorts International",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Boardwalk Regency, LLC",
+      "name": "Caesars Atlantic City",
+      "parent_company": "Caesars Entertainment, Inc.",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · Caesars Entertainment, Inc.",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Golden Nugget Atlantic City, LLC",
+      "name": "Golden Nugget Atlantic City",
+      "parent_company": "Fertitta Entertainment Holdings, LLC",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · Fertitta Entertainment Holdings, LLC",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "HR Atlantic City, LLC",
+      "name": "Hard Rock Atlantic City",
+      "parent_company": "Seminole HR Holdings, LLC",
+      "status": "Physical casino · Casino Licensee (manager)",
+      "scope": "Parent company · Seminole HR Holdings, LLC",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Boardwalk 1000, LLC",
+      "name": "Hard Rock Atlantic City",
+      "parent_company": "Hard Rock Tristate AC, LLC",
+      "status": "Physical casino · Casino Licensee (owner/operator)",
+      "scope": "Parent company · Hard Rock Tristate AC, LLC",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Harrah's Atlantic City Operating Company, LLC",
+      "name": "Harrah's Resort Atlantic City",
+      "parent_company": "Caesars Entertainment, Inc.",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · Caesars Entertainment, Inc.",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "AC Ocean Walk, LLC",
+      "name": "Ocean Casino Resort",
+      "parent_company": "AC Beachfront, LLC",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · AC Beachfront, LLC",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "DGMB Casino, LLC",
+      "name": "Resorts Casino Hotel",
+      "parent_company": "DGMB Casino Holding, LLC",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · DGMB Casino Holding, LLC",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Tropicana Atlantic City Corp.",
+      "name": "Tropicana Atlantic City",
+      "parent_company": "Caesars Entertainment, Inc.",
+      "status": "Physical casino · Casino Licensee",
+      "scope": "Parent company · Caesars Entertainment, Inc.",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    },
+    {
+      "entity": "Caesars Interactive Entertainment New Jersey, LLC",
+      "name": "Caesars Atlantic City, Harrah's Resort Atlantic City, and Tropicana Atlantic City",
+      "status": "Internet gaming affiliate",
+      "scope": "Affiliated Atlantic City hotels",
+      "operator_licence": false,
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://nj.gov/casinos/services/info/"
+    }
+  ],
+  "actions": [],
+  "source_versions": {
+    "licences": {
+      "observed": "2026-12-06",
+      "sha256": "551e815d2071cdec7e684026a49f810e763e6a4b016cd82929a7a93401f70068"
+    }
+  }
+}

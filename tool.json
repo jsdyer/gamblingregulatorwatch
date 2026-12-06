@@ -2,7 +2,7 @@
   "id": "gamblingregulatorwatch",
   "title": "Gambling Regulator Watch",
   "task_label": "Gambling Operator Licences and Enforcement Records",
-  "description": "Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare licence fees, regulator revenue and UK casino duty.",
+  "description": "Check Canadian gambling operators, including Alberta sites. Compare Michigan platforms, Nevada interactive gaming and Atlantic City casino licences. Explore warnings, decisions, fees and revenue.",
   "category": "explorers",
   "tags": [
     "gambling",
@@ -14,7 +14,12 @@
     "licence fees",
     "regulator revenue",
     "UK Remote Gaming Duty",
-    "domain warnings"
+    "domain warnings",
+    "Alberta",
+    "Ontario",
+    "Michigan",
+    "Nevada",
+    "New Jersey"
   ],
   "icon": "landmark",
   "url": "/gamblingregulatorwatch/",
@@ -37,7 +42,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Weekly",
-    "detail": "Public licensing registers, regulatory decisions and annual reports. Fee examples use separately reviewed schedules with their own dates. Annual accounts have separate review dates.",
+    "detail": "Weekly register checks cover Canadian operators and selected international directories. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
     "probes": [
       {
         "label": "Latest source snapshot",
@@ -55,6 +60,22 @@
     ]
   },
   "use_cases": [
+    {
+      "path": "regulators/aglc/",
+      "title": "Who operates each Alberta site?"
+    },
+    {
+      "path": "regulators/mgcb/",
+      "title": "Which casino is behind a Michigan platform?"
+    },
+    {
+      "path": "regulators/ngc/",
+      "title": "Which interactive gaming operators does Nevada list?"
+    },
+    {
+      "path": "regulators/njccc/",
+      "title": "Who holds the Atlantic City casino licences?"
+    },
     {
       "path": "remote-gaming-duty/",
       "title": "How much UK tax does an online casino pay?"

@@ -72,6 +72,9 @@ def profile(op, regs):
         return answer
     if authorities == {"tobique"} and not op["actions"]:
         return holder_summary(op, regs["tobique"])
+    if len(authorities) == 1 and regs[next(iter(authorities))].get("lookup"):
+        reg = regs[next(iter(authorities))]
+        return reg["jurisdiction"]+" · "+reg["listing_label"]+". "+reg["role"]
     summary = []
     seal = observed_seal(op)
     if seal:
@@ -94,6 +97,8 @@ def profile_page(op, regs, note, status, schedules):
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
     title = op["name"]+" — licence and enforcement records"
     authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
+    if len(authorities) == 1 and regs[next(iter(authorities))].get("lookup"):
+        title = op["name"]+" — "+regs[next(iter(authorities))]["listing_label"]
     checks = []
     for rid in sorted(authorities):
         reg = regs[rid]
@@ -104,6 +109,8 @@ def profile_page(op, regs, note, status, schedules):
         checks.append('<p>' + warning + link("../../regulators/"+rid+"/", reg["name"])
                       + ' · Last successful source check ' + e(checked) + ' · '
                       + official(reg["register_url"], "Open official register") + '</p>')
+        if reg.get("context_url"):
+            checks.append('<p>'+official(reg["context_url"],reg["context_label"])+'</p>')
     rows.insert(1, '<aside class="verify-register" aria-label="Verify the dated evidence">'
                    'Check the official source for current status. The dates below describe this collection.'
                    + ''.join(checks) + '</aside>')
@@ -160,7 +167,7 @@ def profile_page(op, regs, note, status, schedules):
         for a in op["actions"]:
             rows.append(f'<article><h3>{e(a["title"])}</h3><p>{e(regs[a["regulator"]]["name"])} · {e(a["date"])} · {e(a["status"])}</p><p>{e(action_text(a))}</p><p>{official(a["url"],"Read the official record")}</p></article>')
     if op["licences"]:
-        rows.append('<h2>Licence records</h2><ul>')
+        rows.append('<h2>Register entries</h2><ul>' if any(regs[r].get('lookup') for r in authorities) else '<h2>Licence records</h2><ul>')
         for l in op["licences"]:
             detail = " · ".join(str(x) for x in [l.get("name"), l.get("scope"), l.get("licence_id"), l.get("date"), l.get("date_basis"), ("Source effective "+l["status_as_of"]) if l.get("status_as_of") else None] if x)
             rows.append(f'<li><strong>{e(regs[l["regulator"]]["name"])}</strong> — {e(l["entity"])} · {e(l["status"])}. {e(detail)}. {official(l["url"],"Licensing source")}</li>')

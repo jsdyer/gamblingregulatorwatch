@@ -1,4 +1,4 @@
-"""Readable, source-linked pages for the eight authority files and review inbox."""
+"""Readable, source-linked pages for the authority files and review inbox."""
 from html import escape
 from tobique import tobique_calendar
 from licence_fees import PATH as FEE_PATH
@@ -16,6 +16,8 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
         title = reg["name"]+" — licence and enforcement records"
         current = reg.get("checked_at") or ed["built_at"]
         description = reg["coverage"]
+        if reg.get("lookup"):
+            title = reg["lookup"]
         if rid == "tobique":
             title = "Tobique gaming licence lookup by company"
             description = "Look up a Tobique gambling licence by company. Compare operator and supplier expiry dates, check website warnings and verify the listing with the Commission."
@@ -23,7 +25,7 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             title = "Malta Gaming Authority (MGA) licence lookup and enforcement records"
             description = ("Search the included Malta gaming records by company or licence number. "
                            "Read dated decisions and follow the official MGA register to verify a listing.")
-        heading = title if rid in {"tobique", "mga"} else reg["name"]
+        heading = title if reg.get("lookup") or rid in {"tobique", "mga"} else reg["name"]
         sections = [f'<h1>{enc(heading)}</h1><p>{enc(reg["jurisdiction"])} · Snapshot dated {enc(current)}</p>',
                     f'<p>{enc(reg["role"])}</p>',
                     f'<p>{link(reg["register_url"],"Official register")}',]
@@ -34,6 +36,10 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
                 sections[-1] += " · "+link(reg["enforcement_url"],"Official website warnings")
         elif reg.get("enforcement_url"):
             sections[-1] += " · "+link(reg["enforcement_url"],"Official enforcement source")
+        if reg.get("lookup"):
+            sections[1] = '<p><strong>'+enc(reg["name"])+'</strong> · '+enc(reg["role"])+'</p>'
+        if reg.get("context_url"):
+            sections[-1] += " · "+link(reg["context_url"], reg["context_label"])
         sections[-1] += "</p>"
         if rid in schedules:
             fee = schedules[rid]
@@ -54,6 +60,16 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
         elif rid in {"cga", "ksa"}:
             sections.append(year_chart(reg, register_rows.get(rid, []), link))
         sections.append(f'<p>{enc(reg["coverage"])}</p>')
+        if reg.get("lookup"):
+            sections.append('<p><strong>'+enc(reg["listing_label"])+' · '+str(reg["licence_count"])+'</strong> · '
+                            +str(reg["operator_count"])+' distinct profile names. Dates show when we checked the list. '
+                            'We have no enforcement collection here. A missing name cannot establish status.</p>')
+            sections.append(operator_directory(ed["operators"], regs, link, "../../records/", only=rid))
+            sections.append('<p>'+link("../../#regulators","Compare coverage")+' · '+link("../","Browse all authorities")+'</p>')
+            put(stage/route/"index.html",render_page(route,title,description,"".join(sections)))
+            cards.append('<li>'+link("./"+rid+"/",reg["name"])+' — '+enc(reg["jurisdiction"])+'. '
+                         +enc(reg["listing_label"])+' · '+str(reg["licence_count"])+'. Listings only.</li>')
+            continue
         rows = [("Included licence records",reg["licence_count"]),("Published enforcement records",reg["action_count"]),
                 ("Distinct qualifying entity–case pairs",reg["case_count"]),("Entities with multiple qualifying cases from this regulator",reg["repeat_count"]),
                 ("Entities with later licensing evidence here after a confirmed foreign penalty",reg["foreign_count"])]
@@ -125,6 +141,10 @@ def operator_directory(operators, regs, link, prefix, only=None):
         numbers = sorted({r["licence_id"] for r in records if r.get("licence_id")})
         names = " · ".join(regs[r]["name"] for r in authorities)
         info = " · ".join([names, *numbers])
+        listings = [r for r in records if regs[r["regulator"]].get("lookup")]
+        if listings:
+            detail = [r["name"]+" · "+r["status"]+" · "+r["scope"] for r in listings]
+            info = (info + " · " if not only else "") + " / ".join(detail)
         rows.append(f'<li data-authorities="{escape(" ".join(authorities))}">'
                     + link(prefix + op["slug"] + "/", op["name"]) + f'<small>{escape(info)}</small></li>')
     select = ""
@@ -132,7 +152,7 @@ def operator_directory(operators, regs, link, prefix, only=None):
         options = "".join(f'<option value="{escape(key)}">{escape(reg["name"])}</option>' for key, reg in regs.items())
         select = f'<label>Authority<select id="authority-filter"><option value="">All authorities</option>{options}</select></label>'
     script = "../" if not only else "../../"
-    return ('<div class="directory-search" hidden><label>Company or licence number'
+    return ('<div class="directory-search" hidden><label>Name, brand or licence number'
             '<input id="operator-filter" type="search" autocomplete="off"></label>' + select +
             '<button type="button" id="clear-directory">Clear filters</button>'
             '<p role="status" id="directory-total"></p></div>'

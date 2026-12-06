@@ -1,0 +1,40 @@
+{
+  "id": "ngc",
+  "name": "Nevada Gaming Commission",
+  "jurisdiction": "Nevada, United States",
+  "role": "The Commission publishes a short list of licensed interactive gaming operators.",
+  "register_url": "https://www.gaming.nv.gov/gaming-commission/online-gaming",
+  "listing_label": "Interactive gaming listings",
+  "lookup": "Which interactive gaming operators does Nevada list?",
+  "coverage": "Each row pairs the listed brand and company. This narrow directory excludes the broader population of physical casinos and sports books. A listed website does not establish which services are operating today.",
+  "checked_at": "2026-12-06",
+  "licences": [
+    {
+      "entity": "South Point Poker LLC",
+      "name": "Real Gaming",
+      "domain": "realgaming.com",
+      "status": "Listed interactive gaming operator",
+      "scope": "Published host · realgaming.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.gaming.nv.gov/gaming-commission/online-gaming"
+    },
+    {
+      "entity": "Caesars Interactive Entertainment, Inc.",
+      "name": "WSOP - World Series of Poker",
+      "domain": "www.wsop.com",
+      "status": "Listed interactive gaming operator",
+      "scope": "Published host · www.wsop.com",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.gaming.nv.gov/gaming-commission/online-gaming"
+    }
+  ],
+  "actions": [],
+  "source_versions": {
+    "licences": {
+      "observed": "2026-12-06",
+      "sha256": "11f6fc7f8daac05effe3c44e7ee642ddd771d69116c22fab6e03c64af37944d9"
+    }
+  }
+}

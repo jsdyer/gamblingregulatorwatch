@@ -1,0 +1,185 @@
+{
+  "id": "mgcb",
+  "name": "Michigan Gaming Control Board",
+  "jurisdiction": "Michigan, United States",
+  "role": "The board pairs casinos with authorized online platforms. A casino, a tribal community and a technology provider can have different names.",
+  "register_url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan",
+  "listing_label": "Casino listings",
+  "lookup": "Which casino is behind a Michigan platform?",
+  "coverage": "Each row follows a casino heading in the board’s online directory. It shows the platform, activities and tribe where listed. The casino heading can be a public name. This list cannot establish the legal owner of every brand or permission outside Michigan.",
+  "checked_at": "2026-12-06",
+  "licences": [
+    {
+      "entity": "Bay Mills Resort & Casino",
+      "name": "DraftKings",
+      "tribe": "Bay Mills Indian Community",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Bay Mills Indian Community",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "FireKeepers Casino",
+      "name": "NeoGames",
+      "tribe": "Nottawaseppi Huron Band of the Potawatomi",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Nottawaseppi Huron Band of the Potawatomi",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Four Winds Casino (Four Winds)",
+      "name": "Strive Platform Ltd.",
+      "tribe": "Pokagon Band of Potawatomi Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Pokagon Band of Potawatomi Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Hollywood Casino at Greektown",
+      "name": "theScore Bet (Penn Sports Interactive)",
+      "tribe": null,
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Gun Lake Casino (Play Gun Lake)",
+      "name": "BetPARX",
+      "tribe": "Gun Lake Tribe / Match-E-Be-Nash-She-Wish Band of Pottawatomi Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Gun Lake Tribe / Match-E-Be-Nash-She-Wish Band of Pottawatomi Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Island Resort & Casino",
+      "name": "Hard Rock Bet",
+      "tribe": "Hannahville Indian Community",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Hannahville Indian Community",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Kewadin Casinos (Sault Tribe Online Gaming)",
+      "name": "Caesars - Horseshoe",
+      "tribe": "Sault Ste. Marie Tribe of Chippewa Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games · Tribe · Sault Ste. Marie Tribe of Chippewa Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Little River Casino Resort",
+      "name": "BetRivers",
+      "tribe": "Little River Band of Ottawa Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Little River Band of Ottawa Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "MGM Grand Detroit",
+      "name": "BetMGM",
+      "tribe": null,
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games & Poker, Internet Sports Betting",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "MotorCity Casino",
+      "name": "FanDuel",
+      "tribe": null,
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Northern Waters Casino Resort",
+      "name": "Fanatics Sportsbook and Casino",
+      "tribe": "Lac Vieux Desert Band of Lake Superior Chippewa Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Lac Vieux Desert Band of Lake Superior Chippewa Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Odawa Casinos (Odawa Online)",
+      "name": "bet365",
+      "tribe": "Little Traverse Bay Bands of Odawa Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games & Internet Sports Betting · Tribe · Little Traverse Bay Bands of Odawa Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Ojibwa Casino",
+      "name": "Golden Nugget Casino",
+      "tribe": "Keweenaw Bay Indian Community",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games · Tribe · Keweenaw Bay Indian Community",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Soaring Eagle Casino & Resort (Eagle Casino & Sports)",
+      "name": "White Hat Gaming Inc.",
+      "tribe": "Saginaw Chippewa Indian Tribe",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Sports Betting · Tribe · Saginaw Chippewa Indian Tribe",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    },
+    {
+      "entity": "Turtle Creek Casino & Hotel (Turtle Creek)",
+      "name": "Caesars/WSOP",
+      "tribe": "Grand Traverse Band of Ottawa and Chippewa Indians",
+      "status": "Online platform listed for this casino",
+      "operator_licence": false,
+      "scope": "Activities · Internet Casino Games, Internet Poker, Internet Sports Betting · Tribe · Grand Traverse Band of Ottawa and Chippewa Indians",
+      "date": "2026-12-06",
+      "date_basis": "observed",
+      "url": "https://www.michigan.gov/mgcb/internet-gaming-and-fantasy-contests/authorized-online-gaming-and-sports-betting-platform-providers-in-michigan"
+    }
+  ],
+  "actions": [],
+  "source_versions": {
+    "licences": {
+      "observed": "2026-12-06",
+      "sha256": "e6521fbe031bbef1460da6f6aa21f6e1c2df77358592c18bd0a45ff2a1aa68d8"
+    }
+  }
+}

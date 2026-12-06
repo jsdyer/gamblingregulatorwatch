@@ -310,3 +310,7 @@ footer.wrap { padding-block: 1rem; }
 #rates .duty-track { background:#107168 }
 #rates .duty-track i { background:#f4b64a }
 #change,.duty-error { font-weight:700 }
+
+.source-picker nav { flex-wrap:wrap }
+.source-picker .region-label { flex-basis:100%; margin:.35rem 0 .05rem; color:#ffd29e; font-size:.87rem }
+.record-index small { overflow-wrap:anywhere; line-height:1.45 }

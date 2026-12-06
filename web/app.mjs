@@ -63,7 +63,7 @@ function recordsFor(operator) {
 export function otherNames(operator) {
   const names = [...(operator.identity?.names || [])];
   for (const record of recordsFor(operator)) {
-    for (const key of ['entity', 'name', 'trading_name', 'brand', 'brands', 'domain', 'domains', 'trading_names', 'websites']) {
+    for (const key of ['entity', 'name', 'trading_name', 'brand', 'brands', 'domain', 'tribe', 'parent_company', 'domains', 'trading_names', 'websites']) {
       const value = record[key];
       if (typeof value === 'string') names.push(value);
       else if (Array.isArray(value)) names.push(...value.filter(item => typeof item === 'string'));
@@ -156,7 +156,7 @@ function renderList() {
     const title = node('h3');
     title.append(localLink(operator.name, profileURL(operator)));
     const regulatorNames = [...membership(operator)].map(authorityName).join(' · ');
-    const counts = [count(operator.licences.length, 'licence record'), count(operator.actions.length, 'published action')].join(' · ');
+    const counts = [count(operator.licences.length, 'register entry', 'register entries'), count(operator.actions.length, 'published action')].join(' · ');
     body.append(title, node('p', [counts, regulatorNames].filter(Boolean).join(' · ')));
     const query = normalize(element('query').value);
     const alias = query && otherNames(operator).find(name => normalize(name).includes(query));
@@ -233,9 +233,9 @@ function selectOperator(operator, focus, updateURL = true) {
   header.append(node('h3', operator.name), closeButton());
   box.replaceChildren(header);
   const names = otherNames(operator);
-  if (names.length) box.append(node('p', 'Other names or sites in the source records: ' + names.join(' · '), 'meta'));
-  displayRecords(box, 'Licence records', operator.licences, licence =>
-    [authorityName(licence.regulator), licence.name, licence.status, licence.date && [licence.date_basis, dateOnly(licence.date)].filter(Boolean).join(' '), licence.licence_id].filter(Boolean).join(' · '),
+  if (names.length) box.append(node('p', 'Names, sites and organizations in the source records · ' + names.join(' · '), 'meta'));
+  displayRecords(box, 'Register entries', operator.licences, licence =>
+    [authorityName(licence.regulator), licence.name, licence.status, regulators.get(licence.regulator)?.lookup && licence.scope, licence.date && [licence.date_basis, dateOnly(licence.date)].filter(Boolean).join(' '), licence.licence_id].filter(Boolean).join(' · '),
   'Official record');
   displayRecords(box, 'Published actions', operator.actions, action =>
     [dateOnly(action.date), action.title || action.type, authorityName(action.regulator), action.status].filter(Boolean).join(' · '),
@@ -284,6 +284,8 @@ function officialLinks(reg) {
   const register = sourceLink('Licence or official register', reg.register_url);
   const actions = sourceLink('Enforcement publications', reg.enforcement_url);
   if (register) links.append(register);
+  const context = sourceLink(reg.context_label, reg.context_url);
+  if (context) links.append(context);
   if (actions && (!register || register.href !== actions.href)) links.append(actions);
   if (!links.childElementCount) links.textContent = 'No source link provided';
   return links;
@@ -329,11 +331,11 @@ function renderComparison() {
   each('Jurisdiction', r => r.jurisdiction);
   each('Role', r => r.role);
   each('Named entities in this edition', r => r.operator_count);
-  each('Licence records included', r => r.licence_count);
-  each('Published action records', r => r.action_count);
-  each('Distinct eligible cases', r => r.case_count);
-  each('Operators with repeat cases', r => r.repeat_count);
-  each('Current licensed entities with an earlier foreign penalty', r => r.foreign_count);
+  each('Register entries included', r => r.listing_label ? r.licence_count + ' · ' + r.listing_label : r.licence_count);
+  each('Published action records', r => r.lookup ? 'Outside this collection' : r.action_count);
+  each('Distinct eligible cases', r => r.lookup ? 'Outside this collection' : r.case_count);
+  each('Operators with repeat cases', r => r.lookup ? 'Outside this collection' : r.repeat_count);
+  each('Current licensed entities with an earlier foreign penalty', r => r.lookup ? 'Outside this collection' : r.foreign_count);
   each('Time to effective revocation', r => intervalText(r.delays));
   each('Rate per 100, where available', publishedRate);
   each('Coverage', r => textFor(r.coverage));
@@ -343,7 +345,7 @@ function renderComparison() {
 }
 
 function downloadResults() {
-  const fields = [['Legal operator', 'Regulators', 'Included licence records', 'Included action records', 'Operator profile']];
+  const fields = [['Profile name', 'Regulators', 'Included register entries', 'Included action records', 'Operator profile']];
   for (const operator of filtered) {
     fields.push([operator.name, [...membership(operator)].map(authorityName).join(' | '), operator.licences.length, operator.actions.length,
       new URL(profileURL(operator), 'https://coolcode.ca/gamblingregulatorwatch/').href]);
