@@ -10,6 +10,17 @@
   "actions_checked_at": "2026-11-27",
   "licences": [
     {
+      "entity": "3-102-056410 Limitada",
+      "date": "2026-12-07",
+      "date_basis": "observed",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-03.",
+      "status": "Listed; expiry falls on or after observation",
+      "url": "https://thetgc.ca/license-holders/",
+      "active": true,
+      "expiry_date": "2027-12-03",
+      "licence_class": "B2C"
+    },
+    {
       "entity": "3-102-087919 S.R.L",
       "date": "2026-12-07",
       "date_basis": "observed",
@@ -464,11 +475,11 @@
       "entity": "3-102-948842 S.R.L",
       "date": "2026-12-07",
       "date_basis": "observed",
-      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2026-12-18.",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-18.",
       "status": "Listed; expiry falls on or after observation",
       "url": "https://thetgc.ca/license-holders/",
       "active": true,
-      "expiry_date": "2026-12-18",
+      "expiry_date": "2027-12-18",
       "licence_class": "B2C"
     },
     {
@@ -877,6 +888,17 @@
       "active": true,
       "expiry_date": "2027-07-09",
       "licence_class": "B2B"
+    },
+    {
+      "entity": "3-102-961595 S.R.L",
+      "date": "2026-12-07",
+      "date_basis": "observed",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-03.",
+      "status": "Listed; expiry falls on or after observation",
+      "url": "https://thetgc.ca/license-holders/",
+      "active": true,
+      "expiry_date": "2027-12-03",
+      "licence_class": "B2C"
     },
     {
       "entity": "3-102-962044 S.R.L",
@@ -1322,11 +1344,11 @@
       "entity": "Dice Device Limited",
       "date": "2026-12-07",
       "date_basis": "observed",
-      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2026-12-18.",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-18.",
       "status": "Listed; expiry falls on or after observation",
       "url": "https://thetgc.ca/license-holders/",
       "active": true,
-      "expiry_date": "2026-12-18",
+      "expiry_date": "2027-12-18",
       "licence_class": "B2C"
     },
     {
@@ -1531,11 +1553,11 @@
       "entity": "Gpi Technology Limitada",
       "date": "2026-12-07",
       "date_basis": "observed",
-      "scope": "B2B remote gambling. Register observed 2026-12-07. Published expiry 2026-12-19.",
+      "scope": "B2B remote gambling. Register observed 2026-12-07. Published expiry 2027-12-19.",
       "status": "Listed; expiry falls on or after observation",
       "url": "https://thetgc.ca/license-holders/",
       "active": true,
-      "expiry_date": "2026-12-19",
+      "expiry_date": "2027-12-19",
       "licence_class": "B2B"
     },
     {
@@ -1674,11 +1696,11 @@
       "entity": "Kornelity S.R.L",
       "date": "2026-12-07",
       "date_basis": "observed",
-      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2026-12-05.",
-      "status": "Listed; published expiry has passed",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-05.",
+      "status": "Listed; expiry falls on or after observation",
       "url": "https://thetgc.ca/license-holders/",
-      "active": false,
-      "expiry_date": "2026-12-05",
+      "active": true,
+      "expiry_date": "2027-12-05",
       "licence_class": "B2C"
     },
     {
@@ -2367,11 +2389,11 @@
       "entity": "Ultima Entertainment Limited",
       "date": "2026-12-07",
       "date_basis": "observed",
-      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2026-12-18.",
+      "scope": "B2C remote gambling. Register observed 2026-12-07. Published expiry 2027-12-18.",
       "status": "Listed; expiry falls on or after observation",
       "url": "https://thetgc.ca/license-holders/",
       "active": true,
-      "expiry_date": "2026-12-18",
+      "expiry_date": "2027-12-18",
       "licence_class": "B2C"
     },
     {
@@ -2512,7 +2534,7 @@
     "licences": {
       "observed": "2026-12-07",
       "url": "https://thetgc.ca/license-holders/",
-      "sha256": "41f95e7d089e4dbaa2b5c94ff9ba568971b6c4db7ce522089e52b4852314fa25"
+      "sha256": "1ca56238c6e84c3246b07ec242c373e4e21a496ba39cff357074689677c85e08"
     }
   }
 }
