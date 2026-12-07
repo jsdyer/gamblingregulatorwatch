@@ -246,6 +246,7 @@ def render(stage, ed):
         raise ValueError("Missing source picker or featured evidence slot")
     html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules))
     html = html.replace("{{FEATURE}}", featured_record)
+    html = html.replace("{{RETAINED}}", e(" ".join(status.get("failed_sources", []))))
     tool = read(ROOT/"tool.json")
     examples = {item["path"]: item["title"] for item in tool.get("use_cases", [])}
     available = {"regulators/"+r["id"]+"/" for r in ed["regulators"]}

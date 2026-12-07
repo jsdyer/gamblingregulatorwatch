@@ -126,17 +126,54 @@ function findOperators() {
   const recordType = element('record-filter').value;
   const regulatorMatch = [...regulators.values()].filter(reg => query && [reg.id, reg.name, reg.jurisdiction].some(value => normalize(value).includes(query)));
   const matchingIds = new Set(regulatorMatch.map(reg => reg.id));
-  filtered = operators.filter(operator => {
+  const match = (operator, id) => {
     const authorities = membership(operator);
-    if (regId && !authorities.has(regId)) return false;
+    if (id && !authorities.has(id)) return false;
     if (query && !normalize(operator.name).includes(query) && !otherNames(operator).some(name => normalize(name).includes(query)) &&
-        ![...authorities].some(id => matchingIds.has(id)) && !licenceMatch(operator, query, regId)) return false;
-    return matchesRecord(operator, recordType, regId);
-  });
+        ![...authorities].some(key => matchingIds.has(key)) && !licenceMatch(operator, query, id)) return false;
+    return matchesRecord(operator, recordType, id);
+  };
+  const candidates = operators.filter(operator => match(operator, ''));
+  filtered = regId ? candidates.filter(operator => match(operator, regId)) : candidates;
+  renderAuthorities(candidates, match, regId, !!(query || recordType));
   renderRegulatorMatches(regulatorMatch.filter(reg => !regId || reg.id === regId));
   element('reset').hidden = !(query || regId || recordType);
   visible = pageSize;
   renderList();
+}
+
+function renderAuthorities(candidates, match, selectedId, searching) {
+  const panel = element('authority-counts');
+  panel.replaceChildren();
+  panel.hidden = !selectedId && !searching;
+  if (panel.hidden) return;
+  const retained = new Set(panel.dataset.retained.split(' '));
+  if (selectedId) {
+    const reg = regulators.get(selectedId);
+    const line = node('p', reg.jurisdiction+' · Register checked '+dateOnly(reg.checked_at)+
+      (retained.has(selectedId)?' · Earlier records retained after an incomplete check. ':' · '));
+    line.append(localLink('Scope and official sources', './regulators/'+reg.id+'/'));
+    const reset = node('button', 'All regulators ('+number.format(candidates.length)+')','quiet');
+    reset.type = 'button';
+    reset.onclick = () => searchFromOpening(element('query').value,'',element('record-filter').value);
+    panel.append(line,reset);
+    return;
+  }
+  const choices = node('div',undefined,'area-choices');
+  const counts = new Map();
+  for (const op of candidates) for (const id of membership(op)) {
+    if (match(op,id)) counts.set(id,(counts.get(id)||0)+1);
+  }
+  for (const reg of regulators.values()) {
+    const n = counts.get(reg.id);
+    if (!n) continue;
+    const button = node('button',reg.jurisdiction+' ('+number.format(n)+')','quiet');
+    button.type = 'button';
+    button.onclick = () => searchFromOpening(element('query').value,reg.id,element('record-filter').value);
+    choices.append(button);
+  }
+  if (!choices.childElementCount) { panel.hidden = true; return; }
+  panel.append(node('p','Narrow by jurisdiction. Counts are matching entities. One entity can appear in several places, and a brand can have different operators.'),choices);
 }
 
 function renderList() {
@@ -378,11 +415,111 @@ function searchFromOpening(query, regulator, recordType) {
   element('operators').scrollIntoView({block:'start'});
 }
 
+// Never navigate to the visitor's URL or put it into browser history.
+export function websiteHost(value) {
+  const raw = String(value || '').trim();
+  if (!raw || /[\\\s]/.test(raw)) return '';
+  try {
+    const url = new URL(raw.includes('://') ? raw : 'https://'+raw);
+    if (!['http:','https:'].includes(url.protocol) || url.username || url.password) return '';
+    const host = url.hostname.toLowerCase().replace(/\.$/,'').replace(/^www\./,'');
+    if (host.length>253 || !host.includes('.') || /^\d+(\.\d+)+$/.test(host)) return '';
+    return host.split('.').every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ? host : '';
+  } catch { return ''; }
+}
+
+export function listedWebsites(people) {
+  const rows = [];
+  for (const operator of people) for (const record of operator.licences) {
+    const host = websiteHost(record.domain);
+    if (host) rows.push({host,operator,record});
+  }
+  return rows;
+}
+
+function enableWebsiteCheck() {
+  const form=element('site-form'), input=element('site-input'), output=element('site-result');
+  const sites=listedWebsites(operators);
+  const retained=new Set(element('authority-counts').dataset.retained.split(' '));
+  const scope=[...new Set(sites.map(item=>item.record.regulator))].map(id=>
+    regulators.get(id).jurisdiction+' ('+dateOnly(regulators.get(id).checked_at)+(retained.has(id)?', earlier records retained':'')+')').join(' · ');
+  let warnings, searched='';
+  function example(label,host) {
+    if (!host) return;
+    const button=node('button',label,'quiet');
+    button.type='button';
+    button.onclick=()=>{input.value=host;form.requestSubmit();};
+    element('site-examples').append(button);
+  }
+  function show() {
+    if (!searched) return;
+    output.replaceChildren(node('h3',searched));
+    const cards=node('div',undefined,'host-columns');
+    const listings=node('section'), notices=node('section');
+    const found=sites.filter(item=>item.host===searched);
+    listings.append(node('h3',count(found.length,'register match','register matches')),
+      node('p','Only entries with a separate website field are checked here. '+scope,'note'));
+    for (const {operator,record} of found) {
+      const line=node('p');
+      line.append(localLink(operator.name,profileURL(operator)),
+        ' · '+[record.name,authorityName(record.regulator),record.status,record.date].filter(Boolean).join(' · '));
+      const link=sourceLink('Official listing',record.url);
+      if(link) line.append(' · ',link);
+      listings.append(line);
+    }
+    if (!warnings) notices.append(node('h3',warnings===null?'Warning lists unavailable':'Loading warning lists…'));
+    else {
+      const matches=Object.entries(warnings).flatMap(([id,list])=>list.items
+        .filter(item=>websiteHost(item.host)===searched).map(item=>({id,item})));
+      notices.append(node('h3',count(matches.length,'warning match','warning matches')),
+        node('p','Lists checked · '+Object.entries(warnings).map(([id,list])=>authorityName(id)+' ('+dateOnly(list.checked_at)+')').join(' · '),'note'));
+      for (const {id,item} of matches) {
+        const line=node('p',[authorityName(id),item.status,item.date].filter(Boolean).join(' · '));
+        const link=sourceLink('Read the published notice',item.evidence);
+        if(link) line.append(' · ',link);
+        notices.append(line);
+      }
+    }
+    cards.append(listings,notices);
+    const search=node('button','Also search operator names for '+searched,'quiet');
+    search.type='button';
+    search.onclick=()=>searchFromOpening(searched,'','');
+    output.append(cards,node('p','A missing match leaves the site’s status unknown. A listing covers the named jurisdiction and date. Check the regulator’s current record before relying on it.'),search);
+  }
+  form.addEventListener('submit',event=>{
+    event.preventDefault();
+    searched=websiteHost(input.value);
+    if (!searched) output.textContent='Enter a website such as example.ca without a username or password.';
+    else { input.value=searched; show(); }
+    output.focus({preventScroll:true});
+  });
+  input.addEventListener('input',()=>{searched='';output.replaceChildren();});
+  form.hidden=false;
+  example('Try a register entry', (sites.find(item=>item.record.regulator==='aglc') || sites[0])?.host);
+  fetch('./data/warnings.json').then(response=>{
+    if (!response.ok) throw Error();
+    return response.json();
+  }).then(data=>{
+    if (!data || !Object.keys(data).length || !Object.values(data).every(x=>Array.isArray(x.items) && x.items.length &&
+        x.checked_at && x.items.every(item=>typeof item.host==='string' && item.host && item.evidence))) throw Error();
+    warnings=data;
+    const first=(data.tobique || Object.values(data)[0]).items[0];
+    example('Try a published warning',websiteHost(first.host));
+    show();
+  }).catch(()=>{warnings=null;show();});
+}
+
 function enableSearchShortcuts() {
   const quick = element('quick-search');
   quick.addEventListener('submit', event => {
     event.preventDefault();
-    searchFromOpening(element('quick-query').value.trim(), '', '');
+    const value = element('quick-query').value.trim();
+    if (websiteHost(value)) {
+      element('site-input').value=value;
+      element('quick-query').value='';
+      element('site-form').requestSubmit();
+      element('website-check').scrollIntoView({block:'start'});
+    } else searchFromOpening(value, '', '');
   });
   quick.hidden = false;
   for (const panel of document.querySelectorAll('[data-source-panel]')) {
@@ -456,6 +593,7 @@ async function start() {
   element('load-status').hidden = true;
   element('operator-workspace').hidden = false;
   element('comparison-workspace').hidden = !sorted.length;
+  enableWebsiteCheck();
   enableSearchShortcuts();
   findOperators();
   renderComparison();

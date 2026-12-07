@@ -27,13 +27,26 @@
       <h1>Gambling<br><em>Regulator Watch</em></h1>
       <p>Start with a Canadian operator or compare a brand across borders. Follow each listing or decision back to its public source.</p>
       <form id="quick-search" role="search" aria-label="Search all registers" hidden>
-        <label for="quick-query">Company, brand or licence number</label>
+        <label for="quick-query">Company, brand, licence number or website</label>
         <div><input type="search" id="quick-query" autocomplete="off" placeholder="Search all registers" required><button>Search</button></div>
       </form>
-      <a class="directory-link" href="./records/warnings/">Check domain warnings</a> · <a class="directory-link" href="./records/">Browse all profiles</a> · <a class="directory-link" href="./licence-fees/">What does a licence cost?</a> · <a class="directory-link" href="./regulator-revenue/">What do regulators earn?</a> · <a class="directory-link" href="./remote-gaming-duty/">UK casino tax</a>
+      <a class="directory-link" href="#website-check">Check a website or warning</a> · <a class="directory-link" href="./records/">Browse all profiles</a> · <a class="directory-link" href="./licence-fees/">What does a licence cost?</a> · <a class="directory-link" href="./regulator-revenue/">What do regulators earn?</a> · <a class="directory-link" href="./remote-gaming-duty/">UK casino tax</a>
     </div>
     {{REGISTER_PICKER}}
   </div>
+
+  <section id="website-check" class="host-panel" aria-labelledby="host-heading">
+    <h2 id="host-heading">Who lists this website?</h2>
+    <p>Look for the exact website in register entries and published warnings. For other records, <a href="#operators">search the company name</a>.</p>
+    <form id="site-form" hidden>
+      <label for="site-input">Domain or website address</label>
+      <div><input id="site-input" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.ca" required><button>Check website</button></div>
+      <p class="note">This check runs in your browser. It never visits the address you enter. Paths, ports and a leading www are ignored. Other subdomains must match exactly.</p>
+      <div id="site-examples"></div>
+    </form>
+    <div id="site-result" role="status" tabindex="-1"></div>
+    <a href="./records/warnings/">Browse the published warning lists</a>
+  </section>
 
   <section id="operators" class="desk" aria-labelledby="operators-title">
     <div class="section-top"><div><h2 id="operators-title">Find an operator</h2><p>Search by legal name, brand, published licence number, regulator or jurisdiction. Some directories identify sites, casinos or platforms without publishing licence numbers.</p></div><p class="edition" id="edition"></p></div>
@@ -49,6 +62,7 @@
     <p class="load-status" id="load-status" role="status">Opening the published edition…</p>
     <div id="operator-workspace" hidden>
       <div class="result-bar"><p id="result-count" role="status"></p><button type="button" id="reset" class="quiet" hidden>Clear filters</button></div>
+      <div id="authority-counts" data-retained="{{RETAINED}}" hidden></div>
       <div id="regulator-matches"></div>
       <article id="operator-preview" class="preview" aria-label="Selected operator evidence" tabindex="-1" hidden></article>
       <div id="operator-list"></div>

@@ -314,3 +314,16 @@ footer.wrap { padding-block: 1rem; }
 .source-picker nav { flex-wrap:wrap }
 .source-picker .region-label { flex-basis:100%; margin:.35rem 0 .05rem; color:#ffd29e; font-size:.87rem }
 .record-index small { overflow-wrap:anywhere; line-height:1.45 }
+
+.host-panel {padding:1.15rem clamp(.9rem,2vw,1.6rem);border:1px solid var(--line);border-left:5px solid var(--accent);background:var(--surface);margin-bottom:1.5rem;scroll-margin:1rem;overflow-wrap:anywhere}
+.host-panel h2 {font-size:clamp(1.5rem,3vw,2rem)}
+.host-panel p {margin:.55rem 0}
+#site-form > div,.area-choices {display:flex;flex-wrap:wrap;gap:.45rem;margin:.55rem 0}
+#site-input {flex:1 1 18rem;min-width:0}
+#site-result:empty {display:none}
+#site-result {padding:.8rem 0}
+.host-columns {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:.75rem;margin:.6rem 0}
+.host-columns section {padding:.9rem;background:var(--tint);border-top:3px solid var(--navy)}
+.host-columns section+section {background:#fff2da;border-color:#99642a}
+#authority-counts {padding:.75rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
+#authority-counts p {margin:0 0 .6rem}

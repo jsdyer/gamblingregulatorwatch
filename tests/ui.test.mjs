@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {intervalText, matchesRecord, otherNames} from '../web/app.mjs';
+import {websiteHost, listedWebsites, intervalText, matchesRecord, otherNames} from '../web/app.mjs';
 
 const operator = {
   repeat: true,
@@ -49,4 +49,15 @@ test('licence references preserve punctuation, accept partial matches and respec
   assert.equal(licenceMatch(op,'123','one'), undefined);
   assert.equal(licenceMatch(op,'1234'), undefined);
   assert.equal(licenceMatch(op,''), undefined);
+});
+
+test('website comparison strips path, port and www but keeps regional subdomains separate',()=>{
+  assert.equal(websiteHost('https://WWW.Ab.Example.ca.:443/account?private=yes#section'),'ab.example.ca');
+  assert.notEqual(websiteHost('example.ca'),websiteHost('ab.example.ca'));
+  for (const bad of ['https://user:pass@example.ca','javascript:alert(1)','file:///tmp/example.ca','OGL/2023/174/0082','bad..ca','localhost','127.0.0.1']) assert.equal(websiteHost(bad),'');
+  assert.equal(websiteHost('école.ca'), 'xn--cole-9oa.ca');
+});
+test('website evidence comes only from explicit register website fields, across new jurisdictions',()=>{
+  const sample={licences:[{regulator:'new',domain:'www.example.ca'},{name:'brand.ca',url:'https://regulator.ca'}]};
+  assert.deepEqual(listedWebsites([sample]).map(row=>row.host),['example.ca']);
 });

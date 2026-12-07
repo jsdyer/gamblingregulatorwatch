@@ -1,7 +1,6 @@
 {
   "last_attempt": "2026-12-07T06:39:41+00:00",
   "failed_sources": [
-    "mgcb",
     "acma",
     "cga"
   ],
@@ -15,11 +14,18 @@
     "cga": "2026-12-05T12:09:17+00:00",
     "acma": "2026-11-30T09:53:27+00:00",
     "aglc": "2026-12-07T06:39:41+00:00",
-    "mgcb": "2026-12-06T23:15:06+00:00",
+    "mgcb": "2026-12-07T08:27:11+00:00",
     "ngc": "2026-12-07T06:39:41+00:00",
     "njccc": "2026-12-07T06:39:41+00:00"
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
   "failed_notice_indexes": [],
-  "failed_warning_lists": []
+  "failed_warning_lists": [],
+  "independent_checks": {
+    "mgcb": {
+      "checked_at": "2026-12-07T08:27:11+00:00",
+      "kind": "direct",
+      "note": "A separate full download from the Michigan Gaming Control Board verified all 15 listings. The source file matched the previous capture."
+    }
+  }
 }
