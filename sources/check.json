@@ -1,41 +1,25 @@
 {
-  "last_attempt": "2026-12-06T18:28:21+00:00",
+  "last_attempt": "2026-12-07T00:36:10+00:00",
   "failed_sources": [
+    "mgcb",
     "acma",
     "cga"
   ],
   "source_checks": {
-    "kahnawake": "2026-12-06T18:28:21+00:00",
-    "tobique": "2026-12-06T18:28:21+00:00",
-    "agco": "2026-12-06T18:28:21+00:00",
-    "ksa": "2026-12-06T18:28:21+00:00",
-    "ukgc": "2026-12-06T18:28:21+00:00",
-    "mga": "2026-12-06T18:28:21+00:00",
+    "kahnawake": "2026-12-07T00:36:10+00:00",
+    "tobique": "2026-12-07T00:36:10+00:00",
+    "agco": "2026-12-07T00:36:10+00:00",
+    "ksa": "2026-12-07T00:36:10+00:00",
+    "ukgc": "2026-12-07T00:36:10+00:00",
+    "mga": "2026-12-07T00:36:10+00:00",
     "cga": "2026-12-05T12:09:17+00:00",
     "acma": "2026-11-30T09:53:27+00:00",
-    "aglc": "2026-12-06T18:28:21+00:00",
+    "aglc": "2026-12-07T00:36:10+00:00",
     "mgcb": "2026-12-06T23:15:06+00:00",
-    "ngc": "2026-12-06T18:28:21+00:00",
-    "njccc": "2026-12-06T18:28:21+00:00"
+    "ngc": "2026-12-07T00:36:10+00:00",
+    "njccc": "2026-12-07T00:36:10+00:00"
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
   "failed_notice_indexes": [],
-  "failed_warning_lists": [],
-  "independent_checks": {
-    "mgcb": {
-      "checked_at": "2026-12-06T23:15:06+00:00",
-      "kind": "direct",
-      "note": "A separate download from Michigan confirmed all 15 entries after the automated collector could not retrieve the list."
-    },
-    "acma": {
-      "checked_at": "2026-12-06T23:17:32+00:00",
-      "kind": "partial",
-      "note": "Indexed copies of Australia’s provider export and public table each showed 215 entries. The direct export was unavailable, so the explorer still shows the 216 entries verified on November 30. A missing entry alone cannot establish a licence change."
-    },
-    "cga": {
-      "checked_at": "2026-12-06T23:17:32+00:00",
-      "kind": "partial",
-      "note": "The official Curaçao licence and enforcement PDFs matched the saved files byte for byte. Both individual certificate pages were unavailable, so the December 5 certificate observations remain in use."
-    }
-  }
+  "failed_warning_lists": []
 }
