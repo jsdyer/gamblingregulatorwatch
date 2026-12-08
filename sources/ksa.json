@@ -7,7 +7,7 @@
   "enforcement_url": "https://kansspelautoriteit.nl/sanctiebesluiten",
   "checked_at": "2026-12-08",
   "observed_at": "2026-12-08",
-  "coverage": "Full Kansspelwijzer provider feed, 523 published permission rows across the online, land-based and lottery categories. Licence numbers, scopes, validity dates and holder names come directly from the register. Contact details are excluded. The enforcement collection is a reviewed selection of 20 named proceedings, including dated stages of objections and court review. It is not a complete incident register and cannot support a national enforcement rate. Contingent payments under compliance orders are distinct from fines.",
+  "coverage": "Full Kansspelwijzer provider feed, 522 published permission rows across the online, land-based and lottery categories. Licence numbers, scopes, validity dates and holder names come directly from the register. Contact details are excluded. The enforcement collection is a reviewed selection of 20 named proceedings, including dated stages of objections and court review. It is not a complete incident register and cannot support a national enforcement rate. Contingent payments under compliance orders are distinct from fines.",
   "licences": [
     {
       "entity": "21 Heads Up Limited",
@@ -4980,24 +4980,6 @@
       "eligible": true,
       "operator_licence": false,
       "end_date": "2031-10-08"
-    },
-    {
-      "entity": "Merkur Games Management B.V.",
-      "status": "Listed; within published term",
-      "licence_id": "16130",
-      "record_id": "349",
-      "date": "2026-12-08",
-      "date_basis": "Official register observed; published licence term checked",
-      "start_date": "2021-06-01",
-      "url": "https://kansspelautoriteit.nl/kansspelwijzer/merkur-games-management-b-v",
-      "scope": "Speelautomaat of speelcasino; Exploitatie speelautomaat",
-      "active": true,
-      "eligible": true,
-      "operator_licence": false,
-      "end_date": "2031-06-01",
-      "trading_names": [
-        "Merkur casino"
-      ]
     },
     {
       "entity": "Merri's Automaten",
