@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-08",
   "checked_at": "2026-12-08",
-  "coverage": "The official exports list 2,624 business accounts and 4,517 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 143 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,517 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -28043,7 +28043,7 @@
     },
     {
       "entity": "Claire House",
-      "licence_id": "004692-N-310038-011",
+      "licence_id": "004692-N-310038-012",
       "account_id": "4692",
       "status": "Active",
       "date": "2026-12-08",
@@ -28057,7 +28057,7 @@
     },
     {
       "entity": "Claire House",
-      "licence_id": "004692-R-337641-002",
+      "licence_id": "004692-R-337641-003",
       "account_id": "4692",
       "status": "Active",
       "date": "2026-12-08",
@@ -31734,7 +31734,7 @@
     },
     {
       "entity": "Amnesty International (UK section) Charitable Trust",
-      "licence_id": "004969-N-100270-022",
+      "licence_id": "004969-N-100270-023",
       "account_id": "4969",
       "status": "Active",
       "date": "2026-12-08",
@@ -31748,7 +31748,7 @@
     },
     {
       "entity": "Amnesty International (UK section) Charitable Trust",
-      "licence_id": "004969-R-326836-012",
+      "licence_id": "004969-R-326836-013",
       "account_id": "4969",
       "status": "Active",
       "date": "2026-12-08",
@@ -44229,7 +44229,7 @@
     },
     {
       "entity": "SCHLEP Games, Inc.",
-      "licence_id": "060741-R-335835-010",
+      "licence_id": "060741-R-335835-011",
       "account_id": "60741",
       "status": "Active",
       "date": "2026-12-08",
@@ -51166,7 +51166,7 @@
     },
     {
       "entity": "London Clubs Manchester Limited",
-      "licence_id": "000707-N-103551-020",
+      "licence_id": "000707-N-103551-021",
       "account_id": "707",
       "status": "Active",
       "date": "2026-12-08",
@@ -51180,7 +51180,7 @@
     },
     {
       "entity": "London Clubs Manchester Limited",
-      "licence_id": "000707-N-103551-020",
+      "licence_id": "000707-N-103551-021",
       "account_id": "707",
       "status": "Active",
       "date": "2026-12-08",
@@ -51194,7 +51194,7 @@
     },
     {
       "entity": "London Clubs Manchester Limited",
-      "licence_id": "000707-R-336317-004",
+      "licence_id": "000707-R-336317-005",
       "account_id": "707",
       "status": "Active",
       "date": "2026-12-08",
@@ -51208,7 +51208,7 @@
     },
     {
       "entity": "London Clubs Nottingham Limited",
-      "licence_id": "000708-N-103553-020",
+      "licence_id": "000708-N-103553-021",
       "account_id": "708",
       "status": "Active",
       "date": "2026-12-08",
@@ -51222,7 +51222,7 @@
     },
     {
       "entity": "London Clubs Nottingham Limited",
-      "licence_id": "000708-N-103553-020",
+      "licence_id": "000708-N-103553-021",
       "account_id": "708",
       "status": "Active",
       "date": "2026-12-08",
@@ -51236,7 +51236,7 @@
     },
     {
       "entity": "London Clubs Nottingham Limited",
-      "licence_id": "000708-R-336316-004",
+      "licence_id": "000708-R-336316-005",
       "account_id": "708",
       "status": "Active",
       "date": "2026-12-08",
