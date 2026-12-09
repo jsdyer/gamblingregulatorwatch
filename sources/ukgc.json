@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-09",
   "checked_at": "2026-12-09",
-  "coverage": "The official exports list 2,624 business accounts and 4,517 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,625 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2437,16 +2437,17 @@
     },
     {
       "entity": "Kingsway Entertainment Limited",
-      "licence_id": "102341-R-000000-000",
+      "licence_id": "102341-R-343237-001",
       "account_id": "102341",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-09",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Remote — Casino, General Betting Standard - Real Event, General Betting Standard - Virtual Event",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102341",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-08"
     },
     {
       "entity": "Gravesham Borough Council",
@@ -2842,6 +2843,19 @@
       "eligible": false,
       "active": false,
       "operator_licence": true
+    },
+    {
+      "entity": "Reel Core Ltd (Cyprus)",
+      "licence_id": "102834-R-000000-000",
+      "account_id": "102834",
+      "status": "Pending",
+      "date": "2026-12-09",
+      "date_basis": "Register observed",
+      "scope": "Remote — Gambling Software, Game Host (Casino)",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102834",
+      "eligible": false,
+      "active": false,
+      "operator_licence": false
     },
     {
       "entity": "Harbour Park Limited",
@@ -28211,7 +28225,7 @@
     },
     {
       "entity": "RSPB Sales Limited",
-      "licence_id": "004704-N-303936-020",
+      "licence_id": "004704-N-303936-021",
       "account_id": "4704",
       "status": "Active",
       "date": "2026-12-09",
@@ -28225,7 +28239,7 @@
     },
     {
       "entity": "RSPB Sales Limited",
-      "licence_id": "004704-R-306603-020",
+      "licence_id": "004704-R-306603-021",
       "account_id": "4704",
       "status": "Active",
       "date": "2026-12-09",
@@ -34183,7 +34197,7 @@
     },
     {
       "entity": "Manchester United Foundation (Trading) Limited",
-      "licence_id": "005128-N-304926-011",
+      "licence_id": "005128-N-304926-012",
       "account_id": "5128",
       "status": "Active",
       "date": "2026-12-09",
@@ -42431,21 +42445,6 @@
       "start_date": "2021-09-15"
     },
     {
-      "entity": "The Golf Lottery Ltd (non-profit)",
-      "licence_id": "058392-R-333928-001",
-      "account_id": "58392",
-      "status": "Surrendered",
-      "date": "2021-10-15",
-      "date_basis": "Activity start date in register",
-      "scope": "Remote — Society Lottery",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/58392",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2021-10-15",
-      "end_date": "2023-12-09"
-    },
-    {
       "entity": "CFP Lottery and Raffles Limited",
       "licence_id": "000584-N-103710-015",
       "account_id": "584",
@@ -49285,7 +49284,7 @@
     },
     {
       "entity": "Equinox Gaming Ltd",
-      "licence_id": "066490-N-340485-002",
+      "licence_id": "066490-N-340485-003",
       "account_id": "66490",
       "status": "Active",
       "date": "2026-12-09",
@@ -55402,7 +55401,7 @@
   ],
   "denominator": {
     "label": "Active operating accounts with a published operating decision in the preceding 365 days",
-    "denominator": 2135,
+    "denominator": 2136,
     "numerator": 31,
     "action_count": 31,
     "action_label": "Published operating decisions for accounts in this active cohort",
