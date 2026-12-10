@@ -61,7 +61,7 @@
       "first_seen": "2026-12-10",
       "last_seen": "2026-12-10",
       "listed": true,
-      "is_new": true,
+      "is_new": false,
       "is_updated": false,
       "reviewed": false,
       "reviewed_action_ids": []

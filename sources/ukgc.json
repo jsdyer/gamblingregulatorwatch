@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-10",
   "checked_at": "2026-12-10",
-  "coverage": "The official exports list 2,625 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
