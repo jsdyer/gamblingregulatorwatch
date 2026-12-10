@@ -21,9 +21,9 @@
       "availability": "available",
       "checked_at": "2026-12-10",
       "last_success_at": "2026-12-10",
-      "index_entries": 77,
+      "index_entries": 78,
       "status": "All index pages checked.",
-      "listed_count": 37
+      "listed_count": 38
     },
     {
       "regulator": "agco",
@@ -51,6 +51,21 @@
     }
   ],
   "notices": [
+    {
+      "regulator": "kahnawake",
+      "url": "https://gamingcommission.ca/kanovera-limited-voluntary-suspension-of-client-provider-authorization/",
+      "title": "KANOVERA LIMITED – VOLUNTARY SUSPENSION OF CLIENT PROVIDER AUTHORIZATION",
+      "published_on": "2026-12-10",
+      "date_basis": "Publisher’s post date",
+      "source_modified_at": "2026-12-10T18:38:17Z",
+      "first_seen": "2026-12-10",
+      "last_seen": "2026-12-10",
+      "listed": true,
+      "is_new": true,
+      "is_updated": false,
+      "reviewed": false,
+      "reviewed_action_ids": []
+    },
     {
       "regulator": "kahnawake",
       "url": "https://gamingcommission.ca/unlicensed-online-gaming-site-operated-by-nusabet/",
