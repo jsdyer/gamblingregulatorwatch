@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-11",
   "checked_at": "2026-12-11",
-  "coverage": "The official exports list 2,624 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,515 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -11321,15 +11321,16 @@
       "entity": "Touch-Tech (UK) Limited",
       "licence_id": "026704-N-308408-010",
       "account_id": "26704",
-      "status": "Active",
-      "date": "2026-12-11",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2010-06-02",
+      "date_basis": "Activity start date in register",
       "scope": "Non-Remote — Gaming Machine Technical Supplier",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/26704",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": false,
-      "start_date": "2010-06-02"
+      "start_date": "2010-06-02",
+      "end_date": "2026-12-10"
     },
     {
       "entity": "Liam Paul Taylor",
@@ -21339,15 +21340,16 @@
       "entity": "Gareth Hughes",
       "licence_id": "000392-N-100106-018",
       "account_id": "392",
-      "status": "Active",
-      "date": "2026-12-11",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2009-01-01",
+      "date_basis": "Activity start date in register",
       "scope": "Non-Remote — General Betting Limited",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/392",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": true,
-      "start_date": "2009-01-01"
+      "start_date": "2009-01-01",
+      "end_date": "2026-12-10"
     },
     {
       "entity": "WHG (International) Limited",
@@ -31353,7 +31355,7 @@
     },
     {
       "entity": "Kalooki Racing Limited",
-      "licence_id": "049294-A-340595-001",
+      "licence_id": "049294-A-340595-002",
       "account_id": "49294",
       "status": "Active",
       "date": "2026-12-11",
@@ -31367,7 +31369,7 @@
     },
     {
       "entity": "Kalooki Racing Limited",
-      "licence_id": "049294-N-327006-009",
+      "licence_id": "049294-N-327006-010",
       "account_id": "49294",
       "status": "Active",
       "date": "2026-12-11",
@@ -35057,6 +35059,19 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2009-05-01"
+    },
+    {
+      "entity": "Maple International Ventures Limited",
+      "licence_id": "051833-R-000000-000",
+      "account_id": "51833",
+      "status": "Pending",
+      "date": "2026-12-11",
+      "date_basis": "Register observed",
+      "scope": "Remote — Gambling Software",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/51833",
+      "eligible": false,
+      "active": false,
+      "operator_licence": false
     },
     {
       "entity": "Maple International Ventures Limited",
@@ -55401,7 +55416,7 @@
   ],
   "denominator": {
     "label": "Active operating accounts with a published operating decision in the preceding 365 days",
-    "denominator": 2136,
+    "denominator": 2134,
     "numerator": 31,
     "action_count": 31,
     "action_label": "Published operating decisions for accounts in this active cohort",
