@@ -9,7 +9,7 @@
   "listing_label": "Licensee and affiliate entries",
   "lookup": "Who holds the Atlantic City casino licences?",
   "coverage": "Each hotel entry identifies a physical casino licensee. A hotel can have separate management and owner licences. Parent companies have their own labels. Internet affiliates appear separately. Check approved online sites separately with the Division of Gaming Enforcement.",
-  "checked_at": "2026-12-11",
+  "checked_at": "2026-12-12",
   "licences": [
     {
       "entity": "Premier Entertainment A.C., LLC",
@@ -17,7 +17,7 @@
       "parent_company": "Bally's Corporation",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · Bally's Corporation",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -27,7 +27,7 @@
       "parent_company": "MGM Resorts International",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · MGM Resorts International",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -37,7 +37,7 @@
       "parent_company": "Caesars Entertainment, Inc.",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · Caesars Entertainment, Inc.",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -47,7 +47,7 @@
       "parent_company": "Fertitta Entertainment Holdings, LLC",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · Fertitta Entertainment Holdings, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -57,7 +57,7 @@
       "parent_company": "Seminole HR Holdings, LLC",
       "status": "Physical casino · Casino Licensee (manager)",
       "scope": "Parent company · Seminole HR Holdings, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -67,7 +67,7 @@
       "parent_company": "Hard Rock Tristate AC, LLC",
       "status": "Physical casino · Casino Licensee (owner/operator)",
       "scope": "Parent company · Hard Rock Tristate AC, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -77,7 +77,7 @@
       "parent_company": "Caesars Entertainment, Inc.",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · Caesars Entertainment, Inc.",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -87,7 +87,7 @@
       "parent_company": "IH Management, LLC",
       "status": "Physical casino · Casino Licensee (manager)",
       "scope": "Parent company · IH Management, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -97,7 +97,7 @@
       "parent_company": "AC Beachfront, LLC",
       "status": "Physical casino · Casino Licensee (owner/operator)",
       "scope": "Parent company · AC Beachfront, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -107,7 +107,7 @@
       "parent_company": "DGMB Casino Holding, LLC",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · DGMB Casino Holding, LLC",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -117,7 +117,7 @@
       "parent_company": "Caesars Entertainment, Inc.",
       "status": "Physical casino · Casino Licensee",
       "scope": "Parent company · Caesars Entertainment, Inc.",
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     },
@@ -127,7 +127,7 @@
       "status": "Internet gaming affiliate",
       "scope": "Affiliated Atlantic City hotels",
       "operator_licence": false,
-      "date": "2026-12-11",
+      "date": "2026-12-12",
       "date_basis": "observed",
       "url": "https://nj.gov/casinos/services/info/"
     }
@@ -135,8 +135,8 @@
   "actions": [],
   "source_versions": {
     "licences": {
-      "observed": "2026-12-11",
-      "sha256": "99e55696fcc07e3b55ec72aed3bd1740a13ed347a1cde8ec9723bde1c067cdbf"
+      "observed": "2026-12-12",
+      "sha256": "5d063f02375440937f8363020cc9ef428af20dcb29dca695b828dc79cc7efecc"
     }
   }
 }
