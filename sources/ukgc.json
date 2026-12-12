@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-12",
   "checked_at": "2026-12-12",
-  "coverage": "The official exports list 2,624 business accounts and 4,515 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,513 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -53,7 +53,7 @@
     },
     {
       "entity": "Bet Ahoy Ltd",
-      "licence_id": "100094-R-341742-004",
+      "licence_id": "100094-R-341742-005",
       "account_id": "100094",
       "status": "Active",
       "date": "2026-12-12",
@@ -7388,36 +7388,6 @@
       "end_date": "2024-04-11"
     },
     {
-      "entity": "North London Hospice",
-      "licence_id": "020198-A-315637-005",
-      "account_id": "20198",
-      "status": "Surrendered",
-      "date": "2013-01-23",
-      "date_basis": "Activity start date in register",
-      "scope": "Ancillary Remote — Society Lottery",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/20198",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2013-01-23",
-      "end_date": "2023-12-12"
-    },
-    {
-      "entity": "North London Hospice",
-      "licence_id": "020198-N-303636-009",
-      "account_id": "20198",
-      "status": "Surrendered",
-      "date": "2009-05-15",
-      "date_basis": "Activity start date in register",
-      "scope": "Non-Remote — Society Lottery",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/20198",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2009-05-15",
-      "end_date": "2023-12-12"
-    },
-    {
       "entity": "Derek Norman Barnes",
       "licence_id": "000202-N-100153-015",
       "account_id": "202",
@@ -7789,7 +7759,7 @@
     },
     {
       "entity": "Gary Wiltshire",
-      "licence_id": "020804-N-303224-022",
+      "licence_id": "020804-N-303224-023",
       "account_id": "20804",
       "status": "Active",
       "date": "2026-12-12",
@@ -20790,7 +20760,7 @@
     },
     {
       "entity": "G Gaming Limited",
-      "licence_id": "038979-R-320296-012",
+      "licence_id": "038979-R-320296-013",
       "account_id": "38979",
       "status": "Active",
       "date": "2026-12-12",
@@ -20804,7 +20774,7 @@
     },
     {
       "entity": "G Gaming Limited",
-      "licence_id": "038979-R-320296-012",
+      "licence_id": "038979-R-320296-013",
       "account_id": "38979",
       "status": "Active",
       "date": "2026-12-12",
@@ -48752,7 +48722,7 @@
     },
     {
       "entity": "Genda Europe Limited",
-      "licence_id": "065960-N-340343-009",
+      "licence_id": "065960-N-340343-010",
       "account_id": "65960",
       "status": "Active",
       "date": "2026-12-12",
@@ -48766,7 +48736,7 @@
     },
     {
       "entity": "Genda Europe Limited",
-      "licence_id": "065960-N-340343-009",
+      "licence_id": "065960-N-340343-010",
       "account_id": "65960",
       "status": "Active",
       "date": "2026-12-12",
@@ -48780,7 +48750,7 @@
     },
     {
       "entity": "Genda Europe Limited",
-      "licence_id": "065960-N-340343-009",
+      "licence_id": "065960-N-340343-010",
       "account_id": "65960",
       "status": "Active",
       "date": "2026-12-12",
