@@ -437,12 +437,105 @@ export function listedWebsites(people) {
   return rows;
 }
 
+// Direct verification pages may differ from the registry download we saved.
+// These links are static. Never send the submitted host to a third party.
+function verificationLink(reg) {
+  if (reg.id==='ukgc') return {
+    source:'https://www.gamblingcommission.gov.uk/public-register/businesses', label:'Search by domain'
+  };
+  if (reg.id==='agco') return {
+    source:'https://igamingontario.ca/en/player/regulated-igaming-market', label:'Search iGaming Ontario'
+  };
+  if (reg.id==='njccc' && reg.context_url) return {source:reg.context_url,label:'Check online approvals'};
+  return {source:reg.register_url,label:'Open register'};
+}
+
+// Every result uses the same rows as its coverage table. Counting valid host
+// fields separately shows how many rows lack a searchable domain.
+export function websiteCoverage(authorities, sites, retained, expected, warnings, searched) {
+  const registers=authorities.map(reg=>{
+    const rows=sites.filter(item=>item.record.regulator===reg.id);
+    const total=reg.licence_count;
+    return {
+      id:reg.id, jurisdiction:reg.jurisdiction, kind:'Register',
+      checked:dateOnly(reg.checked_at), retained:retained.has(reg.id),
+      ...verificationLink(reg),
+      total, scanned:rows.length, hits:rows.filter(row=>row.host===searched)
+    };
+  });
+  const lists=Object.entries(expected).map(([id,meta])=>{
+    const list=warnings?.[id];
+    const usable=list && meta.checked_at && list.checked_at===meta.checked_at &&
+      Array.isArray(list.items) && list.items.length>0 && list.items.length===meta.total &&
+      list.items.every(item=>item && typeof item.host==='string' && item.host && item.evidence);
+    const rows=usable?list.items.map(item=>({id,item,host:websiteHost(item.host)})).filter(row=>row.host):[];
+    const dates=rows.map(row=>row.item.date).filter(Boolean).sort();
+    return {
+      id, jurisdiction:authorities.find(reg=>reg.id===id)?.jurisdiction || id,
+      kind:'Warning list', source:meta.source, label:'Open warning list', checked:dateOnly(meta.checked_at),
+      state:warnings===undefined?'Loading':rows.length?'Checked':'Unavailable',
+      total:meta.total, scanned:rows.length, hits:rows.filter(row=>row.host===searched),
+      period:dates.length?(id==='tobique'?'Discovery dates':'Notice dates')+' · '+dates[0]+' to '+dates.at(-1):''
+    };
+  });
+  return {
+    checked:registers.filter(row=>row.scanned),
+    other:registers.filter(row=>!row.scanned),
+    lists
+  };
+}
+
+function coverageTable(rows, heading, expanded=false) {
+  const detail=node('details',undefined,'site-coverage');
+  detail.open=expanded;
+  detail.append(node('summary',heading));
+  const table=node('table');
+  table.setAttribute('aria-label',heading);
+  const labels=['Jurisdiction','Website lookup','Saved on','Official source'];
+  const row=table.createTHead().insertRow();
+  for (const text of labels) {
+    const th=node('th',text);
+    th.scope='col';
+    row.append(th);
+  }
+  const body=table.createTBody();
+  for (const item of rows) {
+    const entry=body.insertRow();
+    entry.dataset.authority=item.id;
+    entry.dataset.kind=item.kind;
+    const name=node('th',item.jurisdiction);
+    name.scope='row';
+    name.append(node('small',item.kind));
+    entry.append(name);
+    const match=entry.insertCell();
+    const status=item.scanned ? (item.hits.length?count(item.hits.length,'match','matches'):'No match')
+      : item.state || 'Not searched';
+    match.append(node('b',status));
+    if (item.scanned) {
+      match.append(node('small',number.format(item.scanned)+' of '+number.format(item.total)+' rows checked'));
+      if (item.period) match.append(node('small',item.period));
+    } else {
+      match.append(node('small',item.state?'No warning result here':'No website field in saved records'));
+    }
+    const date=entry.insertCell();
+    date.append(item.checked || 'Unknown');
+    if (item.retained) date.append(node('small','Earlier records retained','retained-date'));
+    const source=entry.insertCell();
+    const url=sourceLink(item.label,item.source);
+    if (url) source.append(url);
+    else source.append('No direct link');
+    for (const [i,cell] of [...entry.cells].entries()) cell.dataset.label=labels[i];
+  }
+  detail.append(table);
+  return detail;
+}
+
 function enableWebsiteCheck() {
   const form=element('site-form'), input=element('site-input'), output=element('site-result');
+  const sources=element('site-sources');
   const sites=listedWebsites(operators);
   const retained=new Set(element('authority-counts').dataset.retained.split(' '));
-  const scope=[...new Set(sites.map(item=>item.record.regulator))].map(id=>
-    regulators.get(id).jurisdiction+' ('+dateOnly(regulators.get(id).checked_at)+(retained.has(id)?', earlier records retained':'')+')').join(' · ');
+  const expected=JSON.parse(sources.dataset.lists || '{}');
   let warnings, searched='';
   function example(label,host) {
     if (!host) return;
@@ -453,12 +546,14 @@ function enableWebsiteCheck() {
   }
   function show() {
     if (!searched) return;
-    output.replaceChildren(node('h3',searched));
+    const scope=websiteCoverage(edition.regulators,sites,retained,expected,warnings,searched);
+    const checkedLists=scope.lists.filter(row=>row.scanned);
+    const found=scope.checked.flatMap(row=>row.hits);
+    const matches=checkedLists.flatMap(row=>row.hits);
     const cards=node('div',undefined,'host-columns');
     const listings=node('section'), notices=node('section');
-    const found=sites.filter(item=>item.host===searched);
-    listings.append(node('h3',count(found.length,'register match','register matches')),
-      node('p','Only entries with a separate website field are checked here. '+scope,'note'));
+    listings.append(node('h3',scope.checked.length?count(found.length,'register match','register matches'):'No searchable registers'),
+      node('p',scope.checked.map(row=>row.jurisdiction).join(' · '),'note'));
     for (const {operator,record} of found) {
       const line=node('p');
       line.append(localLink(operator.name,profileURL(operator)),
@@ -467,12 +562,11 @@ function enableWebsiteCheck() {
       if(link) line.append(' · ',link);
       listings.append(line);
     }
-    if (!warnings) notices.append(node('h3',warnings===null?'Warning lists unavailable':'Loading warning lists…'));
+    if (!checkedLists.length) notices.append(node('h3',warnings===undefined?'Loading warning lists…':'Warning lists unavailable'));
     else {
-      const matches=Object.entries(warnings).flatMap(([id,list])=>list.items
-        .filter(item=>websiteHost(item.host)===searched).map(item=>({id,item})));
       notices.append(node('h3',count(matches.length,'warning match','warning matches')),
-        node('p','Lists checked · '+Object.entries(warnings).map(([id,list])=>authorityName(id)+' ('+dateOnly(list.checked_at)+')').join(' · '),'note'));
+        node('p',checkedLists.map(row=>row.jurisdiction).join(' · '),'note'));
+      if (checkedLists.length<scope.lists.length) notices.append(node('p','Some lists are unavailable. Only loaded lists count.'));
       for (const {id,item} of matches) {
         const line=node('p',[authorityName(id),item.status,item.date].filter(Boolean).join(' · '));
         const link=sourceLink('Read the published notice',item.evidence);
@@ -484,27 +578,45 @@ function enableWebsiteCheck() {
     const search=node('button','Also search operator names for '+searched,'quiet');
     search.type='button';
     search.onclick=()=>searchFromOpening(searched,'','');
-    output.append(cards,node('p','A missing match leaves the site’s status unknown. A listing covers the named jurisdiction and date. Check the regulator’s current record before relying on it.'),search);
+    output.replaceChildren(node('h3',searched),cards,
+      node('p','A missing match leaves the site’s status unknown. A listing covers the named jurisdiction and date. Check the regulator’s current record before relying on it.'));
+    const manualOpen=sources.querySelector('details')?.open;
+    sources.replaceChildren(node('h3','Where did we look?'),
+      node('p','Checked '+scope.checked.length+' of '+count(edition.regulators.length,'register')+' and '+
+        checkedLists.length+' of '+count(scope.lists.length,'warning list')+' for this exact website.'));
+    if (sources.dataset.incomplete==='true') sources.append(node('p','The last warning update was incomplete. Check each list’s saved date.','retained-date'));
+    if (scope.other.length) sources.append(coverageTable(scope.other,count(scope.other.length,'register')+' to check separately',manualOpen));
+    const rows=[...scope.checked,...scope.lists];
+    if (rows.length) sources.append(coverageTable(rows,'Website fields, dates and source links',true));
+    sources.append(node('p','Each register search covers one saved date. Only rows with a domain name count. Warning lists can have gaps and repeat a domain. A warning search is separate from a licence check.','note'),search);
+    sources.hidden=false;
+  }
+  function clear() {
+    searched='';
+    output.replaceChildren();
+    sources.replaceChildren();
+    sources.hidden=true;
   }
   form.addEventListener('submit',event=>{
     event.preventDefault();
+    clear();
     searched=websiteHost(input.value);
     if (!searched) output.textContent='Enter a website such as example.ca without a username or password.';
     else { input.value=searched; show(); }
     output.focus({preventScroll:true});
   });
-  input.addEventListener('input',()=>{searched='';output.replaceChildren();});
+  input.addEventListener('input',clear);
   form.hidden=false;
-  example('Try a register entry', (sites.find(item=>item.record.regulator==='aglc') || sites[0])?.host);
+  example('Try a register entry',(sites.find(item=>item.record.regulator==='aglc') || sites[0])?.host);
+  example('Try an unlisted example','example.invalid');
   fetch('./data/warnings.json').then(response=>{
     if (!response.ok) throw Error();
     return response.json();
   }).then(data=>{
-    if (!data || !Object.keys(data).length || !Object.values(data).every(x=>Array.isArray(x.items) && x.items.length &&
-        x.checked_at && x.items.every(item=>typeof item.host==='string' && item.host && item.evidence))) throw Error();
-    warnings=data;
-    const first=(data.tobique || Object.values(data)[0]).items[0];
-    example('Try a published warning',websiteHost(first.host));
+    warnings=data || null;
+    const usable=websiteCoverage(edition.regulators,sites,retained,expected,warnings,'').lists.filter(row=>row.scanned);
+    const list=usable.find(row=>row.id==='tobique') || usable[0];
+    if (list) example('Try a published warning',websiteHost(warnings[list.id].items.find(item=>websiteHost(item.host)).host));
     show();
   }).catch(()=>{warnings=null;show();});
 }

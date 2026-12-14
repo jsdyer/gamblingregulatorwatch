@@ -246,6 +246,11 @@ def render(stage, ed):
         raise ValueError("Missing source picker or featured evidence slot")
     html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules))
     html = html.replace("{{FEATURE}}", featured_record)
+    # Keep the expected lists available when the separate warning file cannot load.
+    lists = {rid: {"source": source["source"], "checked_at": source["checked_at"],
+                   "total": len(source["items"])} for rid, source in warnings.items()}
+    html = html.replace("{{HOST_LISTS}}", e(json.dumps(lists, separators=(",", ":"))))
+    html = html.replace("{{HOST_INCOMPLETE}}", json.dumps(bool(status.get("failed_warning_lists"))))
     html = html.replace("{{RETAINED}}", e(" ".join(status.get("failed_sources", []))))
     tool = read(ROOT/"tool.json")
     examples = {item["path"]: item["title"] for item in tool.get("use_cases", [])}
