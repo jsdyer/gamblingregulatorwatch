@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-15",
   "checked_at": "2026-12-15",
-  "coverage": "The official exports list 2,623 business accounts and 4,513 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,623 business accounts and 4,501 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -502,7 +502,7 @@
     },
     {
       "entity": "Just Fun Amusements Ltd",
-      "licence_id": "100568-N-341936-003",
+      "licence_id": "100568-N-341936-006",
       "account_id": "100568",
       "status": "Active",
       "date": "2026-12-15",
@@ -6203,7 +6203,7 @@
     },
     {
       "entity": "S & D Bookmakers Limited",
-      "licence_id": "001869-A-342072-002",
+      "licence_id": "001869-A-342072-003",
       "account_id": "1869",
       "status": "Active",
       "date": "2026-12-15",
@@ -6217,7 +6217,7 @@
     },
     {
       "entity": "S & D Bookmakers Limited",
-      "licence_id": "001869-N-103104-020",
+      "licence_id": "001869-N-103104-021",
       "account_id": "1869",
       "status": "Active",
       "date": "2026-12-15",
@@ -9516,7 +9516,7 @@
     },
     {
       "entity": "Mecca Bingo Limited",
-      "licence_id": "002396-N-103223-016",
+      "licence_id": "002396-N-103223-017",
       "account_id": "2396",
       "status": "Active",
       "date": "2026-12-15",
@@ -9530,7 +9530,7 @@
     },
     {
       "entity": "Mecca Bingo Limited",
-      "licence_id": "002396-R-332902-003",
+      "licence_id": "002396-R-332902-004",
       "account_id": "2396",
       "status": "Active",
       "date": "2026-12-15",
@@ -16263,20 +16263,7 @@
     },
     {
       "entity": "Shaun Paul McGann",
-      "licence_id": "032900-N-000000-000",
-      "account_id": "32900",
-      "status": "Pending",
-      "date": "2026-12-15",
-      "date_basis": "Register observed",
-      "scope": "Non-Remote — Gaming Machine General Family Entertainment Centre",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/32900",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
-    },
-    {
-      "entity": "Shaun Paul McGann",
-      "licence_id": "032900-N-314548-011",
+      "licence_id": "032900-N-314548-012",
       "account_id": "32900",
       "status": "Active",
       "date": "2026-12-15",
@@ -16287,6 +16274,20 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2012-07-20"
+    },
+    {
+      "entity": "Shaun Paul McGann",
+      "licence_id": "032900-N-314548-012",
+      "account_id": "32900",
+      "status": "Active",
+      "date": "2026-12-15",
+      "date_basis": "Active activity observed in official register",
+      "scope": "Non-Remote — Gaming Machine General Family Entertainment Centre",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/32900",
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-14"
     },
     {
       "entity": "Kevin Nigel Troth",
@@ -16746,7 +16747,7 @@
     },
     {
       "entity": "Gaming Group Limited",
-      "licence_id": "033465-R-318087-011",
+      "licence_id": "033465-R-318087-012",
       "account_id": "33465",
       "status": "Active",
       "date": "2026-12-15",
@@ -16760,7 +16761,7 @@
     },
     {
       "entity": "Gaming Group Limited",
-      "licence_id": "033465-R-318087-011",
+      "licence_id": "033465-R-318087-012",
       "account_id": "33465",
       "status": "Active",
       "date": "2026-12-15",
@@ -17548,7 +17549,7 @@
     },
     {
       "entity": "Gamesys Limited",
-      "licence_id": "003439-R-104009-016",
+      "licence_id": "003439-R-104009-018",
       "account_id": "3439",
       "status": "Active",
       "date": "2026-12-15",
@@ -41440,7 +41441,7 @@
     },
     {
       "entity": "Rank Interactive (Gibraltar) Limited",
-      "licence_id": "057924-R-334666-006",
+      "licence_id": "057924-R-334666-007",
       "account_id": "57924",
       "status": "Active",
       "date": "2026-12-15",
@@ -44670,7 +44671,7 @@
     },
     {
       "entity": "Grosvenor Casinos Limited",
-      "licence_id": "000614-R-310112-013",
+      "licence_id": "000614-R-310112-014",
       "account_id": "614",
       "status": "Active",
       "date": "2026-12-15",
@@ -44684,7 +44685,7 @@
     },
     {
       "entity": "Grosvenor Casinos Limited",
-      "licence_id": "000614-R-310112-013",
+      "licence_id": "000614-R-310112-014",
       "account_id": "614",
       "status": "Active",
       "date": "2026-12-15",
@@ -48327,20 +48328,7 @@
     },
     {
       "entity": "Bonne Terre Gaming Limited",
-      "licence_id": "065519-R-000000-000",
-      "account_id": "65519",
-      "status": "Pending",
-      "date": "2026-12-15",
-      "date_basis": "Register observed",
-      "scope": "Remote — Gambling Software, General Betting Standard - Real Event, General Betting Standard - Virtual Event, Pool Betting",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/65519",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
-    },
-    {
-      "entity": "Bonne Terre Gaming Limited",
-      "licence_id": "065519-R-339675-003",
+      "licence_id": "065519-R-339675-004",
       "account_id": "65519",
       "status": "Active",
       "date": "2026-12-15",
@@ -48351,6 +48339,20 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2024-11-18"
+    },
+    {
+      "entity": "Bonne Terre Gaming Limited",
+      "licence_id": "065519-R-339675-004",
+      "account_id": "65519",
+      "status": "Active",
+      "date": "2026-12-15",
+      "date_basis": "Active activity observed in official register",
+      "scope": "Remote — Gambling Software, General Betting Standard - Real Event, General Betting Standard - Virtual Event, Pool Betting",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/65519",
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-14"
     },
     {
       "entity": "Erskine Veterans Charity",
