@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-16",
   "checked_at": "2026-12-16",
-  "coverage": "The official exports list 2,623 business accounts and 4,501 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 142 entries. 103 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,623 business accounts and 4,499 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2219,16 +2219,17 @@
     },
     {
       "entity": "DZBT Services AT GmbH",
-      "licence_id": "102148-R-000000-000",
+      "licence_id": "102148-R-343275-001",
       "account_id": "102148",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-16",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Remote — Betting Host (Real Events), Gambling Software",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102148",
-      "eligible": false,
-      "active": false,
-      "operator_licence": false
+      "eligible": true,
+      "active": true,
+      "operator_licence": false,
+      "start_date": "2026-12-15"
     },
     {
       "entity": "Newcastle Cathedral",
@@ -2357,16 +2358,17 @@
     },
     {
       "entity": "Duncan Lee Reeves",
-      "licence_id": "102274-N-000000-000",
+      "licence_id": "102274-N-343279-001",
       "account_id": "102274",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-16",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Non-Remote — General Betting Standard - No Gaming Machines",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102274",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-15"
     },
     {
       "entity": "J S P Leisure Limited",
@@ -2568,7 +2570,7 @@
       "operator_licence": true
     },
     {
-      "entity": "Samantha Jayne Webster",
+      "entity": "Samantha Jayne Webster and Mark John Wainhouse",
       "licence_id": "102440-N-343192-001",
       "account_id": "102440",
       "status": "Active",
@@ -13708,7 +13710,7 @@
     },
     {
       "entity": "Club Amusements Limited",
-      "licence_id": "029764-N-311081-008",
+      "licence_id": "029764-N-311081-009",
       "account_id": "29764",
       "status": "Active",
       "date": "2026-12-16",
@@ -23372,7 +23374,7 @@
     },
     {
       "entity": "TV Zaidimai",
-      "licence_id": "041022-R-322636-012",
+      "licence_id": "041022-R-322636-013",
       "account_id": "41022",
       "status": "Active",
       "date": "2026-12-16",
@@ -23386,7 +23388,7 @@
     },
     {
       "entity": "TV Zaidimai",
-      "licence_id": "041022-R-322636-012",
+      "licence_id": "041022-R-322636-013",
       "account_id": "41022",
       "status": "Active",
       "date": "2026-12-16",
@@ -23400,12 +23402,12 @@
     },
     {
       "entity": "TV Zaidimai",
-      "licence_id": "041022-R-322636-012",
+      "licence_id": "041022-R-322636-013",
       "account_id": "41022",
       "status": "Active",
       "date": "2026-12-16",
       "date_basis": "Active activity observed in official register",
-      "scope": "Remote — Betting Host (Real Events), Betting Host (Virtual Events)",
+      "scope": "Remote — Betting Host (Virtual Events)",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/41022",
       "eligible": true,
       "active": true,
@@ -25525,6 +25527,20 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2015-11-10"
+    },
+    {
+      "entity": "Screwfix Foundation",
+      "licence_id": "043728-A-343276-001",
+      "account_id": "43728",
+      "status": "Active",
+      "date": "2026-12-16",
+      "date_basis": "Active activity observed in official register",
+      "scope": "Ancillary Remote — Society Lottery",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/43728",
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-15"
     },
     {
       "entity": "Screwfix Foundation",
@@ -49806,7 +49822,7 @@
     },
     {
       "entity": "MVM Gaming Limited",
-      "licence_id": "067083-R-341516-002",
+      "licence_id": "067083-R-341516-004",
       "account_id": "67083",
       "status": "Active",
       "date": "2026-12-16",
@@ -55275,21 +55291,6 @@
       "foreign_penalty": false
     },
     {
-      "id": "ukgc-211",
-      "case_id": "ukgc-211",
-      "entity": "Leisure Electronics Limited",
-      "date": "2023-12-15",
-      "date_basis": "Commission decision date",
-      "title": "Sanction — Warning",
-      "type": "Sanction",
-      "status": "Commission decision issued",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-action/detail/211",
-      "summary": "Recorded UK Gambling Commission outcome: Warning.",
-      "account_id": "2016",
-      "eligible": true,
-      "foreign_penalty": false
-    },
-    {
       "id": "ukgc-videoslots-20230615",
       "case_id": "ukgc-videoslots-20230615",
       "entity": "Videoslots Limited",
@@ -55388,7 +55389,7 @@
   ],
   "denominator": {
     "label": "Active operating accounts with a published operating decision in the preceding 365 days",
-    "denominator": 2134,
+    "denominator": 2136,
     "numerator": 31,
     "action_count": 31,
     "action_label": "Published operating decisions for accounts in this active cohort",
