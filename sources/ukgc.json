@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-17",
   "checked_at": "2026-12-17",
-  "coverage": "The official exports list 2,623 business accounts and 4,499 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,500 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2453,16 +2453,17 @@
     },
     {
       "entity": "Gravesham Borough Council",
-      "licence_id": "102348-R-000000-000",
+      "licence_id": "102348-R-343283-002",
       "account_id": "102348",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-17",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Remote — Society Lottery",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102348",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-16"
     },
     {
       "entity": "Good Life Games Limited",
@@ -2595,6 +2596,20 @@
       "eligible": false,
       "active": false,
       "operator_licence": true
+    },
+    {
+      "entity": "Nova Venue Solutions Ltd",
+      "licence_id": "102501-N-343281-001",
+      "account_id": "102501",
+      "status": "Active",
+      "date": "2026-12-17",
+      "date_basis": "Active activity observed in official register",
+      "scope": "Non-Remote — Gaming Machine Technical Supplier",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102501",
+      "eligible": true,
+      "active": true,
+      "operator_licence": false,
+      "start_date": "2026-12-16"
     },
     {
       "entity": "Maxplay Ltd",
@@ -17228,7 +17243,7 @@
     },
     {
       "entity": "Liles Bet Limited",
-      "licence_id": "034061-A-316220-012",
+      "licence_id": "034061-A-316220-014",
       "account_id": "34061",
       "status": "Active",
       "date": "2026-12-17",
@@ -17242,7 +17257,7 @@
     },
     {
       "entity": "Liles Bet Limited",
-      "licence_id": "034061-N-315683-015",
+      "licence_id": "034061-N-315683-017",
       "account_id": "34061",
       "status": "Active",
       "date": "2026-12-17",
@@ -30562,7 +30577,7 @@
     },
     {
       "entity": "Anakatech Limited",
-      "licence_id": "048788-R-327401-012",
+      "licence_id": "048788-R-327401-013",
       "account_id": "48788",
       "status": "Active",
       "date": "2026-12-17",
@@ -30576,7 +30591,7 @@
     },
     {
       "entity": "Anakatech Limited",
-      "licence_id": "048788-R-327401-012",
+      "licence_id": "048788-R-327401-013",
       "account_id": "48788",
       "status": "Active",
       "date": "2026-12-17",
@@ -35445,7 +35460,7 @@
     },
     {
       "entity": "St Luke's Hospice",
-      "licence_id": "005206-N-306809-011",
+      "licence_id": "005206-N-306809-012",
       "account_id": "5206",
       "status": "Active",
       "date": "2026-12-17",
@@ -38563,7 +38578,7 @@
     },
     {
       "entity": "Oryx razvojne storitve d.o.o.",
-      "licence_id": "055253-R-334102-002",
+      "licence_id": "055253-R-334102-003",
       "account_id": "55253",
       "status": "Active",
       "date": "2026-12-17",
@@ -38577,7 +38592,7 @@
     },
     {
       "entity": "Oryx Gaming Limited",
-      "licence_id": "055254-R-334101-003",
+      "licence_id": "055254-R-334101-004",
       "account_id": "55254",
       "status": "Active",
       "date": "2026-12-17",
@@ -55389,7 +55404,7 @@
   ],
   "denominator": {
     "label": "Active operating accounts with a published operating decision in the preceding 365 days",
-    "denominator": 2136,
+    "denominator": 2138,
     "numerator": 27,
     "action_count": 27,
     "action_label": "Published operating decisions for accounts in this active cohort",
