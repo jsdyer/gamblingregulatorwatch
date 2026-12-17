@@ -18,11 +18,11 @@
       "name": "Kahnawà:ke Gaming Commission",
       "index_url": "https://gamingcommission.ca/category/interactive-gaming/",
       "coverage": "Interactive-gaming category posts whose titles identify licensing actions, enforcement, warnings or unauthorized operations. The date is the Commission’s publication date. Other news and notices filed outside this category may be absent.",
-      "availability": "available",
+      "availability": "unavailable",
       "checked_at": "2026-12-17",
       "last_success_at": "2026-12-17",
       "index_entries": 78,
-      "status": "All index pages checked.",
+      "status": "Index check failed. Earlier links retained. TimeoutError: The read operation timed out",
       "listed_count": 38
     },
     {
