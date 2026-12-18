@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-18",
   "checked_at": "2026-12-18",
-  "coverage": "The official exports list 2,624 business accounts and 4,500 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,501 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2599,7 +2599,7 @@
     },
     {
       "entity": "Nova Venue Solutions Ltd",
-      "licence_id": "102501-N-343281-001",
+      "licence_id": "102501-N-343281-002",
       "account_id": "102501",
       "status": "Active",
       "date": "2026-12-18",
@@ -8785,15 +8785,29 @@
       "licence_id": "000227-A-333015-001",
       "account_id": "227",
       "status": "Surrendered",
-      "date": "2020-10-30",
+      "date": "2026-12-17",
       "date_basis": "Activity start date in register",
       "scope": "Ancillary Remote — General Betting Limited",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/227",
       "eligible": false,
       "active": false,
       "operator_licence": true,
-      "start_date": "2020-10-30",
+      "start_date": "2026-12-17",
       "end_date": "2024-07-15"
+    },
+    {
+      "entity": "Mark Robert Hill",
+      "licence_id": "000227-A-343288-001",
+      "account_id": "227",
+      "status": "Active",
+      "date": "2026-12-18",
+      "date_basis": "Active activity observed in official register",
+      "scope": "Ancillary Remote — General Betting Limited",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/227",
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-17"
     },
     {
       "entity": "Mark Robert Hill",
