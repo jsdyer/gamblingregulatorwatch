@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-19",
   "checked_at": "2026-12-19",
-  "coverage": "The official exports list 2,624 business accounts and 4,501 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,623 business accounts and 4,497 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2386,16 +2386,17 @@
     },
     {
       "entity": "Pitch Perfect Gaming Limited",
-      "licence_id": "102309-R-000000-000",
+      "licence_id": "102309-R-343290-001",
       "account_id": "102309",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-19",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Remote — Linked Gambling Software, Pool Betting",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102309",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-18"
     },
     {
       "entity": "HOLLY CHRISTINE HILL",
@@ -8779,21 +8780,6 @@
       "active": true,
       "operator_licence": false,
       "start_date": "2018-06-12"
-    },
-    {
-      "entity": "Mark Robert Hill",
-      "licence_id": "000227-A-333015-001",
-      "account_id": "227",
-      "status": "Surrendered",
-      "date": "2026-12-17",
-      "date_basis": "Activity start date in register",
-      "scope": "Ancillary Remote — General Betting Limited",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/227",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2026-12-17",
-      "end_date": "2024-07-15"
     },
     {
       "entity": "Mark Robert Hill",
@@ -22542,29 +22528,31 @@
       "entity": "Lazinco Technologies Limited",
       "licence_id": "039989-R-320008-009",
       "account_id": "39989",
-      "status": "Active",
-      "date": "2026-12-19",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2015-01-12",
+      "date_basis": "Activity start date in register",
       "scope": "Remote — Gambling Software",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39989",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": false,
-      "start_date": "2015-01-12"
+      "start_date": "2015-01-12",
+      "end_date": "2026-12-10"
     },
     {
       "entity": "Lazinco Technologies Limited",
       "licence_id": "039989-R-320008-009",
       "account_id": "39989",
-      "status": "Active",
-      "date": "2026-12-19",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2018-07-02",
+      "date_basis": "Activity start date in register",
       "scope": "Remote — Game Host (Casino)",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/39989",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": false,
-      "start_date": "2018-07-02"
+      "start_date": "2018-07-02",
+      "end_date": "2026-12-10"
     },
     {
       "entity": "Fitzdares Limited",
@@ -23927,7 +23915,7 @@
     },
     {
       "entity": "Markor Technology UK Limited",
-      "licence_id": "041645-R-320687-012",
+      "licence_id": "041645-R-320687-013",
       "account_id": "41645",
       "status": "Active",
       "date": "2026-12-19",
@@ -44627,21 +44615,6 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2009-01-01"
-    },
-    {
-      "entity": "Winlaton New West End Social Club",
-      "licence_id": "006131-N-103842-010",
-      "account_id": "6131",
-      "status": "Revoked - Non Payment of Fee",
-      "date": "2009-01-01",
-      "date_basis": "Activity start date in register",
-      "scope": "Non-Remote — Bingo",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/6131",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2009-01-01",
-      "end_date": "2023-12-19"
     },
     {
       "entity": "Wealden District Council",
