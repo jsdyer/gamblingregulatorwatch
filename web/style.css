@@ -41,7 +41,7 @@ h3 { font-size: 1.08rem; line-height: 1.25; }
 .featured-record a { display: inline-block; font-weight: 650; }
 .desk, .coverage { border-top: 2px solid var(--navy); padding: clamp(1.2rem, 3vw, 2.2rem) 0 clamp(2rem, 4vw, 3.4rem); scroll-margin: 1rem; }
 .section-top { display: flex; justify-content: space-between; align-items: end; gap: 1rem; }
-.section-top p:not(.edition) { color: var(--muted); margin-top: .55rem; max-width: 66ch; }
+.section-top p:not(.edition) { color: var(--muted); margin-top: .55rem; max-width: max(32rem, 66ch); }
 .edition, .load-status, .note, .result-bar { color: var(--muted); font-size: .86rem; }
 .edition { text-align: right; font-variant-numeric: tabular-nums; }
 .search-controls, .compare-controls { display: grid; grid-template-columns: minmax(0, 1.35fr) repeat(2, minmax(0, 1fr)); gap: .8rem 1rem; margin: 1.25rem 0 1rem; }
@@ -97,13 +97,17 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); font-size: .88r
   .opening { grid-template-columns: 1fr; gap: 1rem; padding-block: 1.2rem; }
   .introduction p { margin: .65rem 0 .4rem; }
   .featured-record { padding: .8rem 1rem; }
-  .section-top { align-items: start; flex-direction: column; gap: .4rem; }
+  .section-top { align-items: stretch; flex-direction: column; gap: .4rem; }
+  .section-top p:not(.edition) { max-width: 100%; }
   .edition { text-align: left; }
   .search-controls { grid-template-columns: 1fr 1fr; gap: .65rem; margin-block: .8rem; }
   .search-controls label:first-child { grid-column: 1/-1; }
   .coverage { grid-template-columns: 1fr; }
   th,td { padding: .55rem .45rem; }
   .masthead-inner, footer .wrap { flex-wrap: wrap; }
+}
+@media(max-width: 480px) {
+  .search-controls { grid-template-columns: minmax(0, 1fr); }
 }
 @media(max-width: 380px) {
   .wrap { width: calc(100% - 1.5rem); }
@@ -327,6 +331,14 @@ footer.wrap { padding-block: 1rem; }
 .host-columns section+section {background:#fff2da;border-color:#99642a}
 #authority-counts {padding:.75rem 0;border-top:1px solid var(--line);overflow-wrap:anywhere}
 #authority-counts p {margin:0 0 .6rem}
+#authority-counts a {
+  display:inline-block;
+  max-width:100%;
+  min-height:44px;
+  padding-block:.65rem;
+  line-height:1.45;
+  vertical-align:middle;
+}
 #site-sources {margin:0 0 1rem;padding-top:.8rem;border-top:1px solid var(--line)}
 #site-sources .retained-date {font-weight:700;color:var(--accent)}
 .site-coverage {margin-block:.6rem;border:1px solid var(--line);border-radius:.3rem}

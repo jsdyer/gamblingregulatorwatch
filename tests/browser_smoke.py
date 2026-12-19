@@ -178,6 +178,13 @@ def main():
                     panel.get_by_role("button", name="Find operators here").press("Enter")
                     expect(page.locator("#regulator-filter")).to_have_value(rid)
                     expect(page.locator("#operators-title")).to_be_focused()
+                    # Inline source links collapsed on older Chromium with missing system font metrics.
+                    source_link = page.locator("#authority-counts").get_by_role("link",name="Scope and official sources")
+                    expect(source_link).to_be_visible()
+                    assert source_link.bounding_box()["height"] >= 44
+                    if width <= 480:
+                        assert page.locator("#operators .section-top div p").bounding_box()["width"] >= width * .8
+                        assert page.locator("#regulator-filter").bounding_box()["width"] >= width * .75
                     if panel.get_by_role("button", name="Operators with actions").count():
                         panel.get_by_role("button", name="Operators with actions").click()
                         expect(page.locator("#record-filter")).to_have_value("actions")
