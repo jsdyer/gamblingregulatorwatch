@@ -1,21 +1,29 @@
 {
-  "last_attempt": "2026-12-19T02:56:59+00:00",
+  "last_attempt": "2026-12-19T03:36:38+00:00",
   "failed_sources": [
+    "mgcb",
     "acma"
   ],
   "source_checks": {
-    "kahnawake": "2026-12-19T02:56:59+00:00",
-    "tobique": "2026-12-19T02:56:59+00:00",
-    "agco": "2026-12-19T03:25:02+00:00",
-    "ksa": "2026-12-19T03:23:53+00:00",
-    "ukgc": "2026-12-19T03:28:30+00:00",
-    "mga": "2026-12-19T02:56:59+00:00",
-    "cga": "2026-12-19T03:26:59+00:00",
+    "kahnawake": "2026-12-19T03:36:38+00:00",
+    "tobique": "2026-12-19T03:36:38+00:00",
+    "agco": "2026-12-19T03:36:38+00:00",
+    "ksa": "2026-12-19T03:36:38+00:00",
+    "ukgc": "2026-12-19T03:36:38+00:00",
+    "mga": "2026-12-19T03:36:38+00:00",
+    "cga": "2026-12-19T03:36:38+00:00",
     "acma": "2026-11-30T09:53:27+00:00",
-    "aglc": "2026-12-19T02:56:59+00:00",
+    "aglc": "2026-12-19T03:36:38+00:00",
     "mgcb": "2026-12-19T03:26:11+00:00",
-    "ngc": "2026-12-19T02:56:59+00:00",
-    "njccc": "2026-12-19T02:56:59+00:00"
+    "ngc": "2026-12-19T03:36:38+00:00",
+    "njccc": "2026-12-19T03:36:38+00:00"
+  },
+  "independent_checks": {
+    "mgcb": {
+      "kind": "direct",
+      "checked_at": "2026-12-19T03:26:11+00:00",
+      "note": "A separate download from Michigan confirmed all 15 listings."
+    }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
   "failed_notice_indexes": [],
@@ -23,32 +31,5 @@
   "failed_certificate_checks": [
     "OGL/2023/174/0082",
     "OGL/2023/176/0095"
-  ],
-  "independent_checks": {
-    "agco": {
-      "kind": "direct",
-      "checked_at": "2026-12-19T03:25:02+00:00",
-      "note": "The direct iGaming Ontario directory check matched 48 operators and 82 site links. The directory showed no edition date."
-    },
-    "ksa": {
-      "kind": "direct",
-      "checked_at": "2026-12-19T03:23:53+00:00",
-      "note": "Checked the Dutch directory and the reviewed decision sources, including the revised Fairload document link."
-    },
-    "mgcb": {
-      "kind": "direct",
-      "checked_at": "2026-12-19T03:26:11+00:00",
-      "note": "A separate download from Michigan confirmed all 15 listings."
-    },
-    "cga": {
-      "kind": "direct",
-      "checked_at": "2026-12-19T03:26:59+00:00",
-      "note": "Both published register PDFs were checked directly. The individual certificates have their own results below."
-    },
-    "ukgc": {
-      "kind": "direct",
-      "checked_at": "2026-12-19T03:28:30+00:00",
-      "note": "Checked the published register exports and linked business decisions directly."
-    }
-  }
+  ]
 }
