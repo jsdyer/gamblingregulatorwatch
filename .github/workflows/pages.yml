@@ -34,7 +34,7 @@ jobs:
             if [[ -z "$changes" ]]; then refresh=false; fi
           fi
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - uses: actions/setup-node@v6
