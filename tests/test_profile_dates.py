@@ -10,6 +10,19 @@ from register_views import licence_rows, register_picker, year_chart
 
 
 class RecordDates(unittest.TestCase):
+    def test_ontario_directory_tally_and_observation_do_not_manufacture_a_publication_date(self):
+        reg = {"id": "agco", "name": "Authority", "jurisdiction": "Ontario", "checked_at": "2026-12-18",
+               "register_url": "https://example.org/register", "operator_count": 4, "licence_count": 3,
+               "action_count": 1, "source_versions": {"licences": {"operators": 3, "websites": 8}}}
+        body = register_picker([reg], {}, link)
+        self.assertIn("8 websites across 3 contracted operators", body)
+        self.assertIn("Source checked 2026-12-18", body)
+        self.assertIn("no edition date", body)
+        reg["source_versions"]["licences"]["as_of"] = "2026-12-09"
+        body = register_picker([reg], {}, link)
+        self.assertIn("Register dated 2026-12-09", body)
+        self.assertNotIn("no edition date", body)
+
     def test_action_effect_and_edition_are_independent(self):
         source = "https://example.org/enforcement"
         op = {"licences": [], "actions": [{"entity":"Example", "regulator":"cga", "type":"Licence revocation",
@@ -88,3 +101,22 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn("A &amp; B", html)
         self.assertIn("MGA/1", html)
         self.assertNotIn("OTHER/2", html)
+
+
+class CertificateHistory(unittest.TestCase):
+    def test_failed_lookup_discloses_history_only_for_its_own_licence(self):
+        from cga_profile import certificate_panel, certificate_receipt
+        url='https://cert.cga.cw/token?id=23'
+        item=dict(licence_id='OGL/2024/12/0023', url=url, state='unavailable', attempted='2026-12-19',
+                  last_verified='2026-12-05', last_status='Active')
+        reg=dict(licence_certificates={item['licence_id']:url}, certificate_checks=[item], checked_at='2026-12-19')
+        text=certificate_panel(reg,link)
+        self.assertIn('Historical observation only',text)
+        self.assertIn('Current certificate status unknown',text)
+        self.assertEqual(certificate_panel(reg,link,{'OGL/2024/12/0056'}),'')
+        self.assertNotIn('Active',str(certificate_receipt(reg)))
+        for change in [dict(last_verified='2027-01-01'),dict(state='verified'),dict(url='https://example.com/')]:
+            with self.assertRaises(ValueError):
+                certificate_receipt(dict(reg,certificate_checks=[dict(item,**change)]))
+        with self.assertRaises(ValueError):
+            certificate_receipt(dict(reg,certificate_checks=[]))

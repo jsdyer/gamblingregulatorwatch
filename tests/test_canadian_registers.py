@@ -36,5 +36,35 @@ class CanadianRegisters(unittest.TestCase):
         self.assertEqual(rows[0]['status_as_of'], edition)
         self.assertEqual(rows[0]['date'], '2026-11-27')
         self.assertTrue(rows[0]['active'])
+        wrapped = '<div class="view-regulated-sites">' + sample + '</div>'
+        self.assertEqual(read_register('agco', wrapped, '2026-11-27'), (rows, edition))
+        with self.assertRaisesRegex(ValueError, 'follows its observation'):
+            read_register('agco', sample, '2026-11-05')
         with self.assertRaisesRegex(ValueError, 'totals'):
             read_register('agco', sample.replace('<a>Play Two</a>', ''), '2026-11-27')
+
+    def test_ontario_undated_cards_verify_both_totals_without_inferring_an_edition(self):
+        def card(slug):
+            return (f'<li class="operator-item"><a class="operator-item__link" href="https://{slug}.example/" '
+                    f'aria-label="Play {slug}, Casino"><span>Casino</span><span>Play {slug}</span></a></li>')
+
+        sample = ('<meta property="og:updated_time" content="2026-12-07T15:33:05-05:00">'
+                  '<div class="view view-regulated-sites"><p>Number of Operators: 2</p>'
+                  '<p>Number of Gaming Websites: 3</p>'
+                  '<h3>Sample Ltd (Card)</h3><ul class="operator-list-operators">'
+                  + card("one") + card("two") +
+                  '</ul><h3>Another Ltd</h3><ul class="operator-list-operators">' + card("other") +
+                  '</ul></div>')
+        evidence = {}
+        records, edition = read_register('agco', sample, '2026-12-18', verification=evidence)
+        self.assertEqual(evidence, {'operators': 2, 'websites': 3})
+        self.assertEqual([r['entity'] for r in records], ['Sample Ltd', 'Another Ltd'])
+        self.assertEqual(records[0]['name'], 'Card')
+        self.assertIsNone(edition)
+        self.assertTrue(all('status_as_of' not in r and r['date'] == '2026-12-18' for r in records))
+        for bad in (sample.replace('Operators: 2', 'Operators: 3'), sample.replace(card('one'), ''),
+                    sample.replace('two.example', 'one.example'), sample.replace('Play one,', 'Visit one,'),
+                    sample.replace('Another Ltd', 'Sample Ltd (Card)'), sample.replace('view-regulated-sites', 'other'),
+                    sample.replace('Number of Operators', 'Listing is accurate as of unknown. Number of Operators')):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                read_register('agco', bad, '2026-12-18')

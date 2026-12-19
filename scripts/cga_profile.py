@@ -58,3 +58,45 @@ def cga_chronology(op, regulator, link):
     return ('<section class="record-chronology"><h2>Curaçao record timeline</h2>'
             '<p>Read the dated entries alongside the register edition that reports them. The issuing authority can update its assessment after an edition appears.</p>'
             '<ol class="evidence-rail">' + "".join(output) + '</ol></section>')
+
+
+def certificate_panel(reg, link, permits=None):
+    """Only the checked certificate can establish what was visible on that day."""
+    checks = [c for c in reg.get("certificate_checks", []) if permits is None or c["licence_id"] in permits]
+    if not checks:
+        return ""
+    notes = []
+    for item in checks:
+        label = link(item["url"], item["licence_id"])
+        if item["state"] == "verified":
+            text = f'Certificate showed “{item["last_status"]}” on {item["attempted"]}.'
+        else:
+            text = f'Could not verify on {item["attempted"]}.'
+            if item.get("last_verified"):
+                text += f' Historical observation only · “{item["last_status"]}” on {item["last_verified"]}.'
+            text += " Current certificate status unknown."
+        notes.append('<li>' + label + ' · ' + escape(text) + '</li>')
+    return ('<aside class="certificate-panel" id="certificates"><h2>Individual certificate checks</h2>'
+            '<p>These separate lookups cover selected licences. The register and the certificate service can update at different times.</p>'
+            + '<ul>' + ''.join(notes) + '</ul></aside>')
+
+
+def certificate_receipt(reg):
+    """Block mixed dates, missing lookups and stale observed status on failed checks."""
+    import re
+    from datetime import date
+    configured = reg.get('licence_certificates', {})
+    items = reg.get('certificate_checks', [])
+    if sorted(i['licence_id'] for i in items) != sorted(configured):
+        raise ValueError("Incomplete CGA certificate receipt")
+    for item in items:
+        permit, link = item['licence_id'], item['url']
+        day = date.fromisoformat(item['attempted'])
+        last = date.fromisoformat(item['last_verified']) if item.get('last_verified') else None
+        if (link != configured[permit] or not re.fullmatch(r'https://cert\.cga\.cw/token\?id=[0-9]+', link)
+                or item['state'] not in ('verified','unavailable','invalid')
+                or item['attempted'] != reg['checked_at'] or (last and last > day)
+                or bool(last) != bool(item.get('last_status'))
+                or (item['state'] == 'verified' and last != day)):
+            raise ValueError("Invalid CGA certificate observation")
+    return [{k:c[k] for k in ('licence_id', 'attempted', 'state', 'last_verified')} for c in items]

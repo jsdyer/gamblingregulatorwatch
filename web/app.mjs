@@ -153,6 +153,9 @@ function renderAuthorities(candidates, match, selectedId, searching) {
     const line = node('p', reg.jurisdiction+' · Register checked '+dateOnly(reg.checked_at)+
       (retained.has(selectedId)?' · Earlier records retained after an incomplete check. ':' · '));
     line.append(localLink('Scope and official sources', './regulators/'+reg.id+'/'));
+    if (reg.certificate_checks?.some(c=>c.state!=='verified')) {
+      line.append(' · ',localLink('Individual certificate checks incomplete','./regulators/'+reg.id+'/#certificates'));
+    }
     const reset = node('button', 'All regulators ('+number.format(candidates.length)+')','quiet');
     reset.type = 'button';
     reset.onclick = () => searchFromOpening(element('query').value,'',element('record-filter').value);
@@ -274,6 +277,12 @@ function selectOperator(operator, focus, updateURL = true) {
   displayRecords(box, 'Register entries', operator.licences, licence =>
     [authorityName(licence.regulator), licence.name, licence.status, regulators.get(licence.regulator)?.lookup && licence.scope, licence.date && [licence.date_basis, dateOnly(licence.date)].filter(Boolean).join(' '), licence.licence_id].filter(Boolean).join(' · '),
   'Official record');
+  for(const lic of operator.licences) {
+    if(lic.regulator==='cga' && regulators.get('cga')?.certificate_checks?.some(c=>c.licence_id===lic.licence_id && c.state!=='verified')) {
+      box.append(node('p','The register entry is dated. The separate certificate status is unknown.','meta'));
+      break;
+    }
+  }
   displayRecords(box, 'Published actions', operator.actions, action =>
     [dateOnly(action.date), action.title || action.type, authorityName(action.regulator), action.status].filter(Boolean).join(' · '),
   'Official publication');

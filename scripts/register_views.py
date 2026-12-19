@@ -15,7 +15,7 @@ DATE_FIELDS = {
 
 DATE_NOTES = {
     "kahnawake": "This edition records the permit list observation. It has no individual permit expiries.",
-    "agco": "The iGaming Ontario directory supplies a roster date. This edition has no individual operator expiries.",
+    "agco": "Each iGaming Ontario operator can have several websites. The directory lists no individual operator expiries.",
     "ukgc": "The export records activity start and end dates. An activity can end by surrender, revocation or lapse.",
     "acma": "These records identify services and their licensing authorities. This edition has no individual licence expiries.",
     "mga": "The included verification seals record licence status on observation. This edition has no individual licence expiries.",
@@ -37,7 +37,7 @@ def source_date(regulator):
     return "Source checked " + (version.get("observed") or regulator["checked_at"])
 
 
-def register_picker(regulators, rows, link, schedules=()):
+def register_picker(regulators, rows, link, schedules=(), retained=()):
     options, panels = [], []
     # Keep the Canadian sources together and first, including Indigenous authorities.
     def order(reg):
@@ -70,6 +70,13 @@ def register_picker(regulators, rows, link, schedules=()):
         else:
             text = DATE_NOTES.get(rid, "See the authority profile for the dates and scope of these records.")
             more = link(route, "Open authority profile")
+        if rid == "agco":
+            version = regulator.get("source_versions", {}).get("licences", {})
+            if version.get("websites") and version.get("operators"):
+                text = (f'The directory lists {int(version["websites"]):,} websites across '
+                        f'{int(version["operators"]):,} contracted operators. Each entry here represents one operator.')
+                if not version.get("as_of"):
+                    text += " The directory shows no edition date."
         if regulator.get("lookup"):
             text = regulator["role"] + " This collection covers listings only. No enforcement review is included."
             more = link(route, regulator["lookup"])
@@ -77,10 +84,15 @@ def register_picker(regulators, rows, link, schedules=()):
             more += " · " + link("./licence-fees/#"+key, "Explore licence fees")
         if key == "ukgc":
             more += " · " + link("./remote-gaming-duty/", "Compare UK casino duty")
+        notice = ''
+        if rid in retained:
+            notice = '<p class="kept-source">Earlier register retained. Last checked ' + escape(regulator['checked_at']) + '.</p>'
+        if rid == 'cga' and any(c['state'] != 'verified' for c in regulator.get('certificate_checks', [])):
+            notice += '<p class="kept-source">' + link(route+'#certificates', 'Individual certificate checks incomplete') + '</p>'
         panels.append(f'<div data-source-panel="{key}"{hidden}><h3>{escape(regulator["name"])}</h3>'
                       f'<dl>{counts}</dl><p>{escape(text)}</p><div class="source-links">{more}'
                       f' · {link(regulator["register_url"], "Official register")}</div>'
-                      f'<p class="source-edition">{escape(source_date(regulator))}</p></div>')
+                      f'<p class="source-edition">{escape(source_date(regulator))}</p>{notice}</div>')
     return ('<section class="source-picker" aria-labelledby="source-title"><h2 id="source-title">Explore a register</h2>'
             '<p>Choose a jurisdiction. Each directory counts different things.</p>'
             '<nav aria-label="Choose a jurisdiction">' + "".join(options) + '</nav>'

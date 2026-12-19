@@ -346,3 +346,8 @@ footer.wrap { padding-block: 1rem; }
   .site-coverage tbody th small::before {content:" · "}
   .site-coverage tbody td:nth-child(3)::before {content:attr(data-label) " ";color:var(--muted)}
 }
+.certificate-panel,.source-panel .kept-source{padding:.8rem 1rem;margin:.75rem 0;background:#fff1cd;color:#482f11;border-left:4px solid #b56b1e;overflow-wrap:anywhere}
+.certificate-panel h2{color:inherit;font-size:1.2rem;margin:.25rem 0}
+.certificate-panel :is(p,ul){margin:.4rem 0}
+.certificate-panel li{margin:.4rem 0}
+.certificate-panel a,.source-panel .kept-source a{color:#5c3810;text-decoration:underline}

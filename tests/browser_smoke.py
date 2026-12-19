@@ -261,6 +261,17 @@ def main():
                         if reg["id"] not in ("ksa", "cga") or not reg["licence_count"]:
                             continue
                         page.goto(url + "regulators/" + reg["id"] + "/")
+                        if reg["id"] == "cga":
+                            checks = reg.get("certificate_checks", [])
+                            panel = page.locator("#certificates")
+                            expect(panel.locator("li")).to_have_count(len(checks))
+                            for i, check in enumerate(checks):
+                                item = panel.locator("li").nth(i)
+                                expect(item).to_contain_text(check["licence_id"])
+                                if check["state"] != "verified":
+                                    expect(item).to_contain_text("Current certificate status unknown")
+                                    if check["last_verified"]:
+                                        expect(item).to_contain_text(check["last_verified"])
                         chart = page.locator("#licence-dates")
                         assert chart.locator("li").count() == reg["licence_count"]
                         summary = chart.locator("summary").first

@@ -16,7 +16,7 @@ from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
 from directories import independent_note, write_directories, write_notices, operator_directory
 from register_views import licence_rows, register_picker
-from cga_profile import cga_chronology, cga_summary, focus_record
+from cga_profile import cga_chronology, cga_summary, focus_record, certificate_panel, certificate_receipt
 
 BASE = "https://coolcode.ca/gamblingregulatorwatch/"
 NAME = "Gambling Regulator Watch"
@@ -134,6 +134,8 @@ def profile_page(op, regs, note, status, schedules):
         ref = cga.get("licence_id")
         if all(row["regulator"] == "cga" for row in op["actions"] + op["licences"]):
             title = op["name"] + " — Curaçao licence" + (" " + ref if ref else "")
+        rows.append(certificate_panel(regs["cga"], link,
+                    {row["licence_id"] for row in op["licences"] if row["regulator"] == "cga"}))
         rows.append(cga_chronology(op, regs["cga"], link))
     if op["identity"]:
         identity = op["identity"]
@@ -197,6 +199,21 @@ def render(stage, ed):
     check = ROOT/"sources/check.json"
     if check.exists():
         status.update(read(check))
+    if "cga" in regs:
+        checks = certificate_receipt(regs["cga"])
+        if checks:
+            failed = [c["licence_id"] for c in checks if c["state"] != "verified"]
+            if sorted(failed) != sorted(status.get("failed_certificate_checks", [])):
+                raise ValueError("Certificate and refresh receipts disagree")
+            status["certificate_checks"] = checks
+            status["failed_certificate_checks"] = failed
+            permits = [l for o in ed['operators'] for l in o['licences'] if l['regulator'] == 'cga']
+            for item in checks:
+                observed = [l for l in permits if l["licence_id"]==item["licence_id"] and l.get("date_basis")=="observed"]
+                if len(observed) != int(item["state"]=="verified"):
+                    raise ValueError("Old CGA observation attached to the wrong edition")
+            status["cga_register"] = dict(edition=regs["cga"]["source_versions"]["licences"]["as_of"],
+                                           rows=len(permits), distinct=len({l["licence_id"] for l in permits}))
     dump(stage/"data/status.json",status)
     register_rows = licence_rows(ed["operators"])
     schedules = read(ROOT/"config/licence-fees.json")
@@ -235,7 +252,10 @@ def render(stage, ed):
     if pair:
         lic = pair["licence"]
         if lic["regulator"] == "agco":
-            feature_text += " iGaming Ontario listed the same operator in its "+(lic.get("status_as_of") or lic["date"])+" directory."
+            if lic.get("status_as_of"):
+                feature_text += " iGaming Ontario listed the same operator in its "+lic["status_as_of"]+" directory."
+            else:
+                feature_text += " The same operator appeared in the iGaming Ontario directory when checked on "+lic["date"]+"."
         else:
             feature_text += " A later licence record from "+regs[lic["regulator"]]["name"]+" names the same company."
     feature = (f'<span class="feature-label">Featured operator record</span><time datetime="{e(a["date"])}">{e(a["date"])}</time>'
@@ -244,7 +264,7 @@ def render(stage, ed):
     featured_record = '<aside class="featured-record" aria-label="Featured public record">' + feature + '</aside>'
     if not all(html.count(slot) == 1 for slot in ("{{REGISTER_PICKER}}", "{{FEATURE}}")):
         raise ValueError("Missing source picker or featured evidence slot")
-    html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules))
+    html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules, status.get("failed_sources", [])))
     html = html.replace("{{FEATURE}}", featured_record)
     # Keep the expected lists available when the separate warning file cannot load.
     lists = {rid: {"source": source["source"], "checked_at": source["checked_at"],
@@ -263,6 +283,8 @@ def render(stage, ed):
     if status.get("failed_sources"):
         retained = ", ".join(regs[k]["name"] for k in status["failed_sources"] if k in regs)
         schedule += " The automated check on "+status["last_attempt"][:10]+" could not refresh "+retained+"."
+    if status.get("failed_certificate_checks"):
+        schedule += " Individual Curaçao certificate checks are incomplete. See the separate dates on the authority profile."
     followups = "".join(independent_note(status, rid) for rid in regs)
     more = e(schedule)+"</p>"+followups+"<p>"+more
     notes = read(ROOT/"config/field-notes.json")

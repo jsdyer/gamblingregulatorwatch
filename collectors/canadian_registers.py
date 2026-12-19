@@ -3,7 +3,7 @@
 From the repository root run e.g. python collectors/canadian_registers.py tobique.
 Add --input /path/to/register.html --observed YYYY-MM-DD to replay a saved edition.
 For Ontario, both the operator and site totals must match the directory header.
-Uses the standard library. Dates are UTC. A failed download or parse never replaces data.
+Uses lxml for Ontario's grouped operator cards. Dates are UTC. A failed download or parse never replaces data.
 """
 import argparse
 from datetime import date, datetime, timezone
@@ -13,6 +13,7 @@ import json
 from pathlib import Path
 import re
 from tempfile import NamedTemporaryFile
+from urllib.parse import urlsplit
 from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -72,7 +73,58 @@ def dated_label(page, pattern):
     return datetime.strptime(match[1], '%B %d, %Y').date().isoformat()
 
 
-def read_register(authority, content, observed):
+def ontario_directory(content, page, parser, observed):
+    """Validate both totals. New grouped cards lack the former source edition label."""
+    from lxml import html
+
+    edition = None
+    if re.search(r'listing is accurate as of', page, re.I):
+        edition = dated_label(page, r'listing is accurate as of\s+([A-Z]+ \d{1,2}, \d{4})')
+        if edition > observed:
+            raise ValueError('Ontario register date follows its observation')
+    totals = re.findall(r'Number of Operators:\s*(\d+)\s+Number of Gaming Websites:\s*(\d+)\b', page, re.I)
+    doc = html.fromstring(content)
+    groups = doc.xpath('//*[contains(concat(" ",normalize-space(@class)," ")," view-regulated-sites ")]')
+    if groups and (not edition or doc.xpath('//a[contains(concat(" ",normalize-space(@class)," ")," operator-item__link ")]')):
+        if len(groups) != 1:
+            raise ValueError('Ambiguous Ontario directory')
+        names, sites = [], []
+        for header in groups[0].xpath('.//h3'):
+            names.append(' '.join(header.text_content().split()))
+            listing = header.getnext()
+            if listing is None or listing.tag != 'ul' or 'operator-list-operators' not in listing.get('class', '').split():
+                raise ValueError('Expected Ontario website list for each operator')
+            cards = listing.xpath('./li')
+            if not cards:
+                raise ValueError('Missing Ontario operator websites')
+            for card in cards:
+                links = card.xpath('./a')
+                if 'operator-item' not in card.get('class', '').split() or len(links) != 1:
+                    raise ValueError('Unexpected Ontario website card')
+                link = links[0]
+                address = link.get('href', '').strip()
+                target = urlsplit(address)
+                if ('operator-item__link' not in link.get('class', '').split()
+                        or not link.get('aria-label', '').strip().startswith('Play ')
+                        or target.scheme not in ('http', 'https') or not target.hostname):
+                    raise ValueError('Unexpected Ontario website link')
+                # Use the address only for reconciliation. Never follow the link.
+                sites.append(address)
+        if len(sites) != len(set(sites)):
+            raise ValueError('Duplicate Ontario website card')
+    elif edition:
+        # Older dated captures used plain Play links.
+        names = parser.fields['h3']
+        sites = [label for label in parser.fields['a'] if label.startswith('Play ')]
+    else:
+        raise ValueError('Unrecognised undated Ontario directory')
+    if (len(totals) != 1 or not names or not sites or len(names) != len(set(names))
+            or tuple(map(int, totals[0])) != (len(names), len(sites))):
+        raise ValueError('Ontario operator or website totals do not reconcile. Check pagination.')
+    return names, len(sites), edition
+
+
+def read_register(authority, content, observed, *, verification=None):
     parser = RegisterHTML()
     parser.feed(content)
     parser.close()
@@ -112,12 +164,10 @@ def read_register(authority, content, observed):
         result.append(record('Mohawk Internet Technologies', 'Listed as sole interactive gaming licensee',
                              f'Hosting facility. Sole IGL held since 1999, according to the source observed {observed}.'))
     else:
-        edition = dated_label(page, r'listing is accurate as of\s+([A-Z]+ \d{1,2}, \d{4})')
-        counts = re.search(r'Number of Operators:\s*(\d+)\s+Number of Gaming Websites:\s*(\d+)', page, re.I)
-        names = parser.fields['h3']
-        sites = [label for label in parser.fields['a'] if label.startswith('Play ')]
-        if not counts or tuple(map(int, counts.groups())) != (len(set(names)), len(sites)):
-            raise ValueError('Ontario operator or website totals do not reconcile; check pagination')
+        names, site_count, edition = ontario_directory(content, page, parser, observed)
+        if verification is not None:
+            verification.update(operators=len(names), websites=site_count)
+        timing = f'Directory current to {edition}.' if edition else f'Listed when checked on {observed}. No edition date shown.'
         result = []
         for name in names:
             entity, brand = name, None
@@ -127,8 +177,9 @@ def read_register(authority, content, observed):
                 entity, brand = name.rsplit(' (', 1)
                 brand = brand[:-1]
             result.append(record(entity, 'Listed in Ontario’s regulated market',
-                                 f'iGaming Ontario-contracted operator. Directory current to {edition}.',
-                                 active=True, status_as_of=edition, **({'name': brand} if brand else {})))
+                                 f'iGaming Ontario-contracted operator. {timing}',
+                                 active=True, **({'status_as_of': edition} if edition else {}),
+                                 **({'name': brand} if brand else {})))
     if not result or len(result) != len({(r['entity'], r['scope']) for r in result}):
         raise ValueError('Empty or duplicate register records')
     return result, edition
@@ -149,11 +200,11 @@ def main():
         request = Request(URLS[args.authority], headers={'User-Agent': 'CoolCode public register research'})
         with urlopen(request, timeout=45) as response:
             data = response.read()
-    records, edition = read_register(args.authority, data.decode('utf-8-sig'), observed)
+    version = dict(observed=observed, url=URLS[args.authority], sha256=sha256(data).hexdigest())
+    records, edition = read_register(args.authority, data.decode('utf-8-sig'), observed, verification=version)
     path = ROOT / 'sources' / (args.authority + '.json')
     bundle = json.loads(path.read_text(encoding='utf-8'))
     bundle.update(licences=records, checked_at=observed)
-    version = dict(observed=observed, url=URLS[args.authority], sha256=sha256(data).hexdigest())
     if edition:
         version['as_of'] = edition
     bundle.setdefault('source_versions', {})['licences'] = version

@@ -78,8 +78,9 @@ jobs:
           import json, os
           receipt = json.load(open('sources/check.json'))
           failed = receipt['failed_sources'] + receipt.get('failed_notice_indexes', []) + receipt.get('failed_warning_lists', [])
+          failed += ['CGA certificate ' + ref for ref in receipt.get('failed_certificate_checks', [])]
           if failed:
-              print('::warning::Retained earlier captures for '+', '.join(failed))
+              print('::warning::Incomplete checks or earlier captures for '+', '.join(failed))
           with open(os.environ['GITHUB_OUTPUT'],'a') as f:
               print('partial='+str(bool(failed)).lower(), file=f)
               print('retained='+', '.join(failed), file=f)
@@ -105,7 +106,7 @@ jobs:
     if: needs.build.outputs.partial == 'true'
     runs-on: ubuntu-latest
     steps:
-      - name: Earlier records retained for ${{ needs.build.outputs.retained }}
+      - name: Incomplete checks for ${{ needs.build.outputs.retained }}
         env:
           RETAINED: ${{ needs.build.outputs.retained }}
         run: |

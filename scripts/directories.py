@@ -1,6 +1,7 @@
 """Readable, source-linked pages for the authority files and review inbox."""
 from html import escape
 from tobique import tobique_calendar
+from cga_profile import certificate_panel
 from licence_fees import PATH as FEE_PATH
 from register_views import year_chart
 
@@ -61,6 +62,8 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
         if rid in checks.get("failed_sources",[]):
             sections.append('<p>The latest automated register check failed. The snapshot date above tells you when these records were last checked.</p>')
         sections.append(independent_note(checks, rid))
+        if rid == "cga":
+            sections.append(certificate_panel(reg, link))
         if rid == "mga":
             sections.append('<p>This collection covers selected companies. A missing result cannot establish licence status.</p>'
                             '<p><a href="#decisions">Jump to decisions and notices</a></p>'

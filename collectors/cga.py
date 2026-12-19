@@ -1,8 +1,8 @@
 """Collect the CGA's linked online licence and enforcement registers. Requires pdfplumber."""
-from datetime import datetime, timezone
+from datetime import date, datetime, timezone
 from hashlib import sha256
 from html.parser import HTMLParser
-from http.client import IncompleteRead, RemoteDisconnected
+from http.client import HTTPException, IncompleteRead, RemoteDisconnected
 from io import BytesIO
 import json
 from pathlib import Path
@@ -16,11 +16,13 @@ from urllib.request import Request, urlopen
 
 
 REGISTER = 'https://www.cga.cw/en/133i348441001'
+PDF_DIRECTORY = 'https://gamingcontrol.spin-cdn.com/media/license_registry/'
 OUTPUT = Path(__file__).resolve().parents[1] / 'sources' / 'cga.json'
 DEFAULT_CERTIFICATES = {
     'OGL/2023/174/0082': 'https://cert.cga.cw/token?id=82',
     'OGL/2023/176/0095': 'https://cert.cga.cw/token?id=95',
 }
+CERTIFICATE_URL = re.compile(r'https://cert[.]cga[.]cw/token[?]id=[0-9]+')
 LICENCE_NO = re.compile(r'(?:CGA|OGL)/\d{4}/\d+/\d+')
 
 
@@ -42,8 +44,19 @@ class LinkedDocuments(HTMLParser):
 
     def handle_endtag(self, tag):
         if tag == 'a' and self.href:
-            self.documents[' '.join(''.join(self.label).lower().split())] = urljoin(REGISTER, self.href)
+            label = ' '.join(''.join(self.label).lower().split())
+            url = urljoin(REGISTER, self.href)
+            if label in ('online gaming licenses', 'enforcement register') and self.documents.get(label, url) != url:
+                raise ValueError('Ambiguous CGA document links')
+            self.documents[label] = url
             self.href = None
+
+    def register(self, label, kind):
+        url = self.documents[label]
+        match = re.fullmatch(re.escape(PDF_DIRECTORY) + r'(20[0-9]{6})_\1_' + kind + r'\.pdf', url)
+        if not match:
+            raise ValueError(f'Unexpected CGA document URL for {label}')
+        return url, datetime.strptime(match[1], '%Y%m%d').date().isoformat()
 
 
 class CertificateText(HTMLParser):
@@ -183,7 +196,7 @@ def actions(rows, url):
 
 
 def apply_certificate(item, url, content, observed):
-    if urlsplit(url).scheme != 'https' or urlsplit(url).hostname != 'cert.cga.cw':
+    if not CERTIFICATE_URL.fullmatch(url):
         raise ValueError('Expected an official CGA certificate URL')
     page = CertificateText()
     page.feed(content.decode('utf-8'))
@@ -192,12 +205,16 @@ def apply_certificate(item, url, content, observed):
     status = re.search(r'Application status: ([^.?]+)\. License status: ([^.?]+)\.', text)
     holder = re.search(r'This is to certify that (.+?), a company incorporated .*?Company Number (\d+) '
                        r'.*?since (\d{1,2}/[A-Za-z]{3}/\d{4}) .*?under license number (\S+)', text)
-    if not holder or not status or 'Certificate B2C' not in page.blocks:
+    if (not holder or not status or page.blocks.count('Certificate B2C') != 1
+            or text.count('This is to certify that ') != 1 or text.count('License status: ') != 1
+            or not status[2].strip() or len(status[2]) > 80 or status[2] != status[2].strip()):
         raise ValueError(f'Unrecognised B2C certificate for {permit}')
     entity, registration, since, listed_permit = holder.groups()
     if (entity, registration, listed_permit) != (item['entity'], item['company_registration'], permit):
         raise ValueError(f'CGA certificate identity differs from register for {permit}')
     since = datetime.strptime(since, '%d/%b/%Y').date().isoformat()
+    if since > observed:
+        raise ValueError(f'CGA certificate starts after its observation for {permit}')
     item['register_record_url'] = item['url']
     item['register_status'] = item['status']
     item['issued_date'] = item['date']
@@ -215,16 +232,72 @@ def apply_certificate(item, url, content, observed):
                      f'The roster lists an issue date of {item["issued_date"]} and status {item["register_status"]}.')
 
 
-def collect(certificates):
+def previous_observation(previous, row, url, observed):
+    """Keep dated evidence for the exact same licence, company and certificate only."""
+    permit = row['licence_id']
+    matches = [item for item in previous.get('licences', []) if item.get('licence_id') == permit]
+    if len(matches) != 1 or any(matches[0].get(k) != row[k] for k in ('entity', 'company_registration')):
+        return None, None
+    old = matches[0]
+    checks = [c for c in previous.get('certificate_checks', []) if c.get('licence_id') == permit]
+    if len(checks) == 1 and checks[0].get('url') == url:
+        day, status = checks[0].get('last_verified'), checks[0].get('last_status')
+    elif 'certificate_checks' not in previous and old.get('url') == url and old.get('date_basis') == 'observed':
+        # The first upgrade reads the last successful check from the old overlay.
+        day, status = old.get('date'), old.get('status')
+    else:
+        return None, None
+    try:
+        if (isinstance(status, str) and 0 < len(status.strip()) <= 80
+                and date.fromisoformat(day).isoformat() == day and day <= observed):
+            return day, status
+    except (ValueError, TypeError):
+        pass
+    return None, None
+
+
+def check_certificate(records, permit, url, observed, previous):
+    """A failed supplementary lookup must leave the newly parsed PDF row untouched."""
+    if not LICENCE_NO.fullmatch(permit) or not CERTIFICATE_URL.fullmatch(url):
+        raise ValueError('Invalid CGA certificate configuration')
+    check = dict(licence_id=permit, url=url, state='invalid', last_verified=None,
+                 last_status=None, attempted=observed, reason=None)
+    matches = [i for i, row in enumerate(records) if row['licence_id'] == permit]
+    if len(matches) != 1 or not records[matches[0]]['scope'].startswith('Online gaming · B2C.'):
+        check['reason'] = 'No unique B2C entry in this roster.'
+        return check
+    index = matches[0]
+    candidate = records[index].copy()
+    check['last_verified'], check['last_status'] = previous_observation(previous, candidate, url, observed)
+    try:
+        apply_certificate(candidate, url, download(url), observed)
+    except HTTPError as error:
+        check.update(state='unavailable', reason=f'Certificate service returned HTTP {error.code}.')
+    except (OSError, HTTPException):
+        check.update(state='unavailable', reason='Certificate service could not be reached.')
+    except ValueError:
+        check['reason'] = 'Certificate content, source or holder could not be verified.'
+    else:
+        records[index] = candidate
+        check.update(state='verified', last_verified=observed, last_status=candidate['status'])
+    return check
+
+
+def collect(certificates, previous=None):
+    previous = previous or {}
     observed = datetime.now(timezone.utc).date().isoformat()
     links = LinkedDocuments()
     links.feed(download(REGISTER).decode('utf-8'))
-    lic_url = links.documents['online gaming licenses']
-    act_url = links.documents['enforcement register']
+    lic_url, listed_lic = links.register('online gaming licenses', 'ogl_registry')
+    act_url, listed_act = links.register('enforcement register', 'enforcement_register')
     lic_doc = download(lic_url)
     act_doc = download(act_url)
     lic_edition, lic_rows = extract_document(lic_doc, True)
     act_edition, act_rows = extract_document(act_doc, False)
+    for name, edition, listed in [('licences', lic_edition, listed_lic), ('actions', act_edition, listed_act)]:
+        prior = previous.get('source_versions', {}).get(name, {}).get('as_of')
+        if edition != listed or edition > observed or (prior and edition < prior):
+            raise ValueError(f'Unexpected CGA {name} edition date {edition}')
     licence_records = licences(lic_rows, lic_url, lic_edition)
     action_records = actions(act_rows, act_url)
     requested = {lic['licence_id']: lic for lic in licence_records
@@ -236,13 +309,11 @@ def collect(certificates):
             action['summary'] += (f' The licence roster separately records an operator-requested revocation '
                                   f'effective {voluntary["status_effective_date"]}. The sources do not explain '
                                   'the relationship between these entries.')
-    for permit, cert_url in certificates.items():
-        if urlsplit(cert_url).scheme != 'https' or urlsplit(cert_url).hostname != 'cert.cga.cw':
-            raise ValueError('Expected an official CGA certificate URL')
-        candidates = [item for item in licence_records if item['licence_id'] == permit]
-        if len(candidates) != 1:
-            raise ValueError(f'Expected one CGA licence row for certificate {permit}')
-        apply_certificate(candidates[0], cert_url, download(cert_url), observed)
+    checks = [check_certificate(licence_records, permit, url, observed, previous)
+              for permit, url in certificates.items()]
+    for check in checks:
+        if check['state'] != 'verified':
+            print(f"Supplementary CGA check for {check['licence_id']} · {check['reason']}", flush=True)
     n_permits = len({item['licence_id'] for item in licence_records})
     return dict(
         id='cga', name='Curaçao Gaming Authority', jurisdiction='Curaçao', checked_at=observed,
@@ -254,20 +325,18 @@ def collect(certificates):
                   f'All {len(act_rows)} entries in the {act_edition} enforcement register are included. '
                   'It records selected decisions affecting licence status and excludes other measures. '
                   'Operator-requested withdrawals in the licence register do not create enforcement cases here. '
-                  'Individual CGA certificates are checked for the configured B2C licences. The certificate '
-                  'observation date is shown separately from the original licensing and roster issue dates. '
-                  'Land-based casinos, lottery permits, and certificates are outside this edition.'),
+                  'Individual B2C certificate checks are separate. If a check fails, the licence entry '
+                  'shows the register evidence only. Earlier certificate observations are historical. '
+                  'Land-based casinos and lottery permits are outside this edition.'),
+        certificate_checks=checks,
         licences=licence_records, actions=action_records, licence_certificates=certificates,
         source_versions={'licences': {'as_of': lic_edition, 'url': lic_url, 'sha256': sha256(lic_doc).hexdigest()},
                          'actions': {'as_of': act_edition, 'url': act_url, 'sha256': sha256(act_doc).hexdigest()}})
 
 
 def refresh(output=OUTPUT):
-    certificates = DEFAULT_CERTIFICATES
-    if output.exists():
-        existing = json.loads(output.read_text(encoding='utf-8'))
-        certificates = existing.get('licence_certificates', DEFAULT_CERTIFICATES)
-    records = collect(certificates)
+    existing = json.loads(output.read_text(encoding='utf-8')) if output.exists() else {}
+    records = collect(existing.get('licence_certificates', DEFAULT_CERTIFICATES), existing)
     temp_path = None
     try:
         with NamedTemporaryFile('w', dir=output.parent, encoding='utf-8', delete=False) as pending:

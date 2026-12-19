@@ -9,6 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 from model import ROOT, edition, read
+from cga_profile import certificate_receipt
 
 
 def collect(regulator):
@@ -35,6 +36,8 @@ def collect(regulator):
             if source["id"] != regulator or not source["licences"] or not source.get("checked_at"):
                 raise ValueError("Collector output needs a dated register")
             edition([source])
+            if regulator == 'cga':
+                certificate_receipt(source)
             pending = cached.with_suffix(".tmp")
             shutil.copyfile(captured, pending)
             pending.replace(cached)
@@ -55,6 +58,13 @@ def main():
     previous = read(path) if path.exists() else {}
     receipt = {"last_attempt": timestamp, "failed_sources":[k for k,ok in results.items() if not ok],
                "source_checks": dict(previous.get("source_checks",{}))}
+    # Carry a dated independent review only while that source remains on the
+    # reviewed copy. A later successful collector supersedes the review.
+    prior_notes = {rid:note for rid,note in previous.get("independent_checks",{}).items()
+                   if rid in receipt["failed_sources"] and
+                   note.get("checked_at","") >= receipt["source_checks"].get(rid,"")}
+    if prior_notes:
+        receipt["independent_checks"] = prior_notes
     if previous.get("checked_at"):
         receipt["checked_at"] = previous["checked_at"]
     receipt["source_checks"].update({k:timestamp for k,ok in results.items() if ok})
@@ -74,7 +84,10 @@ def main():
     except (OSError, subprocess.SubprocessError) as error:
         print(f"Retaining warning lists after error: {error}", file=sys.stderr)
         receipt["failed_warning_lists"] = ["domain warnings"]
-    if not any(receipt[key] for key in ("failed_sources", "failed_notice_indexes", "failed_warning_lists")):
+    if "cga" in results:
+        checks = certificate_receipt(read(ROOT/"sources/cga.json"))
+        receipt["failed_certificate_checks"] = [c["licence_id"] for c in checks if c["state"] != "verified"]
+    if not any(receipt.get(key) for key in ("failed_sources", "failed_notice_indexes", "failed_warning_lists", "failed_certificate_checks")):
         receipt["checked_at"] = timestamp
     path.write_text(json.dumps(receipt,indent=2)+"\n",encoding="utf-8")
     print(f"Validated {sum(results.values())} of {len(results)} register imports.")
