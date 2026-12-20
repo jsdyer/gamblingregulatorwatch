@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-20",
   "checked_at": "2026-12-20",
-  "coverage": "The official exports list 2,623 business accounts and 4,497 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,623 business accounts and 4,496 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -25970,21 +25970,6 @@
       "operator_licence": true,
       "start_date": "2016-01-07",
       "end_date": "2024-01-09"
-    },
-    {
-      "entity": "Macmillan Cancer Information Lottery",
-      "licence_id": "044254-N-323043-006",
-      "account_id": "44254",
-      "status": "Surrendered",
-      "date": "2016-01-07",
-      "date_basis": "Activity start date in register",
-      "scope": "Non-Remote — Society Lottery",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/44254",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2016-01-07",
-      "end_date": "2023-12-20"
     },
     {
       "entity": "Macmillan Influencing Cancer Care Lottery",
