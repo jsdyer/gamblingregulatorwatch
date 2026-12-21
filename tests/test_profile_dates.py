@@ -3,7 +3,7 @@ import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from build import link, profile
+from build import link, profile, record_title
 from cga_profile import cga_chronology, cga_summary
 from tobique import tobique_calendar
 from register_views import licence_rows, register_picker, year_chart
@@ -92,6 +92,22 @@ class RecordDates(unittest.TestCase):
         self.assertNotIn("2028-01-03", chart)
 
 class DirectoryTest(unittest.TestCase):
+    def test_record_title_distinguishes_entries_from_actions(self):
+        regs = {"ukgc": {"name": "Gambling Commission", "jurisdiction": "Great Britain",
+                         "checked_at": "2026-12-08"}, "agco": {"jurisdiction": "Ontario, Canada"}}
+        op = {"name": "Example & Co", "actions": [],
+              "licences": [{"regulator": "ukgc", "licence_id": "ABC/123"}]}
+        self.assertEqual(record_title(op, regs, {"ukgc"}), "Example & Co — register entries in Great Britain")
+        summary = profile(op, regs)
+        self.assertIn("Example & Co", summary)
+        self.assertIn("ABC/123", summary)
+        self.assertIn("Source checked 2026-12-08", summary)
+        op["actions"].append({"regulator": "agco"})
+        self.assertEqual(record_title(op, regs, {"agco", "ukgc"}),
+                         "Example & Co — records from Great Britain and Ontario")
+        op["licences"] = []
+        self.assertEqual(record_title(op, regs, {"agco"}), "Example & Co — regulatory notices in Ontario")
+
     def test_regulator_scope_and_escaping(self):
         from directories import operator_directory
         regs = {"mga": {"name": "Malta"}, "other": {"name": "Other"}}
@@ -101,6 +117,9 @@ class DirectoryTest(unittest.TestCase):
         self.assertIn("A &amp; B", html)
         self.assertIn("MGA/1", html)
         self.assertNotIn("OTHER/2", html)
+        ops[0]["actions"].append({"regulator": "other"})
+        self.assertNotIn("Published notices", operator_directory(ops, regs, link, "../../records/", only="mga"))
+        self.assertIn("Published notices", operator_directory(ops, regs, link, "../../records/", only="other"))
 
 
 class CertificateHistory(unittest.TestCase):

@@ -13,6 +13,8 @@ Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakd
 Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due.
 <!-- /coolcode:guide -->
 
+On the Great Britain, Ontario, Kahnawà:ke and Australian authority pages, use **Find a name in these records** to reach a directory scoped to that authority. Its links work without JavaScript. A register entry alone does not imply a published notice or current authorization. Open the dated evidence and follow the link back to the authority to compare coverage.
+
 BML Group Limited’s Malta licence profile links to its historical corporate-registry entry in ICIJ and to the [CoolCode Field Note on Canadian connections in offshore records](https://coolcode.ca/field-notes/reading-offshore-records/). Corporate-registry appearances are stored separately from enforcement data.
 
 On the Tobique profile, type a legal name to see up to five matching entries above the calendar. Search ignores accents, spacing and punctuation. The table contains all matches and remains available without JavaScript. Name matching helps locate possible entries. Verify the company name and class with the Commission before interpreting a date. The separate warning list covers domains.

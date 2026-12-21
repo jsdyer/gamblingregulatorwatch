@@ -15,6 +15,12 @@ def independent_note(checks, rid):
             f'{escape(item["note"])}</p>')
 
 
+def has_name_index(rid, reg):
+    # Other registers already link their records by year, month or name.
+    return (rid not in {"cga", "ksa", "tobique", "mga"} and not reg.get("lookup")
+            and reg["operator_count"] > 0)
+
+
 def write_directories(stage, ed, checks, render_page, link, put, register_rows, schedules, accounts):
     regs = {r["id"]: r for r in ed["regulators"]}
     urls = ["regulators/"]
@@ -50,6 +56,8 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             sections[1] = '<p><strong>'+enc(reg["name"])+'</strong> · '+enc(reg["role"])+'</p>'
         if reg.get("context_url"):
             sections[-1] += " · "+link(reg["context_url"], reg["context_label"])
+        if has_name_index(rid, reg):
+            sections[-1] += " · " + link("#profiles", "Find a name in these records")
         sections[-1] += "</p>"
         if rid in schedules:
             fee = schedules[rid]
@@ -111,6 +119,11 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
             sections.append('</ul>')
         else:
             sections.append('<p id="decisions">This edition contains no reviewed named-entity action for this authority. Enforcement activity may also be unpublished or reported elsewhere.</p>')
+        if has_name_index(rid, reg):
+            sections.append('<h2 id="profiles">Browse names in '+enc(reg["jurisdiction"])+'</h2>'
+                            '<p>Includes register entries and published notices. Appearing here does not establish '
+                            'an enforcement action or a current licence. Open a profile for its dated sources.</p>'
+                            + operator_directory(ed["operators"], regs, link, "../../records/", only=rid))
         sections.append(f'<p>{link("../../#regulators","Open the interactive comparison")} · {link("../","Browse all authorities")}</p>')
         put(stage/route/"index.html",render_page(route,title,description,"".join(sections)))
         cards.append(f'<li>{link("./"+rid+"/",reg["name"])} — {enc(reg["jurisdiction"])}. {reg["licence_count"]:,} licence records and {reg["action_count"]:,} published enforcement records.</li>')
@@ -158,6 +171,13 @@ def operator_directory(operators, regs, link, prefix, only=None):
         if listings:
             detail = [r["name"]+" · "+r["status"]+" · "+r["scope"] for r in listings]
             info = (info + " · " if not only else "") + " / ".join(detail)
+        elif only:
+            labels = []
+            if any(r["regulator"] == only for r in op["licences"]):
+                labels.append("Register")
+            if any(r["regulator"] == only for r in op["actions"]):
+                labels.append("Published notices")
+            info = " · ".join([*labels, *numbers])
         rows.append(f'<li data-authorities="{escape(" ".join(authorities))}">'
                     + link(prefix + op["slug"] + "/", op["name"]) + f'<small>{escape(info)}</small></li>')
     select = ""

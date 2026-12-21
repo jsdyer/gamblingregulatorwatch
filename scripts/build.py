@@ -14,7 +14,7 @@ import revenue
 import duty
 from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
-from directories import independent_note, write_directories, write_notices, operator_directory
+from directories import independent_note, write_directories, write_notices, operator_directory, has_name_index
 from register_views import licence_rows, register_picker
 from cga_profile import cga_chronology, cga_summary, focus_record, certificate_panel, certificate_receipt
 
@@ -72,11 +72,18 @@ def profile(op, regs):
         return answer
     if authorities == {"tobique"} and not op["actions"]:
         return holder_summary(op, regs["tobique"])
-    if len(authorities) == 1 and regs[next(iter(authorities))].get("lookup"):
-        reg = regs[next(iter(authorities))]
-        return reg["jurisdiction"]+" · "+reg["listing_label"]+". "+reg["role"]
-    summary = []
     seal = observed_seal(op)
+    if len(authorities) == 1 and not op["actions"] and not seal:
+        reg = regs[next(iter(authorities))]
+        if reg.get("lookup"):
+            return reg["jurisdiction"]+" · "+reg["listing_label"]+". "+reg["role"]
+        numbers = sorted({row["licence_id"] for row in op["licences"] if row.get("licence_id")})
+        reference = " · "+numbers[0] if len(numbers) == 1 else ""
+        count = len(op["licences"])
+        label = "1 register entry" if count == 1 else f"{count} register entries"
+        checked = f' · Source checked {reg["checked_at"]}' if reg.get("checked_at") else ""
+        return f'{op["name"]}{reference} · {label} from {reg["name"]}{checked}'
+    summary = []
     if seal:
         ref = " (" + seal["licence_id"] + ")" if seal.get("licence_id") else ""
         summary.append(f'The Malta Gaming Authority seal for {op["name"]}{ref} '
@@ -91,14 +98,28 @@ def profile(op, regs):
     return " ".join(summary)
 
 
+def record_title(op, regs, authorities):
+    """Specify coverage without implying a decision or a current licence."""
+    regions = sorted({regs[r]["jurisdiction"].split(", ")[0] for r in authorities})
+    place = " and ".join(regions) if len(regions) <= 2 else f"{len(regions)} jurisdictions"
+    if len(authorities) > 1:
+        return f'{op["name"]} — records from {place}'
+    reg = regs[next(iter(authorities))]
+    if reg.get("lookup"):
+        return f'{op["name"]} — {place} {reg["listing_label"].lower()}'
+    if op["actions"]:
+        label = "register entries and notices" if op["licences"] else "regulatory notices"
+    else:
+        label = "register entries"
+    return f'{op["name"]} — {label} in {place}'
+
+
 def profile_page(op, regs, note, status, schedules):
     summary = profile(op, regs)
     path = "records/" + op["slug"] + "/"
     rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
-    title = op["name"]+" — licence and enforcement records"
     authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
-    if len(authorities) == 1 and regs[next(iter(authorities))].get("lookup"):
-        title = op["name"]+" — "+regs[next(iter(authorities))]["listing_label"]
+    title = record_title(op, regs, authorities)
     checks = []
     for rid in sorted(authorities):
         reg = regs[rid]
@@ -185,8 +206,11 @@ def profile_page(op, regs, note, status, schedules):
     for rid in dict.fromkeys(r["regulator"] for r in op["actions"] + op["licences"]):
         reg = regs[rid]
         authority = link("../../regulators/"+rid+"/",reg["name"])
+        if has_name_index(rid, reg):
+            authority += " · " + link("../../regulators/"+rid+"/#profiles", "Browse names in "+reg["jurisdiction"])
         rows.append(f'<p><strong>{authority}</strong> — {e(reg["coverage"])} {official(reg["enforcement_url"],"Enforcement source") if reg.get("enforcement_url") else ""}</p>')
-    return shell(path, title, summary, "".join(rows))
+    description = summary if op["name"] in summary else op["name"]+" · "+summary
+    return shell(path, title, description, "".join(rows))
 
 
 def render(stage, ed):

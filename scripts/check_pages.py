@@ -12,8 +12,16 @@ assert len(sitemap)==len(set(sitemap))
 # Individual profiles can be opened directly, including ones outside the sitemap.
 icon = root / "favicon.svg"
 assert icon.is_file() and ET.parse(icon).getroot().tag == "{http://www.w3.org/2000/svg}svg"
+seen = {}
 for page in root.rglob("*.html"):
- head = html.fromstring(page.read_bytes().partition(b"</head>")[0])
+ head = html.fromstring(page.read_text().partition("</head>")[0])
+ for field in ("//title", '//meta[@name="description"]/@content'):
+  value = head.xpath("string("+field+")").strip().casefold()
+  assert value, (page,field)
+  key = (field, value)
+  assert key not in seen, (field, page, seen.get(key))
+  seen[key] = page
+
  links = head.xpath('//link[@rel="icon"]/@href')
  assert len(links) == 1 and (page.parent / urlsplit(links[0]).path).resolve() == icon, page
 n=0
@@ -34,4 +42,13 @@ for u in sitemap:
 directory=html.fromstring((root/'records/index.html').read_text())
 assert len(directory.xpath('//ul[@class="record-index"]/li/a'))==len(ed["operators"])
 assert all((root/'records'/op['slug']/'index.html').is_file() for op in ed['operators'])
+# Each record should be reachable from every authority whose evidence it cites.
+for reg in ed['regulators']:
+ rid=reg['id']
+ authority=html.fromstring((root/'regulators'/rid/'index.html').read_text())
+ linked=set(authority.xpath('//a/@href'))
+ for op in ed['operators']:
+  if any(row['regulator']==rid for row in op['licences']+op['actions']):
+   expected='../../records/'+op['slug']+'/'
+   assert expected in linked,(rid,expected)
 print('Verified',n,'sitemap entries and',len(ed['operators']),'directory links; stats',ed['stats'])
