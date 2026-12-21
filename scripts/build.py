@@ -15,7 +15,7 @@ import duty
 from licence_fees import PATH as FEE_PATH, fee_page
 from tobique import holder_summary
 from directories import independent_note, write_directories, write_notices, operator_directory, has_name_index
-from register_views import licence_rows, register_picker
+from register_views import licence_rows, register_picker, collection_overview
 from cga_profile import cga_chronology, cga_summary, focus_record, certificate_panel, certificate_receipt
 
 BASE = "https://coolcode.ca/gamblingregulatorwatch/"
@@ -45,13 +45,19 @@ def dump(path, obj):
 
 def shell(path, title, desc, body):
     root = "../" * path.count("/")
+    styles = ["registers"]
+    if 'class="dossier"' in body:
+        styles.append("profile")
+    elif path.startswith(("records/", "regulators/")):
+        styles.append("directory")
+    links = "".join(f'<link rel="stylesheet" href="{root}{name}.css?v=1">' for name in styles)
     return f'''<!doctype html>
 <html lang="en-CA"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(title)} · {NAME}</title><meta name="description" content="{e(desc)}">
 <link rel="canonical" href="{BASE}{path}"><meta property="og:url" content="{BASE}{path}"><meta property="og:type" content="website"><meta property="og:title" content="{e(title)}"><meta property="og:description" content="{e(desc)}">
-<link rel="stylesheet" href="{root}style.css"><link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=2"><meta name="theme-color" content="#212442">
+<link rel="stylesheet" href="{root}style.css">{links}<link rel="icon" type="image/svg+xml" href="{root}favicon.svg?v=3"><meta name="theme-color" content="#102f39">
 <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script></head>
-<body data-tool-id="gamblingregulatorwatch"><a class="skip" href="#main">Skip to evidence</a>
+<body data-tool-id="gamblingregulatorwatch" data-no-coolcode-discovery><a class="skip" href="#main">Skip to evidence</a>
 <header class="masthead"><div class="wrap masthead-inner record-brand">{link(root, NAME)} {link("https://coolcode.ca/", "CoolCode.ca")}</div></header>
 <main class="wrap profile" id="main">{body}</main>
 <footer class="wrap">{link(root+"records/", "All operator records")} · {link(root+"#coverage", "Sources and coverage")} · {link("https://coolcode.ca/report/?tool=gamblingregulatorwatch", "Report a correction")}</footer></body></html>'''
@@ -116,10 +122,34 @@ def record_title(op, regs, authorities):
 
 def profile_page(op, regs, note, status, schedules):
     summary = profile(op, regs)
+    intro = summary.removeprefix(op["name"] + " · ")
     path = "records/" + op["slug"] + "/"
-    rows = [f'<h1>{e(op["name"])}</h1><p>{e(summary)}</p><p>{link("../../?operator="+op["slug"]+"#operators","Open this operator in the explorer")}</p>']
     authorities = {row["regulator"] for row in op["licences"] + op["actions"]}
     title = record_title(op, regs, authorities)
+    edition = status["edition_date"]
+    jumps = []
+    if op["actions"]:
+        n = len(op["actions"])
+        jumps.append(link("#notices", f"{n} enforcement record" + ("s" if n != 1 else "")))
+    if op["licences"]:
+        n = len(op["licences"])
+        jumps.append(link("#entries", f"{n} register " + ("entry" if n == 1 else "entries")))
+    if op["foreign"]:
+        jumps.append(link("#cross-border", "Cross-border evidence"))
+    jumps.extend([link("#verification", "Source checks"), link("#scope", "Coverage")])
+    rows = [
+        '<div class="dossier" data-no-coolcode-discovery>'
+        '<div class="file-head">'
+        f'<div class="file-meta"><span>Operator record</span><span>Collection · <time datetime="{e(edition)}">{e(edition)}</time></span></div>'
+        f'<h1>{e(op["name"])}</h1><p>{e(intro)}</p>'
+        '<div class="file-utilities">'
+        + link("../../?operator="+op["slug"]+"#operators", "Open this operator in the explorer")
+        + '<button id="copy-citation" type="button" hidden>Copy citation</button>'
+          '<button id="print-record" type="button" hidden>Print record</button></div>'
+          '<div id="citation-response" role="status"></div>'
+          f'<p class="print-ref">{e(BASE+path)}</p></div>'
+          '<nav class="file-nav" aria-label="Evidence on this page">' + ''.join(jumps) + '</nav>'
+    ]
     checks = []
     for rid in sorted(authorities):
         reg = regs[rid]
@@ -127,21 +157,25 @@ def profile_page(op, regs, note, status, schedules):
         warning = ""
         if rid in status.get("failed_sources", []):
             warning = f'<strong>Earlier records retained. The check on {e(status["last_attempt"][:10])} was incomplete.</strong> '
-        checks.append('<p>' + warning + link("../../regulators/"+rid+"/", reg["name"])
-                      + ' · Last successful source check ' + e(checked) + ' · '
-                      + official(reg["register_url"], "Open official register") + '</p>')
+        checks.append('<div class="source-check"><h3>' + link("../../regulators/"+rid+"/", reg["name"])
+                      + '</h3><p class="check-date">Last successful source check <strong>' + e(checked) + '</strong></p>')
+        if warning:
+            checks.append('<p class="file-alert">' + warning + '</p>')
         checks.append(independent_note(status, rid))
+        checks.append('<p class="official">' + official(reg["register_url"], "Open official register") + '</p>')
         if reg.get("context_url"):
             checks.append('<p>'+official(reg["context_url"],reg["context_label"])+'</p>')
-    rows.insert(1, '<aside class="verify-register" aria-label="Verify the dated evidence">'
-                   'Check the official source for current status. The dates below describe this collection.'
-                   + ''.join(checks) + '</aside>')
+        checks.append('</div>')
+    rows.append('<div class="file-columns"><aside class="verify-register" id="verification" aria-label="Verify the dated evidence">'
+                '<h2>Source checks</h2><p>Check the official source for current status. Dates here describe this collection.</p>'
+                + ''.join(checks) + '</aside><div class="file-evidence">')
+    further = []
     applicable = {row["regulator"] for row in op["licences"]} & schedules.keys()
     if applicable:
         links = [link("../../"+FEE_PATH+"#"+rid, schedules[rid]["place"]) for rid in sorted(applicable)]
-        rows.append("<p>Explore public fee examples for "+", ".join(links)+". The example may cover a different activity or licence class. This register does not show the company’s bill.</p>")
+        further.append("<p>Explore public fee examples for "+", ".join(links)+". The example may cover a different activity or licence class. This register does not show the company’s bill.</p>")
     if "ukgc" in applicable:
-        rows.append('<p>UK tax example · <a href="../../remote-gaming-duty/">How does a remote casino split stakes between prizes and duty?</a> Activities vary by licence.</p>')
+        further.append('<p>UK tax example · <a href="../../remote-gaming-duty/">How does a remote casino split stakes between prizes and duty?</a> Activities vary by licence.</p>')
     if authorities == {"tobique"} and op["licences"] and not op["actions"]:
         title = op["name"] + " — Tobique gaming licence records"
         rows.append('<p>' + official(regs["tobique"]["register_url"], "Check the Commission’s current list")
@@ -158,12 +192,13 @@ def profile_page(op, regs, note, status, schedules):
         rows.append(certificate_panel(regs["cga"], link,
                     {row["licence_id"] for row in op["licences"] if row["regulator"] == "cga"}))
         rows.append(cga_chronology(op, regs["cga"], link))
+    context = []
     if op["identity"]:
         identity = op["identity"]
         refs = " · ".join(official(href, f"Identity source {i}") for i, href in enumerate(identity["urls"],1))
-        rows.append(f'<h2>Legal-name match</h2><p>{e(identity["basis"])} {refs}</p>')
+        context.append(f'<h2>Legal-name match</h2><p>{e(identity["basis"])} {refs}</p>')
     if op["foreign"]:
-        rows.append('<h2>Foreign penalty and later licence evidence</h2><p>Each pair names the same legal entity. A later observation establishes its published status on that date. It cannot establish uninterrupted licensing or what a regulator knew.</p><ul>')
+        context.append('<h2 id="cross-border">Foreign penalty and later licence evidence</h2><p>Each pair names the same legal entity. A later observation establishes its published status on that date. It cannot establish uninterrupted licensing or what a regulator knew.</p><ul>')
         pairs = set()
         for pair in op["foreign"]:
             a, l = pair["action"], pair["licence"]
@@ -174,41 +209,88 @@ def profile_page(op, regs, note, status, schedules):
             proof = pair["identity"]
             refs = " · ".join(official(href, f"Source {i}") for i,href in enumerate(proof["urls"],1))
             certified = l.get("status_as_of") or l["date"]
-            rows.append(f'<li>{official(a["url"], regs[a["regulator"]]["name"]+" · "+a["date"])} — {e(a["title"])}. {official(l["url"], regs[l["regulator"]]["name"]+" · "+certified)} — {e(l["status"])} ({e(l["date_basis"])}). <small>{e(proof["basis"])} {refs}</small></li>')
-        rows.append('</ul>')
+            context.append(f'<li>{official(a["url"], regs[a["regulator"]]["name"]+" · "+a["date"])} — {e(a["title"])}. {official(l["url"], regs[l["regulator"]]["name"]+" · "+certified)} — {e(l["status"])} ({e(l["date_basis"])}). <small>{e(proof["basis"])} {refs}</small></li>')
+        context.append('</ul>')
     if op["delays"]:
-        rows.append("<h2>Time to effective revocation</h2>")
+        context.append("<h2>Time to effective revocation</h2>")
         for d in op["delays"]:
             a = d["action"]
             before = " "+official(a["start_url"],"Starting notice") if a.get("start_url") else ""
-            rows.append(f'<p>{d["days"]} days from {e(a["start_basis"])} ({e(a["start_date"])}) to effective revocation ({e(a["effective_date"])}). {official(a["url"],"Decision")}{before}</p>')
+            context.append(f'<p>{d["days"]} days from {e(a["start_basis"])} ({e(a["start_date"])}) to effective revocation ({e(a["effective_date"])}). {official(a["url"],"Decision")}{before}</p>')
     for a in op["actions"]:
         if a.get("start_date") and a.get("interval_end") and a.get("end_basis"):
             n = (date.fromisoformat(a["interval_end"]) - date.fromisoformat(a["start_date"])).days
-            rows.append(f'<h2>Documented case interval</h2><p>{n} days from {e(a["start_basis"])} ({e(a["start_date"])}) to {e(a["end_basis"])} ({e(a["interval_end"])}). {official(a["url"],"Official notice")}</p>')
+            context.append(f'<h2>Documented case interval</h2><p>{n} days from {e(a["start_basis"])} ({e(a["start_date"])}) to {e(a["end_basis"])} ({e(a["interval_end"])}). {official(a["url"],"Official notice")}</p>')
     if op["actions"]:
-        rows.append(f'<h2>Published enforcement records</h2><p>{op["case_count"]} distinct qualifying case outcome(s) within the included sources. Multiple decisions can concern different conduct.</p>')
+        cases = op["case_count"]
+        label = 'outcome' if cases == 1 else 'outcomes'
+        rows.append(f'<h2 id="notices">Published enforcement records</h2>'
+                    f'<p>{cases} distinct qualifying case {label} within the included sources. Multiple decisions can concern different conduct.</p>')
         for a in op["actions"]:
-            rows.append(f'<article><h3>{e(a["title"])}</h3><p>{e(regs[a["regulator"]]["name"])} · {e(a["date"])} · {e(a["status"])}</p><p>{e(action_text(a))}</p><p>{official(a["url"],"Read the official record")}</p></article>')
+            reg = regs[a["regulator"]]
+            extra = ''
+            if a.get("effective_date"):
+                extra += '<p>Effective date · ' + e(a["effective_date"]) + '</p>'
+            if a.get("licence_id"):
+                extra += '<p>Licence · ' + e(a["licence_id"]) + '</p>'
+            rows.append(f'<article class="file-notice" id="action-{e(a["id"])}">'
+                        f'<div class="file-label">{e(reg["jurisdiction"])} · {e(a["type"])}</div>'
+                        f'<h3>{e(a["title"])}</h3><p>{e(reg["name"])}</p>'
+                        f'<p class="file-date"><time datetime="{e(a["date"])}">{e(a["date"])}</time> · {e(a.get("date_basis") or "Record date")}</p>'
+                        + extra + f'<p class="file-status">{e(a["status"])}</p><p>{e(action_text(a))}</p>'
+                        f'<p class="official">{official(a["url"],"Read the official record")}</p></article>')
     if op["licences"]:
-        rows.append('<h2>Register entries</h2><ul>' if any(regs[r].get('lookup') for r in authorities) else '<h2>Licence records</h2><ul>')
-        for l in op["licences"]:
-            detail = " · ".join(str(x) for x in [l.get("name"), l.get("scope"), l.get("licence_id"), l.get("date"), l.get("date_basis"), ("Source effective "+l["status_as_of"]) if l.get("status_as_of") else None] if x)
-            rows.append(f'<li><strong>{e(regs[l["regulator"]]["name"])}</strong> — {e(l["entity"])} · {e(l["status"])}. {e(detail)}. {official(l["url"],"Licensing source")}</li>')
+        title_text = 'Register entries' if any(regs[r].get('lookup') for r in authorities) else 'Licence records'
+        rows.append(f'<h2 id="entries">{title_text}</h2>')
+        total = len(op["licences"])
+        if total >= 3:
+            rows.append('<details class="entry-guide"><summary>Jump to a register entry</summary><ol>')
+            for i, item in enumerate(op["licences"], 1):
+                label = item.get("name") or item.get("scope") or item.get("licence_id") or item["entity"]
+                rows.append("<li>" + link(f"#entry-{i}", label) + "</li>")
+            rows.append("</ol></details>")
+        rows.append('<ul class="file-entries">')
+        for i, item in enumerate(op["licences"], 1):
+            reg = regs[item["regulator"]]
+            fields = [
+                ("Named entity", item["entity"]),
+                ("Listed name", item.get("name")),
+                ("Trading names", ", ".join(item.get("trading_names") or [])),
+                ("Licence number", item.get("licence_id")),
+                ("Company registration", item.get("company_registration")),
+                ("Scope", item.get("scope")),
+                ("Recorded status", item["status"]),
+                ("Record date", item["date"] + " · " + item["date_basis"]),
+                ("Source effective", item.get("status_as_of")),
+                ("Start date", item.get("start_date") if item["date_basis"] != "Activity start date in register" else None),
+                ("End date", item.get("end_date")),
+                ("Listed expiry", item.get("expiry_date")),
+                ("Status took effect", item.get("status_effective_date")),
+            ]
+            detail = "".join(f'<dt>{e(key)}</dt><dd>{e(value)}</dd>' for key, value in fields if value)
+            position = f"{i} of {total} · " if total > 1 else ""
+            rows.append(f'<li id="entry-{i}"><div class="file-label">' + position + e(reg["jurisdiction"]) + '</div>'
+                        f'<h3>{e(reg["name"])}</h3><dl>{detail}</dl>'
+                        f'<p class="official">{official(item["url"],"Licensing source")}</p></li>')
         rows.append("</ul>")
+    rows.extend(context)
     if any(a.get("id") == "kgc-true-north-revocation" for a in op["actions"]):
         rows.append('<p>'+link("https://coolcode.ca/domain-biography/records/truenorth-bet/", "Explore the dated TrueNorth.bet domain history")+'</p>')
     if note:
         rows.append(f'<h2>Historical company record</h2><p>{e(note["summary"])} {official(note["source"],"Original ICIJ entry")} · {official(note["url"],note["title"])}.</p>')
         if trail := note.get("trail"):
             rows.append(f'<p>{official(trail["url"], trail["title"])} in Offshore Records Atlas.</p>')
-    rows.append("<h2>Coverage for this profile</h2>")
+    rows.append('<h2 id="scope">Coverage for this profile</h2>')
     for rid in dict.fromkeys(r["regulator"] for r in op["actions"] + op["licences"]):
         reg = regs[rid]
         authority = link("../../regulators/"+rid+"/",reg["name"])
         if has_name_index(rid, reg):
             authority += " · " + link("../../regulators/"+rid+"/#profiles", "Browse names in "+reg["jurisdiction"])
         rows.append(f'<p><strong>{authority}</strong> — {e(reg["coverage"])} {official(reg["enforcement_url"],"Enforcement source") if reg.get("enforcement_url") else ""}</p>')
+    if further:
+        rows.append('<div class="file-further"><h2>Related examples</h2>' + "".join(further) + '</div>')
+    rows.append('<p class="file-top">'+link("#main","Back to the operator record ↑")+'</p></div></div></div>'
+                '<script defer src="../../profile.js?v=1"></script>')
     description = summary if op["name"] in summary else op["name"]+" · "+summary
     return shell(path, title, description, "".join(rows))
 
@@ -289,7 +371,13 @@ def render(stage, ed):
     if not all(html.count(slot) == 1 for slot in ("{{REGISTER_PICKER}}", "{{FEATURE}}")):
         raise ValueError("Missing source picker or featured evidence slot")
     html = html.replace("{{REGISTER_PICKER}}", register_picker(ed["regulators"], register_rows, link, schedules, status.get("failed_sources", [])))
+    explorer = read(ROOT/"config/explorer.json")
+    for option in ("operators_per_page", "actions_per_page", "suggestions", "suggested_regulators"):
+        if type(explorer.get(option)) is not int or explorer[option] < 1:
+            raise ValueError("Expected a positive integer for " + option)
+    html = html.replace("{{EXPLORER}}", e(json.dumps(explorer, separators=(",", ":"))))
     html = html.replace("{{FEATURE}}", featured_record)
+    html = html.replace("{{COLLECTION}}", collection_overview(ed, status))
     # Keep the expected lists available when the separate warning file cannot load.
     lists = {rid: {"source": source["source"], "checked_at": source["checked_at"],
                    "total": len(source["items"])} for rid, source in warnings.items()}

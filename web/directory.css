@@ -1,0 +1,108 @@
+/* Operator and warning directories. The complete public index works without scripting. */
+.directory-search, .host-filter {
+  --field-line: #92a9a2;
+  display:grid;
+  gap:.8rem 1rem;
+  align-items:end;
+  min-width:0;
+  margin:1.2rem 0 .9rem;
+  padding:clamp(.9rem,2.4vw,1.4rem);
+  background:#fffefa;
+  border:1px solid var(--line);
+  border-top:3px solid var(--navy);
+  border-radius:.8rem;
+  box-shadow:0 .3rem 1rem #102f3906;
+}
+.directory-search {grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.4fr) auto}
+.directory-search label {min-width:0;font-size:.88rem}
+.directory-input {grid-column:span 2}
+.directory-search label:has(#authority-filter) {grid-column:span 2}
+.directory-search:not(:has(#authority-filter)) .directory-input {grid-column:1/-1}
+.directory-search:not(:has(#evidence-filter)) .directory-input {grid-column:span 2}
+.directory-search label:has(#evidence-filter) {grid-column:span 2}
+.directory-search :is(input,select),.host-filter :is(input,select) {
+  border-radius:.45rem; border:1px solid var(--field-line);padding:.6rem .65rem;
+  background:#fff; min-height:44px; font:400 1rem/1.3 var(--sans);margin:0;
+  text-overflow:ellipsis;
+}
+.directory-search .directory-input input,.host-filter #warning-host {
+  padding-left:2.25rem;
+  background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23076456' stroke-width='2'%3E%3Ccircle cx='10' cy='10' r='7'/%3E%3Cpath d='m15 15 6 6'/%3E%3C/svg%3E") .65rem center/1.09rem no-repeat;
+}
+.directory-search :is(input,select):focus-visible,.host-filter :is(input,select):focus-visible {outline:3px solid var(--accent);outline-offset:2px}
+.directory-search button,.host-filter button {min-height:44px;border-radius:.45rem;background:var(--accent);border:1px solid var(--accent);color:#fff}
+.directory-search button,.host-filter button.quiet {color:var(--accent);background:#fff;border:1px solid var(--field-line)}
+.directory-search p,.host-filter #host-help {grid-column:1/-1;margin:0}
+.directory-guide p,.warning-page #warning-results:not(:empty) {font-weight:700;font-size:.96rem;line-height:1.45}
+.directory-search #directory-source {font-size:.88rem}
+.private-filter {font-size:.84rem;color:var(--muted);font-weight:400}
+#operator-filter, #warning-host {scroll-margin:5.5rem}
+.directory-guide {
+  position:sticky;top:0;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;
+  align-items:center;gap:.8rem;background:var(--paper);min-height:48px;padding:.14rem .25rem;
+  border-bottom:2px solid var(--navy)
+}
+.directory-guide .directory-top {font-size:.9rem;font-weight:700;padding:.72rem 0;text-underline-offset:.19em}
+.directory-list a,.warning-page td a {scroll-margin-top:5.5rem}
+.record-index {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:0 1.8rem;border:0;columns:auto;margin:0 0 1.5rem;list-style:none
+}
+.profile .record-index>li {min-width:0;margin:0;padding:.9rem .25rem;border-top:1px solid var(--line);border-bottom:0;overflow-wrap:anywhere}
+.record-index>li>a {font-weight:700;font-size:1.02rem;display:block;line-height:1.38;text-decoration:underline;text-decoration-thickness:1px;text-decoration-color:#8cafa9;text-underline-offset:.19em}
+.record-index>li>a:is(:hover,:focus-visible) {text-decoration-color:var(--accent);text-decoration-thickness:2px}
+.record-index>li>small {margin-top:.4rem;font-size:.88rem;line-height:1.46}
+.record-index>li>small+small {padding-top:.35rem;border-top:1px dashed var(--line)}
+.profile .warning-page h1 {font-size:clamp(2rem,4.75vw,3.6rem);letter-spacing:-.046em;line-height:1.08;max-width:28ch}
+.profile .warning-page h1+p {font-size:1rem}
+.host-filter {grid-template-columns:minmax(0,1fr) auto auto;gap:.65rem}
+.host-filter>label[for] {grid-column:1/-1;margin-bottom:-.38rem}
+.host-filter:has(#warning-year) {grid-template-columns:minmax(0,2fr) minmax(0,1fr) auto auto}
+.host-filter:has(#warning-year):has(#warning-status) {grid-template-columns:minmax(0,1.7fr) minmax(0,1fr) minmax(0,1.15fr) auto auto}
+#warning-host[aria-invalid=true] {border-color:#995021;background-color:#fff5ea}
+.warning-page #warning-results {overflow-wrap:anywhere}
+.warning-page>#warning-results:not(:empty) {margin:.85rem 0 1rem}
+.warning-page #warning-results article {margin:.75rem 0;padding:1.12rem;border-radius:.45rem;border-left:4px solid #ba8740;font-weight:400}
+.warning-page #warning-results article h2 {font:700 1.12rem/1.38 var(--sans);margin:0 0 .32rem;padding:0;border:0}
+.warning-page #warning-results article a {display:inline-block;margin-top:.4rem;font-weight:700}
+.warning-guide {font-size:.93rem;max-width:75ch}
+.warning-lists {list-style:none;margin:1rem 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.warning-lists li,.profile .warning-lists li+li {margin:0;padding:1rem 1.12rem;background:var(--surface);border:1px solid var(--line);border-radius:.65rem}
+.warning-lists a {font-size:1.12rem;font-weight:700}
+.warning-lists small {display:block;color:var(--muted);margin:.35rem 0 .5rem;font-size:.86rem}
+.warning-lists p {font-size:.92rem}
+#warning-table {font-size:.93rem;line-height:1.4}
+#warning-table thead th:first-child {width:40%}
+#warning-table tbody th {font-weight:700}
+#warning-table td:nth-child(2) {font-variant-numeric:tabular-nums}
+#warning-table td a {margin:0}
+@media(max-width:870px){
+  .host-filter:has(#warning-year):has(#warning-status) {grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto auto}
+  .host-filter:has(#warning-status) #warning-host {grid-column:1/-1}
+}
+@media(max-width:690px){
+  .profile .warning-page h1 {font-size:2rem}
+  .directory-search,.host-filter,.host-filter:has(#warning-year),.host-filter:has(#warning-year):has(#warning-status){
+    grid-template-columns:repeat(2,minmax(0,1fr));gap:.62rem
+  }
+  .directory-search label:has(#initial-filter) {grid-column:span 1}
+  .directory-search label:has(#evidence-filter),.directory-search:not(:has(#evidence-filter)) label:has(#initial-filter) {grid-column:span 1}
+  .directory-search:has(#evidence-filter) #clear-directory,.host-filter #warning-host,.host-filter:not(:has(#warning-status)) label:has(#warning-year) {grid-column:1/-1}
+  .directory-guide p,.directory-guide .directory-top,.warning-page .directory-guide #warning-results:not(:empty) {font-size:.87rem}
+  .directory-search button,.host-filter button {font-size:.9rem;padding-inline:.4rem}
+  .record-index,.warning-lists {grid-template-columns:minmax(0,1fr)}
+  #warning-table,#warning-table tbody {display:block}
+  #warning-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #warning-table tr {display:grid;grid-template-columns:1fr 1fr;gap:.38rem;padding:.9rem;border:1px solid var(--line);border-radius:.53rem;margin:.58rem 0;background:var(--surface)}
+  #warning-table tbody :is(th,td) {padding:0;border:none;min-width:0}
+  #warning-table td::before {content:attr(data-label);font-size:.81rem;color:var(--muted);display:block}
+  #warning-table tbody th,#warning-table td:last-child {grid-column:1/-1}
+  #warning-table td a {padding:.52rem .25rem .15rem 0;font-weight:700}
+}
+@media(max-width:360px) {
+  .host-filter:has(#warning-status) :is(label,input) {grid-column:1/-1}
+  .directory-search label:has(#evidence-filter),.directory-search label:has(#initial-filter),.directory-search #clear-directory {grid-column:1/-1}
+}
+@media(max-height:420px),print {
+  .directory-guide {position:static}
+}

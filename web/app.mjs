@@ -1,11 +1,16 @@
+import {websiteHost,normalize,indexRecord,matchDetails,chosenPair,pairURL} from "./lookup-model.mjs";
+import {setupFinder} from "./finder.mjs";
+import {startActions} from "./actions.mjs";
+const index=new Map();
+export {websiteHost};
 const element = id => document.getElementById(id);
 const number = new Intl.NumberFormat('en-CA');
-const pageSize = 24;
+let pageSize, settings;
 let edition;
 let regulators;
 let operators;
 let filtered = [];
-let visible = pageSize;
+let visible;
 let selected = '';
 let missingLinkedProfile = false;
 
@@ -46,10 +51,6 @@ function dateOnly(value) {
 
 function count(n, singular, plural = singular + 's') {
   return number.format(n) + ' ' + (n === 1 ? singular : plural);
-}
-
-function normalize(value) {
-  return String(value || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('en-CA').trim();
 }
 
 function authorityName(id) {
@@ -115,9 +116,10 @@ export function matchesRecord(operator, recordType, regId = '') {
 export function licenceMatch(operator, query, regulator = '') {
   const term = normalize(query);
   if (!term) return undefined;
-  return operator.licences.find(record =>
+  const hits = operator.licences.filter(record =>
     (!regulator || record.regulator === regulator) &&
     normalize(record.licence_id).includes(term));
+  return hits.find(record => normalize(record.licence_id)===term) || hits[0];
 }
 
 function findOperators() {
@@ -126,18 +128,34 @@ function findOperators() {
   const recordType = element('record-filter').value;
   const regulatorMatch = [...regulators.values()].filter(reg => query && [reg.id, reg.name, reg.jurisdiction].some(value => normalize(value).includes(query)));
   const matchingIds = new Set(regulatorMatch.map(reg => reg.id));
-  const match = (operator, id) => {
-    const authorities = membership(operator);
-    if (id && !authorities.has(id)) return false;
-    if (query && !normalize(operator.name).includes(query) && !otherNames(operator).some(name => normalize(name).includes(query)) &&
-        ![...authorities].some(key => matchingIds.has(key)) && !licenceMatch(operator, query, id)) return false;
-    return matchesRecord(operator, recordType, id);
+  const ranks=new Map();
+  const match=(operator,id)=>{
+    const info=matchDetails(index.get(operator),query,matchingIds,id);
+    if (!info || !matchesRecord(operator,recordType,id)) return false;
+    if (id===regId) ranks.set(operator,info.rank);
+    return true;
   };
-  const candidates = operators.filter(operator => match(operator, ''));
-  filtered = regId ? candidates.filter(operator => match(operator, regId)) : candidates;
+  const candidates=operators.filter(operator=>match(operator,''));
+  filtered=regId ? candidates.filter(operator=>match(operator,regId)) : candidates;
+  const order=element('sort-operators').value;
+  if (order==='relevance' && query) filtered.sort((a,b)=>ranks.get(a)-ranks.get(b));
+  if (order==='actions') {
+    const total=op=>regId ? op.actions.filter(r=>r.regulator===regId).length : op.actions.length;
+    filtered.sort((a,b)=>total(b)-total(a));
+  }
+  for (const button of element('chosen-filters').querySelectorAll('button')) {
+    button.setAttribute('aria-pressed',String(button.dataset.filter===recordType));
+  }
+  const note = element('evidence-note');
+  note.textContent = ({
+    repeat:'At least two distinct eligible cases for the same entity. Several publications can refer to one case.',
+    foreign:'A current licence in this edition and an earlier penalty in another jurisdiction. Check both records on the profile.',
+    licences:'A register entry can describe a licence, a site, a casino or a platform. Some sources publish no licence number.'
+  })[recordType] || '';
+  note.hidden=!note.textContent;
   renderAuthorities(candidates, match, regId, !!(query || recordType));
   renderRegulatorMatches(regulatorMatch.filter(reg => !regId || reg.id === regId));
-  element('reset').hidden = !(query || regId || recordType);
+  element('reset').hidden = !(query || regId || recordType || order!=='relevance');
   visible = pageSize;
   renderList();
 }
@@ -195,11 +213,20 @@ function renderList() {
     const body = node('div');
     const title = node('h3');
     title.append(localLink(operator.name, profileURL(operator)));
-    const regulatorNames = [...membership(operator)].map(authorityName).join(' · ');
-    const counts = [count(operator.licences.length, 'register entry', 'register entries'), count(operator.actions.length, 'published action')].join(' · ');
-    body.append(title, node('p', [counts, regulatorNames].filter(Boolean).join(' · ')));
+    const ids=[...membership(operator)];
+    const regulatorNames=ids.map(authorityName).join(' · ');
+    const counts = [count(operator.licences.length, 'register entry', 'register entries'), ids.every(id=>regulators.get(id)?.lookup) ? 'Actions outside this collection' : count(operator.actions.length, 'published action')].join(' · ');
+    body.append(title,node('p',regulatorNames,'authority-names'),node('p',counts,'operator-counts'));
+    const retained=element('authority-counts').dataset.retained.split(' ');
+    for (const id of ids.filter(key=>retained.includes(key))) {
+      const reg=regulators.get(id);
+      body.append(node('p',reg.jurisdiction+' · Earlier register retained from '+dateOnly(reg.checked_at),'record-note'));
+    }
+    if (operator.licences.some(lic=>regulators.get(lic.regulator)?.certificate_checks?.some(item=>item.licence_id===lic.licence_id && item.state!=='verified'))) {
+      body.append(node('p','Individual certificate check incomplete. Check the issuing authority.','record-note'));
+    }
     const query = normalize(element('query').value);
-    const alias = query && otherNames(operator).find(name => normalize(name).includes(query));
+    const alias = query && matchDetails(index.get(operator),query,new Set(),element('regulator-filter').value)?.alias;
     if (alias) body.append(node('p', 'Source-listed name or site: ' + alias));
     const licence = licenceMatch(operator, query, element('regulator-filter').value);
     if (licence) {
@@ -272,10 +299,17 @@ function selectOperator(operator, focus, updateURL = true) {
   const header = node('div', undefined, 'preview-heading');
   header.append(node('h3', operator.name), closeButton());
   box.replaceChildren(header);
+  const dates=node('div',undefined,'preview-checks');
+  const retained=element('authority-counts').dataset.retained.split(' ');
+  for (const id of membership(operator)) {
+    const reg=regulators.get(id);
+    dates.append(localLink(reg.jurisdiction+' · '+(retained.includes(id)?'Earlier register retained':'Checked')+' '+dateOnly(reg.checked_at),'./regulators/'+id+'/'));
+  }
+  box.append(dates);
   const names = otherNames(operator);
   if (names.length) box.append(node('p', 'Names, sites and organizations in the source records · ' + names.join(' · '), 'meta'));
   displayRecords(box, 'Register entries', operator.licences, licence =>
-    [authorityName(licence.regulator), licence.name, licence.status, regulators.get(licence.regulator)?.lookup && licence.scope, licence.date && [licence.date_basis, dateOnly(licence.date)].filter(Boolean).join(' '), licence.licence_id].filter(Boolean).join(' · '),
+    [authorityName(licence.regulator), licence.name, licence.licence_id, licence.status, regulators.get(licence.regulator)?.lookup && licence.scope, licence.date && [licence.date_basis, dateOnly(licence.date)].filter(Boolean).join(' ')].filter(Boolean).join(' · '),
   'Official record');
   for(const lic of operator.licences) {
     if(lic.regulator==='cga' && regulators.get('cga')?.certificate_checks?.some(c=>c.licence_id===lic.licence_id && c.state!=='verified')) {
@@ -375,8 +409,21 @@ function renderComparison() {
   const body = node('tbody');
   const each = (name, fn) => comparisonRow(body, name, first, second, fn);
   each('Jurisdiction', r => r.jurisdiction);
+  each('Register checked', r => {
+    const cell=node('div');
+    const retained=element('authority-counts').dataset.retained.split(' ').includes(r.id);
+    cell.append(localLink(dateOnly(r.checked_at)+' · Source details','./regulators/'+r.id+'/'));
+    if (retained) cell.append(node('p','Earlier records retained after an incomplete check.','record-note'));
+    if (r.certificate_checks?.some(c=>c.state!=='verified')) cell.append(node('p','Individual certificate checks incomplete.','record-note'));
+    return cell;
+  });
   each('Role', r => r.role);
-  each('Named entities in this edition', r => r.operator_count);
+  each('Named entities in this edition', r => {
+    const b=node('button',number.format(r.operator_count)+' · Find operators','quiet');
+    b.type='button';
+    b.onclick=()=>searchFromOpening('',r.id,'');
+    return b;
+  });
   each('Register entries included', r => r.listing_label ? r.licence_count + ' · ' + r.listing_label : r.licence_count);
   each('Published action records', r => r.lookup ? 'Outside this collection' : r.action_count);
   each('Distinct eligible cases', r => r.lookup ? 'Outside this collection' : r.case_count);
@@ -387,6 +434,11 @@ function renderComparison() {
   each('Coverage', r => textFor(r.coverage));
   each('Official sources', officialLinks);
   table.replaceChildren(header, body);
+  for (const line of body.rows) {
+    line.cells[1].dataset.label=first.jurisdiction;
+    line.cells[2].dataset.label=second?.jurisdiction || 'No second regulator';
+  }
+  element('copy-status').replaceChildren();
   element('comparison-note').textContent = 'Repeat counts use distinct eligible cases for the same entity. Documented intervals use the dates available for individual cases. Source periods and denominators can differ, so these figures cannot establish which regulator acts faster or more often.';
 }
 
@@ -415,6 +467,7 @@ function filtersChanged() {
 }
 
 function searchFromOpening(query, regulator, recordType) {
+  element('sort-operators').value='relevance';
   element('query').value = query;
   element('regulator-filter').value = regulator;
   element('record-filter').value = recordType;
@@ -422,19 +475,6 @@ function searchFromOpening(query, regulator, recordType) {
   element('operators-title').tabIndex = -1;
   element('operators-title').focus({preventScroll:true});
   element('operators').scrollIntoView({block:'start'});
-}
-
-// Never navigate to the visitor's URL or put it into browser history.
-export function websiteHost(value) {
-  const raw = String(value || '').trim();
-  if (!raw || /[\\\s]/.test(raw)) return '';
-  try {
-    const url = new URL(raw.includes('://') ? raw : 'https://'+raw);
-    if (!['http:','https:'].includes(url.protocol) || url.username || url.password) return '';
-    const host = url.hostname.toLowerCase().replace(/\.$/,'').replace(/^www\./,'');
-    if (host.length>253 || !host.includes('.') || /^\d+(\.\d+)+$/.test(host)) return '';
-    return host.split('.').every(label=>/^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label)) ? host : '';
-  } catch { return ''; }
 }
 
 export function listedWebsites(people) {
@@ -546,11 +586,21 @@ function enableWebsiteCheck() {
   const retained=new Set(element('authority-counts').dataset.retained.split(' '));
   const expected=JSON.parse(sources.dataset.lists || '{}');
   let warnings, searched='';
-  function example(label,host) {
+  function example(label,host,shortcut) {
     if (!host) return;
     const button=node('button',label,'quiet');
     button.type='button';
     button.onclick=()=>{input.value=host;form.requestSubmit();};
+    if (shortcut) {
+      const sample=element(shortcut);
+      sample.hidden=false;
+      sample.onclick=()=>{
+        element('quick-query').value='';
+        element('quick-error').hidden=true;
+        button.click();
+        element('website-check').scrollIntoView({block:'start'});
+      };
+    }
     element('site-examples').append(button);
   }
   function show() {
@@ -583,11 +633,17 @@ function enableWebsiteCheck() {
         notices.append(line);
       }
     }
+    listings.dataset.found=String(!!found.length);
+    notices.dataset.found=String(!!matches.length);
     cards.append(listings,notices);
     const search=node('button','Also search operator names for '+searched,'quiet');
     search.type='button';
     search.onclick=()=>searchFromOpening(searched,'','');
-    output.replaceChildren(node('h3',searched),cards,
+    const basis=checkedLists.length<scope.lists.length ? 'Warning coverage incomplete' :
+      matches.length ? 'Published warning found' : found.length ? 'Register listing found' : 'No exact match · status unknown';
+    const finding=node('p',basis,'finding');
+    finding.dataset.state=matches.length?'notice':checkedLists.length<scope.lists.length?'partial':'neutral';
+    output.replaceChildren(node('h3',searched),finding,cards,
       node('p','A missing match leaves the site’s status unknown. A listing covers the named jurisdiction and date. Check the regulator’s current record before relying on it.'));
     const manualOpen=sources.querySelector('details')?.open;
     sources.replaceChildren(node('h3','Where did we look?'),
@@ -612,11 +668,15 @@ function enableWebsiteCheck() {
     searched=websiteHost(input.value);
     if (!searched) output.textContent='Enter a website such as example.ca without a username or password.';
     else { input.value=searched; show(); }
+    element('clear-host').hidden=false;
     output.focus({preventScroll:true});
   });
   input.addEventListener('input',clear);
+  element('clear-host').onclick=()=>{
+    clear();input.value='';element('clear-host').hidden=true;input.focus();
+  };
   form.hidden=false;
-  example('Try a register entry',(sites.find(item=>item.record.regulator==='aglc') || sites[0])?.host);
+  example('Try a register entry',(sites.find(item=>item.record.regulator==='aglc') || sites[0])?.host,'example-site');
   example('Try an unlisted example','example.invalid');
   fetch('./data/warnings.json').then(response=>{
     if (!response.ok) throw Error();
@@ -625,24 +685,13 @@ function enableWebsiteCheck() {
     warnings=data || null;
     const usable=websiteCoverage(edition.regulators,sites,retained,expected,warnings,'').lists.filter(row=>row.scanned);
     const list=usable.find(row=>row.id==='tobique') || usable[0];
-    if (list) example('Try a published warning',websiteHost(warnings[list.id].items.find(item=>websiteHost(item.host)).host));
+    if (list) example('Try a published warning',websiteHost(warnings[list.id].items.find(item=>websiteHost(item.host)).host),'example-warning');
     show();
   }).catch(()=>{warnings=null;show();});
 }
 
 function enableSearchShortcuts() {
-  const quick = element('quick-search');
-  quick.addEventListener('submit', event => {
-    event.preventDefault();
-    const value = element('quick-query').value.trim();
-    if (websiteHost(value)) {
-      element('site-input').value=value;
-      element('quick-query').value='';
-      element('site-form').requestSubmit();
-      element('website-check').scrollIntoView({block:'start'});
-    } else searchFromOpening(value, '', '');
-  });
-  quick.hidden = false;
+  setupFinder({index,regulators,settings,search:searchFromOpening,preview:selectOperator});
   for (const panel of document.querySelectorAll('[data-source-panel]')) {
     const id = panel.dataset.sourcePanel;
     const actions = node('div', undefined, 'register-actions');
@@ -653,6 +702,17 @@ function enableSearchShortcuts() {
       button.type = 'button';
       button.addEventListener('click', () => searchFromOpening('', id, type));
       actions.append(button);
+    }
+    if (regulators.size>1) {
+      const compare=node('button','Compare','quiet');
+      compare.type='button';
+      compare.onclick=()=>{
+        element('compare-a').value=id;
+        element('compare-a').dispatchEvent(new Event('change'));
+        element('regulators').scrollIntoView({block:'start'});
+        element('compare-b').focus({preventScroll:true});
+      };
+      actions.append(compare);
     }
     panel.append(actions);
   }
@@ -668,18 +728,92 @@ function enableRegisterPicker() {
       for (const choice of buttons) choice.removeAttribute('aria-current');
       button.setAttribute('aria-current', 'true');
       for (const panel of panels) panel.hidden = panel.dataset.sourcePanel !== button.dataset.source;
+      if (matchMedia('(max-width:760px)').matches) {
+        document.querySelector('.source-panel').scrollIntoView({block:'nearest'});
+      }
     });
+  }
+}
+
+function setupResearch() {
+  const first=element('compare-a'), second=element('compare-b');
+  const pair=chosenPair(new URLSearchParams(location.search).get('compare'),regulators);
+  if (pair) [first.value,second.value]=pair;
+  const swap=element('swap-regulators'), copy=element('copy-compare'), status=element('copy-status');
+  swap.hidden=copy.hidden=regulators.size<2;
+  swap.onclick=()=>{
+    [first.value,second.value]=[second.value,first.value];
+    renderComparison();
+  };
+  const url=()=>pairURL(location.href,first.value,second.value);
+  copy.onclick=async()=>{
+    const target=url();
+    try {
+      await navigator.clipboard.writeText(target);
+      if (target===url()) status.textContent='Comparison link copied.';
+    } catch {
+      if (target!==url()) return;
+      const field=node('input');
+      field.readOnly=true;
+      field.value=target;
+      field.setAttribute('aria-label','Comparison link');
+      status.replaceChildren(field);
+      field.select();
+    }
+  };
+  element('print-compare').onclick=()=>{
+    document.body.classList.add('print-comparison');
+    window.addEventListener('afterprint',()=>document.body.classList.remove('print-comparison'),{once:true});
+    window.print();
+  };
+  const shortcuts=element('chosen-filters');
+  const labels={'':'All records',licences:'Register entries',actions:'Published actions',repeat:'Repeat cases',foreign:'Cross-border matches'};
+  for (const {value,text} of element('record-filter').options) {
+    const button=node('button',labels[value] || text);
+    button.title=text;
+    button.type='button';
+    button.dataset.filter=value;
+    button.onclick=()=>{element('record-filter').value=value;filtersChanged();};
+    shortcuts.firstElementChild.append(button);
+  }
+  shortcuts.hidden=false;
+  element('sort-operators').onchange=filtersChanged;
+  const total=key=>document.querySelector('[data-total="'+key+'"]');
+  for (const [key,filter] of [['operators',''],['entries','licences']]) {
+    const link=total(key);
+    link.href='#operators';
+    link.onclick=event=>{
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      searchFromOpening('','',filter);
+    };
+  }
+  startActions(edition,settings.actions_per_page);
+  if (!element('actions').hidden) {
+    document.querySelector('.action-route').hidden=false;
+    total('actions').href='#actions';
   }
 }
 
 async function start() {
   enableRegisterPicker();
+  settings=JSON.parse(element('main').dataset.explorer);
+  pageSize=visible=settings.operators_per_page;
+  // Let people type while the edition is in flight, without submitting to a server.
+  const form=element('quick-search');
+  let pending=false;
+  form.onsubmit=event=>{event.preventDefault();pending=true;};
+  element('quick-query').addEventListener('input',()=>{pending=false;});
+  form.setAttribute('aria-busy','true');
+  element('quick-hint').textContent='Loading public records.';
+  form.hidden=false;
   const response = await fetch('./data/edition.json');
   if (!response.ok) throw new Error('Edition unavailable');
   edition = await response.json();
   if (!Array.isArray(edition.regulators) || !Array.isArray(edition.operators)) throw new Error('Invalid edition');
   regulators = new Map(edition.regulators.map(reg => [reg.id, reg]));
   operators = [...edition.operators].sort((a, b) => a.name.localeCompare(b.name, 'en-CA'));
+  for (const operator of operators) index.set(operator,indexRecord(operator,otherNames(operator)));
   const sorted = [...regulators.values()].sort((a, b) => a.name.localeCompare(b.name, 'en-CA'));
   const choices = () => sorted.map(reg => new Option(reg.name, reg.id));
   element('regulator-filter').append(...choices());
@@ -692,16 +826,23 @@ async function start() {
   }
   else if (sorted.length > 1) element('compare-b').selectedIndex = 1;
   else element('compare-b').replaceChildren(new Option('No second regulator', ''));
-  element('edition').textContent = [count(operators.length, 'named entity', 'named entities'), count(regulators.size, 'regulator'), edition.built_at && 'Latest source snapshot ' + dateOnly(edition.built_at)].filter(Boolean).join(' · ');
+  setupResearch();
+  element('edition').textContent = 'Collection · ' + dateOnly(edition.built_at);
   element('query').addEventListener('input', filtersChanged);
   element('regulator-filter').addEventListener('change', filtersChanged);
   element('record-filter').addEventListener('change', filtersChanged);
   element('reset').addEventListener('click', () => {
+    element('sort-operators').value='relevance';
     element('query').value = element('regulator-filter').value = element('record-filter').value = '';
     filtersChanged();
     element('query').focus();
   });
-  element('more').addEventListener('click', () => { visible += pageSize; renderList(); });
+  element('more').addEventListener('click', () => {
+    const start=visible;
+    visible+=pageSize;
+    renderList();
+    element('operator-list').children[start]?.querySelector('h3 a')?.focus();
+  });
   element('export').addEventListener('click', downloadResults);
   for (const [own, other] of [['compare-a', 'compare-b'], ['compare-b', 'compare-a']]) {
     element(own).addEventListener('change', () => {
@@ -718,6 +859,14 @@ async function start() {
   enableSearchShortcuts();
   findOperators();
   renderComparison();
+  form.removeAttribute('aria-busy');
+  if (pending) {
+    form.requestSubmit();
+    return;
+  }
+  if (['#regulators','#actions','#operators','#website-check'].includes(location.hash)) {
+    document.querySelector(location.hash).scrollIntoView({block:'start'});
+  }
   const slug = new URLSearchParams(location.search).get('operator');
   if (slug) {
     const operator = operators.find(operator => operator.slug === slug);
@@ -727,6 +876,9 @@ async function start() {
 }
 
 if (typeof document !== 'undefined') start().catch(() => {
+  const form=element('quick-search');
+  form.hidden=true;
+  form.insertAdjacentElement('afterend',localLink('Search unavailable · Browse the operator directory →','./records/'));
   const status = element('load-status');
   status.hidden = false;
   status.replaceChildren('The searchable edition could not load. Open the ', localLink('published operator directory', './records/'), ' to read its source records.');

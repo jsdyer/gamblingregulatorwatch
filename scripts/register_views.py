@@ -78,6 +78,9 @@ def register_picker(regulators, rows, link, schedules=(), retained=()):
                 if not version.get("as_of"):
                     text += " The directory shows no edition date."
         if regulator.get("lookup"):
+            # Listings-only sources do not imply that the operator has no actions.
+            counts = counts.replace('<dt>Action records</dt><dd>0</dd>',
+                                    '<dt>Actions</dt><dd class="outside">Not covered</dd>')
             text = regulator["role"] + " This collection covers listings only. No enforcement review is included."
             more = link(route, regulator["lookup"])
         if key in schedules:
@@ -89,13 +92,14 @@ def register_picker(regulators, rows, link, schedules=(), retained=()):
             notice = '<p class="kept-source">Earlier register retained. Last checked ' + escape(regulator['checked_at']) + '.</p>'
         if rid == 'cga' and any(c['state'] != 'verified' for c in regulator.get('certificate_checks', [])):
             notice += '<p class="kept-source">' + link(route+'#certificates', 'Individual certificate checks incomplete') + '</p>'
-        panels.append(f'<div data-source-panel="{key}"{hidden}><h3>{escape(regulator["name"])}</h3>'
+        panels.append(f'<div data-source-panel="{key}"{hidden}><span class="region-name">{escape(region)}</span><h3>{escape(regulator["name"])}</h3>'
                       f'<dl>{counts}</dl><p>{escape(text)}</p><div class="source-links">{more}'
                       f' · {link(regulator["register_url"], "Official register")}</div>'
                       f'<p class="source-edition">{escape(source_date(regulator))}</p>{notice}</div>')
-    return ('<section class="source-picker" aria-labelledby="source-title"><h2 id="source-title">Explore a register</h2>'
-            '<p>Choose a jurisdiction. Each directory counts different things.</p>'
-            '<nav aria-label="Choose a jurisdiction">' + "".join(options) + '</nav>'
+    return ('<section id="registers" class="source-picker" aria-labelledby="source-title">'
+            '<div class="choose-area"><h2 id="source-title">Explore by jurisdiction</h2>'
+            '<p>Choose a register to see its scope and dates.</p>'
+            '<nav aria-label="Choose a jurisdiction">' + "".join(options) + '</nav></div>'
             '<div class="source-panel" aria-live="polite">' + "".join(panels) + '</div></section>')
 
 
@@ -134,3 +138,42 @@ def year_chart(reg, rows, link):
                           + ' · ' + escape(row["status"]) + ' · ' + link(url(href), "Source") + '</li>')
         chunks.append('</ul></details>')
     return ''.join(chunks) + '</section>'
+
+
+def collection_overview(edition, status):
+    """Build a usable first screen even before the interactive records download."""
+    operators = edition["operators"]
+    registries = edition["regulators"]
+    totals = (
+        ("operators", len(operators), "Named entities", "./records/"),
+        ("entries", sum(len(op["licences"]) for op in operators), "Register entries", "#registers"),
+        ("actions", sum(len(op["actions"]) for op in operators), "Published actions", "#operators"),
+        ("regulators", len(registries), "Regulators", "#registers"),
+    )
+    stats = "".join(f'<a data-total="{key}" href="{path}"><strong>{total:,}</strong>'
+                    f'<span>{label}</span></a>' for key, total, label, path in totals)
+    items = []
+    retained = status.get("failed_sources", [])
+    for reg in registries:
+        rid = reg["id"]
+        note = " · Earlier records retained" if rid in retained else ""
+        panel = ""
+        if any(c.get("state") != "verified" for c in reg.get("certificate_checks", [])):
+            note += " · Individual certificate checks incomplete"
+            panel = "#certificates"
+        items.append(f'<li><a href="./regulators/{escape(rid, quote=True)}/{panel}">'
+                     f'{escape(reg["jurisdiction"])}</a>'
+                     f'<span>Checked {escape(reg.get("checked_at", "")[:10] or "date unavailable")}</span>'
+                     + (f'<b>{note.removeprefix(" · ")}</b>' if note else "") + '</li>')
+    built = escape(edition["built_at"][:10])
+    alerts = []
+    if retained:
+        alerts.append(f'{len(retained)} older register' + ('s' if len(retained) != 1 else ''))
+    if status.get("failed_certificate_checks"):
+        alerts.append("Certificate checks incomplete")
+    issues = f'<span class="status-caution">{" · ".join(alerts)}</span>' if alerts else ""
+    return (f'<div class="overview"><div class="totals">{stats}</div>'
+            f'<details id="source-dates"><summary><span data-coolcode-data-date>Collection · {built}</span>{issues}'
+            '<span class="date-link">Source dates</span></summary>'
+            '<p>Each date is the last successful register check. A published edition or an individual entry can be older.</p>'
+            f'<ul>{"".join(items)}</ul></details></div>')

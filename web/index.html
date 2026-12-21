@@ -6,59 +6,97 @@
   <title>Gambling Regulator Watch · Operator Licences and Enforcement Records · CoolCode</title>
   <meta name="description" content="Find gambling operators by name, brand or published licence number. Check domain warnings, read enforcement decisions and compare public licence fees.">
   <link rel="canonical" href="https://coolcode.ca/gamblingregulatorwatch/">
-  <meta name="theme-color" content="#212442">
-  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=2">
+  <meta name="theme-color" content="#102f39">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg?v=3">
   <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./registers.css?v=1">
+  <link rel="stylesheet" href="./watch.css?v=1">
+  <link rel="stylesheet" href="./actions.css?v=1">
+  <link rel="preload" href="./register-art.webp" as="image">
+  <link rel="preload" href="./data/edition.json" as="fetch" crossorigin>
+  <script type="module" src="./app.mjs?v=watch1"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
-<body data-tool-id="gamblingregulatorwatch">
+<body class="watch" data-no-coolcode-discovery data-tool-id="gamblingregulatorwatch">
 <a class="skip" href="#main">Skip to records</a>
 <header class="masthead">
   <div class="wrap masthead-inner">
-    <a class="home" href="https://coolcode.ca/">← CoolCode.ca</a>
-    <nav aria-label="Page navigation"><a href="#operators">Operators</a><a href="#regulators">Regulators</a><a href="#coverage">Coverage</a></nav>
+    <a class="home" href="https://coolcode.ca/"><img src="./favicon.svg?v=3" width="30" height="30" alt="">CoolCode</a>
+    <nav aria-label="Page navigation">
+      <a href="#operators">Operators</a><a href="#website-check">Websites</a>
+      <a href="#actions" class="action-route" hidden>Actions</a><a href="#regulators">Compare<span> regulators</span></a>
+      <a href="#coverage" class="scope-link">Coverage</a>
+    </nav>
+    <a class="browse-records" href="./records/">All profiles <span aria-hidden="true">→</span></a>
   </div>
 </header>
-<main id="main" class="wrap">
+<main id="main" tabindex="-1" class="wrap" data-explorer="{{EXPLORER}}">
   <div class="opening">
     <div class="introduction">
-      <div class="identity">Independent register search</div>
-      <h1>Gambling<br><em>Regulator Watch</em></h1>
-      <p>Start with a Canadian operator or compare a brand across borders. Follow each listing or decision back to its public source.</p>
+      <div class="eyebrow">Independent public records</div>
+      <h1>Gambling <span>Regulator <em>Watch</em></span></h1>
+      <p><span class="long-prompt">Find a company, check a website or trace a licence to its source.</span><span class="short-prompt">Search by name, website or licence number.</span></p>
       <form id="quick-search" role="search" aria-label="Search all registers" hidden>
-        <label for="quick-query">Company, brand, licence number or website</label>
-        <div><input type="search" id="quick-query" autocomplete="off" placeholder="Search all registers" required><button>Search</button></div>
+        <label for="quick-query" class="sr">Company, brand, licence number or website</label>
+        <div class="quick-field">
+          <svg viewBox="0 0 24 24" aria-hidden="true" width="22" height="22" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+          <input type="search" id="quick-query" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Name, brand, licence number or website" required enterkeyhint="search" role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="shortlist">
+          <button id="quick-submit">Search <span aria-hidden="true">→</span></button>
+        </div>
+        <ul role="listbox" id="shortlist" aria-label="Matching records" hidden></ul>
+        <span class="sr" role="status" id="quick-hint"></span>
+        <p id="quick-error" role="alert" hidden></p>
+        <div class="samples"><span>Try</span><button id="example-licence" type="button" hidden>Licence number</button>
+          <button id="example-site" type="button" hidden>Listed website</button><button id="example-warning" type="button" hidden>Warning notice</button></div>
       </form>
-      <a class="directory-link" href="#website-check">Check a website or warning</a> · <a class="directory-link" href="./records/">Browse all profiles</a> · <a class="directory-link" href="./licence-fees/">What does a licence cost?</a> · <a class="directory-link" href="./regulator-revenue/">What do regulators earn?</a> · <a class="directory-link" href="./remote-gaming-duty/">UK casino tax</a>
+      <noscript><a href="./records/">Open the operator directory →</a></noscript>
+      <p class="private"><svg viewBox="0 0 20 20" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="9" width="12" height="9" rx="2"/><path d="M6 9V6a4 4 0 0 1 8 0v3m-4 3v3"/></svg>Search is private. We never visit the sites you enter.</p>
     </div>
-    {{REGISTER_PICKER}}
+    {{COLLECTION}}
   </div>
+  {{REGISTER_PICKER}}
+  <div class="watch-meta">
+    <p data-coolcode-commitments>No account or ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+    <a href="./regulators/">All regulator profiles →</a>
+  </div>
+  <section class="routes" aria-label="Research guides">
+    <a href="./licence-fees/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M7 3h18v26l-3-2-3 2-3-2-3 2-3-2-3 2ZM11 9h10m-10 5h10m-10 6h5"/></svg><span><strong>What does a licence cost?</strong>Compare fees by jurisdiction</span><b aria-hidden="true">↗</b></a>
+    <a href="./regulator-revenue/"><svg aria-hidden="true" viewBox="0 0 32 32"><path d="M4 28h24M7 23v-7h4v7m3 0V5h4v18m3 0V11h4v12"/></svg><span><strong>What do regulators earn?</strong>Read their annual accounts</span><b aria-hidden="true">↗</b></a>
+    <a href="./remote-gaming-duty/"><svg aria-hidden="true" viewBox="0 0 32 32"><rect x="6" y="3" width="20" height="26" rx="3"/><path d="M11 9h10m-10 6h1m4 0h1m4 0h.2M11 21h1m4 0h1m4 0h.2"/></svg><span><strong>UK casino tax</strong>Try a fictional tax calculation</span><b aria-hidden="true">↗</b></a>
+  </section>
 
   <section id="website-check" class="host-panel" aria-labelledby="host-heading">
+    <div class="subhead"><span>Exact domain check</span><a href="./records/warnings/">Warning directory →</a></div>
     <h2 id="host-heading">Who lists this website?</h2>
-    <p>Look for the exact website in register entries and published warnings. For other records, <a href="#operators">search the company name</a>.</p>
+    <p>Check the saved website and warning lists, or <a href="#operators">search by company</a>.</p>
     <form id="site-form" hidden>
       <label for="site-input">Domain or website address</label>
-      <div><input id="site-input" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.ca" required><button>Check website</button></div>
-      <p class="note">This check runs in your browser. It never visits the address you enter. Paths, ports and a leading www are ignored. Other subdomains must match exactly.</p>
-      <div id="site-examples"></div>
+      <div class="site-line"><input id="site-input" type="text" inputmode="url" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="example.ca" required><button>Check website</button><button type="button" class="quiet" id="clear-host" hidden>Clear</button></div>
+      <p class="note">Your browser checks the host without visiting it. Paths, ports and a leading www are ignored. Other subdomains must match exactly.</p>
     </form>
     <div id="site-result" role="status" tabindex="-1"></div>
+    <div id="site-examples"></div>
     <section id="site-sources" aria-label="Sources for this website search" data-lists="{{HOST_LISTS}}" data-incomplete="{{HOST_INCOMPLETE}}" hidden></section>
     <a href="./records/warnings/">Browse the published warning lists</a>
   </section>
 
+  <section id="actions" class="desk" aria-labelledby="actions-title" hidden></section>
   <section id="operators" class="desk" aria-labelledby="operators-title">
-    <div class="section-top"><div><h2 id="operators-title">Find an operator</h2><p>Search by legal name, brand, published licence number, regulator or jurisdiction. Some directories identify sites, casinos or platforms without publishing licence numbers.</p></div><p class="edition" id="edition"></p></div>
+    <div class="subhead"><span>Entity search</span><a href="./records/">Browse all profiles →</a></div>
+    <div class="section-top"><div><h2 id="operators-title">Find an operator</h2><p>Search by legal name, brand, licence number or jurisdiction.</p></div><p class="edition" id="edition"></p></div>
     <div class="search-controls">
       <label>Operator or regulator<input id="query" type="search" autocomplete="off" placeholder="Name, number or jurisdiction"></label>
       <label>Regulator<select id="regulator-filter"><option value="">All regulators</option></select></label>
-      <label>Show operators with<select id="record-filter">
+      <label hidden>Show operators with<select id="record-filter">
         <option value="">Any included record</option><option value="licences">A register entry</option>
         <option value="actions">A published action</option><option value="repeat">At least two eligible cases</option>
         <option value="foreign">A current licence and earlier foreign penalty</option>
       </select></label>
+      <label>Sort by<select id="sort-operators"><option value="relevance">Best match</option><option value="name">Name A–Z</option><option value="actions">Most published actions</option></select></label>
+    </div>
+    <div id="chosen-filters" hidden>
+      <div class="saved-buttons" role="group" aria-label="Filter by evidence"></div>
+      <p id="evidence-note" class="note" hidden></p>
     </div>
     <p class="load-status" id="load-status" role="status">Opening the published edition…</p>
     <div id="operator-workspace" hidden>
@@ -73,9 +111,11 @@
   </section>
 
   <section id="regulators" class="desk" aria-labelledby="regulators-title">
+    <div class="subhead"><span>Source coverage</span><a href="./regulators/">Regulator directory →</a></div>
     <div class="section-top"><div><h2 id="regulators-title">Compare regulators</h2><p>Compare what each authority publishes and how much of it this edition covers.</p></div></div>
     <div id="comparison-workspace" hidden>
       <div class="compare-controls"><label>First regulator<select id="compare-a"></select></label><label>Compare with<select id="compare-b"></select></label></div>
+      <div class="compare-tools"><button class="quiet" id="swap-regulators" type="button">⇄ Swap</button><button class="quiet" id="copy-compare" type="button">Copy comparison link</button><button type="button" class="quiet" id="print-compare">Print comparison</button><span role="status" id="copy-status"></span></div>
       <div class="comparison-scroll" tabindex="0" role="region" aria-label="Regulator comparison table"><table id="comparison"></table></div>
       <p class="note" id="comparison-note"></p>
     </div>
@@ -85,7 +125,8 @@
 
   <section id="coverage" class="coverage" aria-labelledby="coverage-title">
     <div><h2 id="coverage-title">How to read the records</h2></div>
-    <div class="coverage-copy"><p><strong>Check the name and role.</strong> Operators can trade under several brands. Each profile identifies the entity named in the source and links to the regulator’s record.</p>
+    <div class="coverage-copy"><p><strong>Check the source dates.</strong> The collection date is the latest snapshot in this edition. A register may be older. A website match only covers the exact host in a searchable source. A missing site leaves its status unknown.</p>
+    <p><strong>Check the name and role.</strong> Operators can trade under several brands. Each profile identifies the entity named in the source and links to the regulator’s record.</p>
     <p><strong>Check the scope and date.</strong> A licence applies to the jurisdiction and activity the issuing authority specifies. An enforcement publication can describe a proposal, settlement or final decision. Read its status and source before drawing a conclusion.</p>
     <p><strong>Read counts in context.</strong> Regulators publish different records over different periods. A blank field means the edition lacks that information. An operator’s absence does not establish its compliance.</p></div>
   </section>

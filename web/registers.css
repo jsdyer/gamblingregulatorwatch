@@ -1,0 +1,38 @@
+/* Shared typography, navigation and source records */
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:400;src:url(./fonts/DMSans_400Regular.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Sans";font-style:normal;font-weight:700;src:url(./fonts/DMSans_700Bold.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Plus Jakarta Sans";font-style:normal;font-weight:800;src:url(./fonts/jakarta.woff2) format("woff2");font-display:swap}
+:root {
+  --paper:#f7f7f2; --ink:#112f36; --navy:#102f39; --muted:#4a6266;
+  --accent:#056457; --line:#cddad6; --rule:#839e9c; --tint:#e9f1ed;
+  --brass:#f3c77e; --serif:Georgia,"Times New Roman",serif;
+  --sans:"DM Sans",system-ui,sans-serif; --display:"Plus Jakarta Sans",var(--sans);
+}
+.masthead{border-bottom:1px solid var(--line);background:var(--surface);color:var(--ink)}
+.masthead-inner{padding-block:.48rem}
+.masthead a{display:inline-flex;align-items:center;min-height:40px;font-weight:700}
+.masthead a:hover{color:var(--accent);text-underline-offset:.35em}
+.masthead a:focus-visible,.source-picker button:focus-visible,:focus-visible {outline-color:#bd6325}
+summary:focus-visible{outline:3px solid #bd6325;outline-offset:2px}
+.record-brand a:first-child{background-image:url(./favicon.svg?v=3);background-size:2.1rem;padding-left:2.65rem}
+h1,h2{letter-spacing:-.038em;line-height:1.1}
+h3{letter-spacing:-.018em}
+main.profile h1{font-size:clamp(2rem,4.8vw,3.65rem);line-height:1.08;max-width:30ch}
+main.profile article{border-radius:.6rem}
+main.profile .evidence-rail li{border-color:var(--accent)}
+.year-track i{background:var(--accent)}
+input,select,button{border-radius:.45rem}
+input,select{border-color:#839d99;font-weight:400}
+input:focus-visible,select:focus-visible{outline:3px solid #147866;outline-offset:2px}
+button{min-height:44px}
+button.quiet:hover:enabled{background:var(--tint);filter:none;border-color:var(--accent)}
+summary,button,a{touch-action:manipulation}
+.skip{z-index:9999}
+@media(max-width:700px) {
+  .masthead-inner{gap:.25rem .75rem}
+  .record-brand nav{gap:.15rem .85rem}
+  input,select{font-size:1rem}
+}
+/* The shared finder already carries both home links when available. */
+cc-finder:not([hidden]) ~ .masthead:has(.record-brand),
+cc-finder:not([hidden]) ~ .masthead .home{display:none}

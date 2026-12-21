@@ -9,6 +9,11 @@ import tempfile
 import threading
 from playwright.sync_api import expect, sync_playwright
 
+from actions_browser import check_actions
+from directory_browser import check_directory
+from profile_browser import check_profile
+from watch_browser import check_watch
+
 ROOT = Path(__file__).resolve().parents[1]
 SLUG = "gamblingregulatorwatch"
 
@@ -313,6 +318,15 @@ def main():
                         expect(page.locator("main")).to_contain_text(entry["name"])
                     assert not errors, errors
                     page.close()
+                for check in (check_watch, check_actions, check_directory, check_profile):
+                    page = browser.new_page(viewport={"width": 1280, "height": 900})
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    check(page, url)
+                    assert not errors, errors
+                    page.close()
+                    print(check.__name__, "passed")
+
                 static = browser.new_context(java_script_enabled=False, viewport={"width": 390, "height": 844})
                 page = static.new_page()
                 page.goto(url)

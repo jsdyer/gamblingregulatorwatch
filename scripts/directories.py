@@ -158,36 +158,72 @@ def write_notices(stage,inbox,render_page,link,put):
 
 
 def operator_directory(operators, regs, link, prefix, only=None):
+    """Each authority has its own names, reference numbers and record types."""
     rows = []
+    kinds = set()
     for op in sorted(operators, key=lambda op: op["name"].casefold()):
-        records = [r for r in op["licences"] + op["actions"] if only is None or r["regulator"] == only]
-        if not records:
+        grouped = {}
+        for category, flag in (("licences", "r"), ("actions", "n")):
+            for record in op[category]:
+                rid = record["regulator"]
+                if only is not None and rid != only:
+                    continue
+                group = grouped.setdefault(rid, {"type": "", "rows": []})
+                if flag not in group["type"]:
+                    group["type"] += flag
+                group["rows"].append(record)
+        if not grouped:
             continue
-        authorities = sorted({r["regulator"] for r in records})
-        numbers = sorted({r["licence_id"] for r in records if r.get("licence_id")})
-        names = " · ".join(regs[r]["name"] for r in authorities)
-        info = " · ".join([names, *numbers])
-        listings = [r for r in records if regs[r["regulator"]].get("lookup")]
-        if listings:
-            detail = [r["name"]+" · "+r["status"]+" · "+r["scope"] for r in listings]
-            info = (info + " · " if not only else "") + " / ".join(detail)
-        elif only:
-            labels = []
-            if any(r["regulator"] == only for r in op["licences"]):
-                labels.append("Register")
-            if any(r["regulator"] == only for r in op["actions"]):
-                labels.append("Published notices")
-            info = " · ".join([*labels, *numbers])
-        rows.append(f'<li data-authorities="{escape(" ".join(authorities))}">'
-                    + link(prefix + op["slug"] + "/", op["name"]) + f'<small>{escape(info)}</small></li>')
+        lines = []
+        for rid, group in grouped.items():
+            reg, records, kind = regs[rid], group["rows"], group["type"]
+            kinds.add(kind)
+            fields = [] if only else [reg["name"]]
+            if reg.get("lookup"):
+                fields.extend(dict.fromkeys(r["name"]+" · "+r["status"]+" · "+r["scope"] for r in records))
+            else:
+                if "r" in kind and (only or "n" in kind):
+                    fields.append("Register")
+                if "n" in kind:
+                    fields.append("Published notices")
+                variants = []
+                for record in records:
+                    for key in ("entity", "name", "trading_name", "trading_names", "brand", "brands"):
+                        names = record.get(key) or []
+                        for name in (names if isinstance(names, list) else [names]):
+                            if name and name.casefold() != op["name"].casefold() and name not in variants:
+                                variants.append(name)
+                fields.extend(variants)
+            fields.extend(sorted({r["licence_id"] for r in records if r.get("licence_id")}))
+            lines.append('<small>'+escape(" · ".join(fields))+'</small>')
+        rows.append(f'<li data-authorities="{escape(" ".join(grouped))}" '
+                    f'data-kinds="{" ".join(entry["type"] for entry in grouped.values())}">'
+                    + link(prefix + op["slug"] + "/", op["name"]) + ''.join(lines) + '</li>')
+
     select = ""
     if not only:
-        options = "".join(f'<option value="{escape(key)}">{escape(reg["name"])}</option>' for key, reg in regs.items())
+        options = "".join(f'<option value="{escape(key)}" data-date="{escape(reg.get("checked_at") or "")}">'
+                          f'{escape(reg["name"])}</option>' for key, reg in regs.items())
         select = f'<label>Authority<select id="authority-filter"><option value="">All authorities</option>{options}</select></label>'
+    evidence = ""
+    if len(kinds) > 1:
+        entries = [("r", "Register"), ("n", "Notice"), ("rn", "Both")]
+        available = "".join(f'<option value="{key}">{label}</option>' for key, label in entries
+                            if any(key in kind for kind in kinds))
+        evidence = ('<label>Evidence<select id="evidence-filter">'
+                    '<option value="">All records</option>'+available+'</select></label>')
     script = "../" if not only else "../../"
-    return ('<div class="directory-search" hidden><label>Name, brand or licence number'
-            '<input id="operator-filter" type="search" autocomplete="off"></label>' + select +
+    return ('<div class="directory-search" role="search" aria-label="Filter operator profiles" hidden>'
+            '<label class="directory-input">Name, brand or licence number'
+            '<input id="operator-filter" type="search" autocomplete="off" spellcheck="false" '
+            'aria-controls="operator-results" placeholder="Type to filter"></label>' + select +
+            '<label>Starts with<select id="initial-filter"><option value="">All initials</option></select></label>'
+            + evidence +
             '<button type="button" id="clear-directory">Clear filters</button>'
-            '<p role="status" id="directory-total"></p></div>'
-            '<ul class="record-index">' + "".join(rows) + '</ul>'
-            f'<script defer src="{script}directory.js"></script>')
+            '<p id="directory-source" hidden></p>'
+            '<p class="private-filter">Filters run in this browser. Select a name to read its dated sources.</p></div>'
+            '<div class="directory-list"><div class="directory-guide" hidden>'
+            '<p id="directory-total" role="status"></p>'
+            '<a class="directory-top" href="#operator-filter">Back to filters ↑</a></div>'
+            '<ul class="record-index" id="operator-results">' + "".join(rows) + '</ul></div>'
+            f'<script defer src="{script}directory.js?v=2"></script>')
