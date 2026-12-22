@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-22",
   "checked_at": "2026-12-22",
-  "coverage": "The official exports list 2,622 business accounts and 4,496 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,624 business accounts and 4,504 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2871,6 +2871,45 @@
       "date_basis": "Register observed",
       "scope": "Remote — Gambling Software, Game Host (Casino)",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102834",
+      "eligible": false,
+      "active": false,
+      "operator_licence": false
+    },
+    {
+      "entity": "Northern Victorian Pier Ltd ",
+      "licence_id": "102896-N-000000-000",
+      "account_id": "102896",
+      "status": "Pending",
+      "date": "2026-12-22",
+      "date_basis": "Register observed",
+      "scope": "Non-Remote — Gaming Machine General Adult Gaming Centre",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102896",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
+    },
+    {
+      "entity": "Bar Bar Bar Ltd",
+      "licence_id": "102897-N-000000-000",
+      "account_id": "102897",
+      "status": "Pending",
+      "date": "2026-12-22",
+      "date_basis": "Register observed",
+      "scope": "Non-Remote — Gaming Machine General Adult Gaming Centre, Gaming Machine Technical Supplier",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102897",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
+    },
+    {
+      "entity": "Onyx Gaming Technologies Limited",
+      "licence_id": "102898-R-000000-000",
+      "account_id": "102898",
+      "status": "Pending",
+      "date": "2026-12-22",
+      "date_basis": "Register observed",
+      "scope": "Remote — Betting Host (Real Events), Gambling Software",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102898",
       "eligible": false,
       "active": false,
       "operator_licence": false
@@ -18148,7 +18187,7 @@
     },
     {
       "entity": "Alzheimer's Society",
-      "licence_id": "034971-N-316390-014",
+      "licence_id": "034971-N-316390-015",
       "account_id": "34971",
       "status": "Active",
       "date": "2026-12-22",
@@ -18162,7 +18201,7 @@
     },
     {
       "entity": "Alzheimer's Society",
-      "licence_id": "034971-R-327961-006",
+      "licence_id": "034971-R-327961-007",
       "account_id": "34971",
       "status": "Active",
       "date": "2026-12-22",
@@ -41927,21 +41966,6 @@
       "start_date": "2021-08-05"
     },
     {
-      "entity": "Eyas Gaming Limited",
-      "licence_id": "058160-R-333720-001",
-      "account_id": "58160",
-      "status": "Surrendered",
-      "date": "2021-08-27",
-      "date_basis": "Activity start date in register",
-      "scope": "Remote — Casino",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/58160",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2021-08-27",
-      "end_date": "2023-12-22"
-    },
-    {
       "entity": "Elite Software Systems Limited",
       "licence_id": "058162-A-334188-001",
       "account_id": "58162",
@@ -44359,7 +44383,7 @@
     },
     {
       "entity": "Katharine House Hospice Trust",
-      "licence_id": "060963-A-336063-001",
+      "licence_id": "060963-A-336063-002",
       "account_id": "60963",
       "status": "Active",
       "date": "2026-12-22",
@@ -44373,7 +44397,7 @@
     },
     {
       "entity": "Katharine House Hospice Trust",
-      "licence_id": "060963-N-336062-003",
+      "licence_id": "060963-N-336062-004",
       "account_id": "60963",
       "status": "Active",
       "date": "2026-12-22",

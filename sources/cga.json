@@ -2,7 +2,7 @@
   "id": "cga",
   "name": "Curaçao Gaming Authority",
   "jurisdiction": "Curaçao",
-  "checked_at": "2026-12-21",
+  "checked_at": "2026-12-22",
   "role": "Licenses and supervises online gaming in Curaçao.",
   "register_url": "https://www.cga.cw/en/133i348441001",
   "enforcement_url": "https://gamingcontrol.spin-cdn.com/media/license_registry/20261112_20261112_enforcement_register.pdf",
@@ -14,7 +14,7 @@
       "state": "unavailable",
       "last_verified": "2026-12-05",
       "last_status": "Active",
-      "attempted": "2026-12-21",
+      "attempted": "2026-12-22",
       "reason": "Certificate service returned HTTP 522."
     },
     {
@@ -23,7 +23,7 @@
       "state": "unavailable",
       "last_verified": "2026-12-05",
       "last_status": "Active",
-      "attempted": "2026-12-21",
+      "attempted": "2026-12-22",
       "reason": "Certificate service returned HTTP 522."
     }
   ],
