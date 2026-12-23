@@ -1,0 +1,77 @@
+name: Verify independent source evidence
+on:
+  workflow_dispatch:
+    inputs:
+      receipt:
+        description: Compressed public evidence from the CoolCode collector
+        required: true
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: independent-regulator-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      github.actor == 'jsdyer-coolcode-watchdog[bot]' &&
+      github.triggering_actor == 'jsdyer-coolcode-watchdog[bot]' &&
+      github.run_attempt == '1'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+      - name: Install build and test dependencies
+        run: python3 -m pip install -r collectors/requirements.txt -r tests/browser-requirements.txt
+      - name: Verify independent source evidence
+        run: python3 scripts/vps_receipt.py
+      - name: Validate updated public data
+        run: |
+          python3 -m unittest discover -s tests
+          node --test tests/*.test.mjs
+          python3 scripts/build.py
+          python3 scripts/check_pages.py
+          python3 -m playwright install --with-deps chromium
+          python3 tests/browser_smoke.py
+      - name: Publish only validated changes
+        id: publish
+        run: |
+          git add -- sources/check.json sources/acma.json sources/mgcb.json sources/cga.json
+          if git diff --cached --quiet; then exit 1; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Confirm public sources from independent collection'
+          git push origin HEAD:main
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: dist
+    outputs:
+      revision: ${{ steps.publish.outputs.revision }}
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    steps:
+      - name: Refuse to publish a superseded edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ needs.verify.outputs.revision }}
+        run: test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$REVISION"
+      - uses: actions/deploy-pages@v5
+        id: publish

@@ -195,13 +195,13 @@ def actions(rows, url):
     return result
 
 
-def apply_certificate(item, url, content, observed):
+def certificate_facts(url, content, permit):
+    """Extract only the public identity and decision fields from one certificate."""
     if not CERTIFICATE_URL.fullmatch(url):
         raise ValueError('Expected an official CGA certificate URL')
     page = CertificateText()
     page.feed(content.decode('utf-8'))
     text = ' '.join(page.blocks)
-    permit = item['licence_id']
     status = re.search(r'Application status: ([^.?]+)\. License status: ([^.?]+)\.', text)
     holder = re.search(r'This is to certify that (.+?), a company incorporated .*?Company Number (\d+) '
                        r'.*?since (\d{1,2}/[A-Za-z]{3}/\d{4}) .*?under license number (\S+)', text)
@@ -210,10 +210,25 @@ def apply_certificate(item, url, content, observed):
             or not status[2].strip() or len(status[2]) > 80 or status[2] != status[2].strip()):
         raise ValueError(f'Unrecognised B2C certificate for {permit}')
     entity, registration, since, listed_permit = holder.groups()
-    if (entity, registration, listed_permit) != (item['entity'], item['company_registration'], permit):
+    if listed_permit != permit:
         raise ValueError(f'CGA certificate identity differs from register for {permit}')
-    since = datetime.strptime(since, '%d/%b/%Y').date().isoformat()
-    if since > observed:
+    return dict(entity=entity, company_registration=registration, licence_id=listed_permit,
+                licensed_since=datetime.strptime(since, '%d/%b/%Y').date().isoformat(),
+                application=status[1], status=status[2])
+
+
+def apply_certificate(item, url, content, observed):
+    facts = certificate_facts(url, content, item['licence_id'])
+    apply_certificate_facts(item, url, facts, observed)
+
+
+def apply_certificate_facts(item, url, facts, observed):
+    permit = item['licence_id']
+    if (not CERTIFICATE_URL.fullmatch(url) or
+            any(facts[k] != item[k] for k in ('entity', 'company_registration', 'licence_id'))):
+        raise ValueError(f'CGA certificate identity differs from register for {permit}')
+    since = facts['licensed_since']
+    if date.fromisoformat(since).isoformat() != since or since > observed:
         raise ValueError(f'CGA certificate starts after its observation for {permit}')
     item['register_record_url'] = item['url']
     item['register_status'] = item['status']
@@ -222,11 +237,11 @@ def apply_certificate(item, url, content, observed):
     item['date'] = observed
     item['date_basis'] = 'observed'
     item['url'] = url
-    item['status'] = status[2]
+    item['status'] = facts['status']
     item.pop('active', None)
-    if status[1] == 'Granted' and status[2] == 'Active':
+    if facts['application'] == 'Granted' and facts['status'] == 'Active':
         item['active'] = True
-    elif status[2].lower() in {'suspended', 'revoked', 'expired', 'withdrawn', 'inactive'}:
+    elif facts['status'].lower() in {'suspended', 'revoked', 'expired', 'withdrawn', 'inactive'}:
         item['active'] = False
     item['scope'] = (f'B2C online gaming. CGA certificate checked {observed}. Licensed since {since}. '
                      f'The roster lists an issue date of {item["issued_date"]} and status {item["register_status"]}.')
