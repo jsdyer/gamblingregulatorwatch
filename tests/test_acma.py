@@ -45,6 +45,23 @@ class AcmaSource(unittest.TestCase):
             result, = licences(REGISTER, html, '2026-11-27')
             self.assertNotIn('active', result)
 
+    def test_bookmakers_table_may_have_all_display_numbers_blank(self):
+        numbered = TERRITORY.replace('<table ', '<table id="bookmakers" ')
+        empty = numbered.replace('<td>1</td>', '<td></td>')
+        self.assertEqual(licences(REGISTER, empty, '2026-12-23'),
+                         licences(REGISTER, numbered, '2026-12-23'))
+        padding = '<tr>' + '<td></td>'*5 + '</tr>'
+        self.assertEqual(licences(REGISTER, empty.replace('</table>', padding*2 + '</table>'), '2026-12-23'),
+                         licences(REGISTER, numbered, '2026-12-23'))
+        for damaged in (empty.replace('</tr><tr>', '</tr>' + padding + '<tr>'),
+                        empty.replace('id="bookmakers"', ''),
+                        empty.replace('Example Pty Ltd', ''),
+                        empty.replace('<td></td>', '', 1),
+                        numbered.replace('>1<', '>text<'),
+                        empty.replace('</table>', '<tr><td>2</td><td>Other</td><td></td><td></td><td></td></tr></table>')):
+            with self.assertRaises(ValueError):
+                licences(REGISTER, damaged, '2026-12-23')
+
     def test_changed_or_empty_input_preserves_reviewed_snapshot(self):
         with TemporaryDirectory() as folder:
             path=Path(folder)/'acma.json'

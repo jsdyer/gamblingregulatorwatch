@@ -1,9 +1,6 @@
 {
   "last_attempt": "2026-12-23T03:52:11+00:00",
-  "failed_sources": [
-    "mgcb",
-    "acma"
-  ],
+  "failed_sources": [],
   "source_checks": {
     "kahnawake": "2026-12-23T03:52:11+00:00",
     "tobique": "2026-12-23T03:52:11+00:00",
@@ -12,17 +9,22 @@
     "ukgc": "2026-12-23T03:52:11+00:00",
     "mga": "2026-12-23T03:52:11+00:00",
     "cga": "2026-12-23T03:52:11+00:00",
-    "acma": "2026-11-30T09:53:27+00:00",
+    "acma": "2026-12-23T08:05:37+00:00",
     "aglc": "2026-12-23T03:52:11+00:00",
-    "mgcb": "2026-12-19T03:26:11+00:00",
+    "mgcb": "2026-12-23T08:00:51+00:00",
     "ngc": "2026-12-23T03:52:11+00:00",
     "njccc": "2026-12-23T03:52:11+00:00"
   },
   "independent_checks": {
     "mgcb": {
       "kind": "direct",
-      "checked_at": "2026-12-19T03:26:11+00:00",
-      "note": "A separate download from Michigan confirmed all 15 listings."
+      "checked_at": "2026-12-23T08:00:51+00:00",
+      "note": "An independent Michigan import verified 15 listings."
+    },
+    "acma": {
+      "kind": "direct",
+      "checked_at": "2026-12-23T08:05:37+00:00",
+      "note": "An independent import verified 216 ACMA trading entries against the Northern Territory register dated December 22, 2026."
     }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",

@@ -45,6 +45,7 @@ class NorthernTerritoryTable(HTMLParser):
     def __init__(self):
         super().__init__()
         self.in_table = False
+        self.bookmakers = False
         self.current = None
         self.cell = None
         self.rows = []
@@ -54,6 +55,7 @@ class NorthernTerritoryTable(HTMLParser):
     def handle_starttag(self, tag, attrs):
         if tag == 'table' and 'licensed in the Northern Territory' in dict(attrs).get('summary',''):
             self.in_table = True
+            self.bookmakers = dict(attrs).get('id') == 'bookmakers'
         if not self.in_table:
             return
         if tag == 'caption':
@@ -103,9 +105,16 @@ def licences(register, territory, checked):
         nt_as_of = datetime.strptime(date_text, '%d %b %Y').date().isoformat()
     except ValueError:
         nt_as_of = datetime.strptime(date_text, '%d %B %Y').date().isoformat()
+    # The December 2026 bookmakers table leaves every row-number cell
+    # empty in its HTML. Never infer or use row numbers to match a holder.
+    blank_numbers = table.bookmakers and all(len(row) == 5 and row[0] == '' for row in table.rows[1:])
     nt = []
-    for row in table.rows[1:]:
-        if len(row) != 5 or not row[0].isdigit() or not row[1]:
+    rows = table.rows[1:]
+    if blank_numbers:
+        while rows and rows[-1] == [''] * 5:
+            rows.pop()
+    for row in rows:
+        if len(row) != 5 or not row[1] or (not blank_numbers and not row[0].isdigit()):
             raise ValueError('Unexpected NT licensed operator row')
         nt.append(row)
     if not nt:
