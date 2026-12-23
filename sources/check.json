@@ -29,6 +29,11 @@
       "kind": "direct",
       "checked_at": "2026-12-23T08:05:37+00:00",
       "note": "An independent import verified 216 ACMA trading entries against the Northern Territory register dated December 22, 2026."
+    },
+    "cga": {
+      "kind": "partial",
+      "checked_at": "2026-12-23T08:57:11+00:00",
+      "note": "Both official register PDFs matched the saved editions. The December 16 licence register contained 671 entries and the November 12 enforcement register contained 30 decisions. Individual certificate checks are separate."
     }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
