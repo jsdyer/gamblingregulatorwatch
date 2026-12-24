@@ -9,26 +9,31 @@
     "kahnawake": "2026-12-24T03:57:17+00:00",
     "tobique": "2026-12-24T03:57:17+00:00",
     "agco": "2026-12-24T03:57:17+00:00",
-    "ksa": "2026-12-23T09:52:26+00:00",
+    "ksa": "2026-12-24T04:03:36Z",
     "ukgc": "2026-12-24T03:57:17+00:00",
     "mga": "2026-12-24T03:57:17+00:00",
     "cga": "2026-12-24T03:57:17+00:00",
     "acma": "2026-12-23T08:05:37+00:00",
     "aglc": "2026-12-24T03:57:17+00:00",
-    "mgcb": "2026-12-23T08:00:51+00:00",
+    "mgcb": "2026-12-24T04:01:39Z",
     "ngc": "2026-12-24T03:57:17+00:00",
     "njccc": "2026-12-24T03:57:17+00:00"
   },
   "independent_checks": {
     "mgcb": {
       "kind": "direct",
-      "checked_at": "2026-12-23T08:00:51+00:00",
-      "note": "An independent Michigan import verified 15 listings."
+      "checked_at": "2026-12-24T04:01:39Z",
+      "note": "Independent Michigan verification matched all 15 saved register entries."
     },
     "acma": {
       "kind": "direct",
       "checked_at": "2026-12-23T08:05:37+00:00",
       "note": "An independent import verified 216 ACMA trading entries against the Northern Territory register dated December 22, 2026."
+    },
+    "ksa": {
+      "kind": "direct",
+      "checked_at": "2026-12-24T04:03:36Z",
+      "note": "The Dutch register matched all 519 saved licence records. All 20 source documents for the selected enforcement decisions passed verification."
     }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",

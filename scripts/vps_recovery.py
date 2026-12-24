@@ -121,17 +121,20 @@ def australia():
 
 def collect():
     evidence = {}
+    last_error = None
     readers = {"mgcb": michigan, "acma": australia}
     for permit, url in cga.DEFAULT_CERTIFICATES.items():
         readers[permit] = lambda p=permit, u=url: cga.certificate_facts(u, download(u), p)
     for key, reader in readers.items():
         try:
             evidence[key] = reader()
-        except (OSError, HTTPException, ValueError, KeyError, TypeError):
+        except (OSError, HTTPException, ValueError, KeyError, TypeError) as error:
+            last_error = error
             # One unavailable source must not attest to or suppress another.
             print("Independent source unavailable or unrecognised:", key, file=sys.stderr)
     if not evidence:
-        raise ValueError("No complete independent observations")
+        # Expose the final failure to the local classifier only.
+        raise ValueError("No complete independent observations") from last_error
     return evidence
 
 

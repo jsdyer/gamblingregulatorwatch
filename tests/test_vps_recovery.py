@@ -94,6 +94,14 @@ class IndependentSources(unittest.TestCase):
         self.assertEqual(vps.read("check")["failed_certificate_checks"], [])
         self.assertEqual(vps.read("check")["source_checks"], {})
 
+    def test_no_observation_preserves_the_last_failure_for_local_diagnostics(self):
+        failure = TimeoutError("private upstream detail")
+        with patch.object(vps, "download", side_effect=failure), \
+                self.assertRaisesRegex(ValueError, "^No complete independent observations$") as context:
+            vps.collect()
+        self.assertIs(context.exception.__cause__, failure)
+        self.assertEqual(vps.read("check")["source_checks"], {})
+
     def test_unavailable_or_old_evidence_never_advances(self):
         with self.assertRaises(ValueError):
             vps.apply(self.collect(), OLD+"T12:00:00Z")
