@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-24",
   "checked_at": "2026-12-24",
-  "coverage": "The official exports list 2,624 business accounts and 4,504 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,627 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -2276,16 +2276,17 @@
     },
     {
       "entity": "Joshua Stephens",
-      "licence_id": "102216-N-000000-000",
+      "licence_id": "102216-N-343299-001",
       "account_id": "102216",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-24",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Non-Remote — Gaming Machine Technical Supplier",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102216",
-      "eligible": false,
-      "active": false,
-      "operator_licence": false
+      "eligible": true,
+      "active": true,
+      "operator_licence": false,
+      "start_date": "2026-12-23"
     },
     {
       "entity": "Knight Bet Limited ",
@@ -2586,7 +2587,7 @@
       "start_date": "2026-11-27"
     },
     {
-      "entity": "PLAY4CLUB LTD.",
+      "entity": "Play4Club Ltd",
       "licence_id": "102485-R-000000-000",
       "account_id": "102485",
       "status": "Pending",
@@ -2913,6 +2914,45 @@
       "eligible": false,
       "active": false,
       "operator_licence": false
+    },
+    {
+      "entity": "Nicholas Robert Stadler",
+      "licence_id": "102908-N-000000-000",
+      "account_id": "102908",
+      "status": "Pending",
+      "date": "2026-12-24",
+      "date_basis": "Register observed",
+      "scope": "Non-Remote — General Betting Limited",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102908",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
+    },
+    {
+      "entity": "Oddin.gg ",
+      "licence_id": "102909-R-000000-000",
+      "account_id": "102909",
+      "status": "Pending",
+      "date": "2026-12-24",
+      "date_basis": "Register observed",
+      "scope": "Remote — Gambling Software, Game Host (Casino)",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102909",
+      "eligible": false,
+      "active": false,
+      "operator_licence": false
+    },
+    {
+      "entity": "GETSET11 PRIVATE LIMITED",
+      "licence_id": "102910-R-000000-000",
+      "account_id": "102910",
+      "status": "Pending",
+      "date": "2026-12-24",
+      "date_basis": "Register observed",
+      "scope": "Remote — Linked Gambling Software, Pool Betting",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102910",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
     },
     {
       "entity": "Harbour Park Limited",
@@ -12533,29 +12573,31 @@
       "entity": "Leicester and Leicestershire Animal Aid Association",
       "licence_id": "028648-A-313899-005",
       "account_id": "28648",
-      "status": "Active",
-      "date": "2026-12-24",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2012-05-14",
+      "date_basis": "Activity start date in register",
       "scope": "Ancillary Remote — Society Lottery",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/28648",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": true,
-      "start_date": "2012-05-14"
+      "start_date": "2012-05-14",
+      "end_date": "2026-12-23"
     },
     {
       "entity": "Leicester and Leicestershire Animal Aid Association",
       "licence_id": "028648-N-310176-006",
       "account_id": "28648",
-      "status": "Active",
-      "date": "2026-12-24",
-      "date_basis": "Active activity observed in official register",
+      "status": "Surrendered",
+      "date": "2011-02-17",
+      "date_basis": "Activity start date in register",
       "scope": "Non-Remote — Society Lottery",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/28648",
-      "eligible": true,
-      "active": true,
+      "eligible": false,
+      "active": false,
       "operator_licence": true,
-      "start_date": "2011-02-17"
+      "start_date": "2011-02-17",
+      "end_date": "2026-12-23"
     },
     {
       "entity": "Gaiety (Clacton) Limited",
@@ -41199,7 +41241,7 @@
     },
     {
       "entity": "Joseph Beevers",
-      "licence_id": "057820-N-333332-006",
+      "licence_id": "057820-N-333332-007",
       "account_id": "57820",
       "status": "Active",
       "date": "2026-12-24",
@@ -46203,6 +46245,19 @@
       "start_date": "2025-11-05"
     },
     {
+      "entity": "Merkur Casino Entertainment UK Limited",
+      "licence_id": "062997-R-000000-000",
+      "account_id": "62997",
+      "status": "Pending",
+      "date": "2026-12-24",
+      "date_basis": "Register observed",
+      "scope": "Remote — Casino",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/62997",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
+    },
+    {
       "entity": "Champion's Choice Ltd",
       "licence_id": "063051-R-338004-002",
       "account_id": "63051",
@@ -50071,7 +50126,7 @@
     },
     {
       "entity": "S D Bets Limited",
-      "licence_id": "067329-N-341224-004",
+      "licence_id": "067329-N-341224-005",
       "account_id": "67329",
       "status": "Active",
       "date": "2026-12-24",
