@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-26",
   "checked_at": "2026-12-26",
-  "coverage": "The official exports list 2,627 business accounts and 4,514 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,626 business accounts and 4,512 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -19220,36 +19220,6 @@
       "active": true,
       "operator_licence": false,
       "start_date": "2014-02-18"
-    },
-    {
-      "entity": "Majestic Bingo Limited",
-      "licence_id": "036925-A-317830-008",
-      "account_id": "36925",
-      "status": "Surrendered",
-      "date": "2014-02-12",
-      "date_basis": "Activity start date in register",
-      "scope": "Ancillary Remote — Bingo",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/36925",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2014-02-12",
-      "end_date": "2023-12-26"
-    },
-    {
-      "entity": "Majestic Bingo Limited",
-      "licence_id": "036925-N-317829-010",
-      "account_id": "36925",
-      "status": "Surrendered",
-      "date": "2014-02-12",
-      "date_basis": "Activity start date in register",
-      "scope": "Non-Remote — Bingo",
-      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/36925",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true,
-      "start_date": "2014-02-12",
-      "end_date": "2023-12-26"
     },
     {
       "entity": "JPM Interactive Limited",
