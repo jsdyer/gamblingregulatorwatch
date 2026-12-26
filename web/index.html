@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="./actions.css?v=1">
   <link rel="preload" href="./register-art.webp" as="image">
   <link rel="preload" href="./data/edition.json" as="fetch" crossorigin>
-  <script type="module" src="./app.mjs?v=watch1"></script>
+  <link rel="stylesheet" href="./site-names.css">
+  <script type="module" src="./app.mjs?v=watch2"></script>
   <script defer src="/assets/tool-metrics.js" referrerpolicy="no-referrer"></script>
 </head>
 <body class="watch" data-no-coolcode-discovery data-tool-id="gamblingregulatorwatch">
@@ -57,6 +58,7 @@
   {{REGISTER_PICKER}}
   <div class="watch-meta">
     <p data-coolcode-commitments>No account or ads · <a href="https://coolcode.ca/about/#our-commitments">How CoolCode works</a></p>
+    <a id="fold-invite" href="#site-names" hidden>How many names are behind Alberta’s sites? ↓</a>
     <a href="./regulators/">All regulator profiles →</a>
   </div>
   <section class="routes" aria-label="Research guides">
@@ -78,6 +80,41 @@
     <div id="site-examples"></div>
     <section id="site-sources" aria-label="Sources for this website search" data-lists="{{HOST_LISTS}}" data-incomplete="{{HOST_INCOMPLETE}}" hidden></section>
     <a href="./records/warnings/">Browse the published warning lists</a>
+  </section>
+
+  <section id="site-names" data-saved="{{ALBERTA}}" aria-labelledby="fold-title" hidden>
+    <div class="fold-top">
+      <div><div class="eyebrow">Alberta · Site directory</div>
+        <h2 id="fold-title">How many different operators are named?</h2>
+      </div>
+      <label>Directory observed <select id="fold-day"></select></label>
+    </div>
+    <p id="fold-date"></p>
+    <div class="fold-controls" role="group" aria-label="Count by">
+      <button id="fold-rows" type="button">Count sites</button>
+      <button id="fold-groups" type="button">Group by operator name</button>
+    </div>
+    <div class="fold-board">
+      <div id="fold-reading" aria-live="polite" aria-atomic="true"></div>
+      <div id="fold-grid" aria-label="Choose a listing or group"></div>
+    </div>
+    <p id="fold-why"></p>
+    <div class="fold-inspect">
+      <label>See the sites listed under
+        <select id="fold-select"></select>
+      </label>
+      <button type="button" id="fold-next">Next shared name →</button>
+      <a id="fold-record" hidden>Open profile →</a>
+    </div>
+    <ul id="fold-list" aria-live="polite"></ul>
+    <details>
+      <summary>How to check this count</summary>
+      <p>Open the <a id="fold-source">Alberta iGaming Corporation directory</a> and look for “Operated by” on a site card.
+      We count each listing once, then group identical operator names exactly as saved. Different spellings stay separate.
+      This cannot establish common ownership, licence counts, current permission or market share. The directory can change after our observation.</p>
+      <p>Host names are shown as text. No gambling sites are contacted. Profile links open CoolCode’s latest saved records.</p>
+      <a href="./regulators/aglc/">Alberta source and coverage</a> · <a id="fold-link">Link to this selection</a>
+    </details>
   </section>
 
   <section id="actions" class="desk" aria-labelledby="actions-title" hidden></section>

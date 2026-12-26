@@ -375,6 +375,11 @@ def render(stage, ed):
     for option in ("operators_per_page", "actions_per_page", "suggestions", "suggested_regulators"):
         if type(explorer.get(option)) is not int or explorer[option] < 1:
             raise ValueError("Expected a positive integer for " + option)
+    # Freeze the worked example even as weekly listings change.
+    snapshot = read(ROOT/"config/alberta-sites.json")
+    if not snapshot["rows"] or any(not all(r.get(k) for k in ("name","entity","domain")) for r in snapshot["rows"]):
+        raise ValueError("Incomplete Alberta example")
+    html = html.replace("{{ALBERTA}}", e(json.dumps(snapshot, separators=(",", ":"))))
     html = html.replace("{{EXPLORER}}", e(json.dumps(explorer, separators=(",", ":"))))
     html = html.replace("{{FEATURE}}", featured_record)
     html = html.replace("{{COLLECTION}}", collection_overview(ed, status))

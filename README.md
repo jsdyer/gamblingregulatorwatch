@@ -3,6 +3,7 @@
 Explore public gambling licence and enforcement records by legal entity, trading name or authority. Choose a jurisdiction on the opening screen to inspect its sources and see which dates are available. Use **Compare regulators** to inspect the population, period and source behind a count. The operator and regulator directories also work with JavaScript disabled.
 
 <!-- coolcode:guide -->
+Group Alberta’s site listings by the operator name printed on each card. Select a square to see which other sites name that operator. Switch to the December 25 example to follow six listings back to one name, then open the linked evidence.
 Paste a website into the opening search to check exact hosts in the Alberta and Nevada register fields and in Malta and Tobique warning lists. Try an unlisted example and read **Where did we look?** to see how many rows were searched and when the records were saved. Open the list of registers to check separately for direct links, including iGaming Ontario’s site directory and Great Britain’s domain search. Compare the other examples to see how a listing differs from a warning. For a brand or company name, narrow matches by the jurisdiction counts and check the source date.
 
 Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites.
@@ -20,6 +21,12 @@ BML Group Limited’s Malta licence profile links to its historical corporate-re
 On the Tobique profile, type a legal name to see up to five matching entries above the calendar. Search ignores accents, spacing and punctuation. The table contains all matches and remains available without JavaScript. Name matching helps locate possible entries. Verify the company name and class with the Commission before interpreting a date. The separate warning list covers domains.
 
 Tobique-only holder summaries use the saved observation date and each class’s listed expiry. Where a profile has one observed Malta verification seal, its opening summary gives the seal status and observation date separately from any dated decision. Check the issuing authority for later changes.
+
+## Behind the Alberta site listings
+
+[Count the sites](https://coolcode.ca/gamblingregulatorwatch/?sites=2026-12-25#site-names) or [group the printed names](https://coolcode.ca/gamblingregulatorwatch/?sites=2026-12-25&count=names#site-names). The December 25, 2026 [AiGC directory](https://www.abigaming.ca/operators/registered-igaming-sites) capture has 53 site rows and 34 distinct operator names. Nine names cover 28 rows, while the remaining 25 names occur once. Six listings use Apollo Entertainment Ltd. The chart keeps different names separate, even when the profile directory groups related spellings. No parent ownership, licence total, market concentration or current permission follows from the display. The host names are plain text.
+
+The newest complete saved Alberta list appears by default. Choose the dated example to reproduce the comparison after a weekly update. The grid supports arrow keys and Enter. The selector reaches every group without stepping through every site. Links encode only public listing information. Profiles use the latest edition and may change after a snapshot.
 
 ## Reading the evidence
 
@@ -112,3 +119,8 @@ Search terms and filters are processed in the browser. The live CoolCode deploym
 The Friday source refresh checks the official Malta and Tobique warning lists independently. On a failed download or layout change, the previous list retains its original check date. The search runs locally over those saved lists.
 
 The operator directory filters legal names, licence references and authorities locally. The Malta page includes the same search within its selected records. Company profiles show separate source check dates, retained data warnings and official register links.
+
+
+### Maintaining the Alberta example
+
+Keep the checked rows in `config/alberta-sites.json` with their observation day and AiGC source URL. Copy only the entity, name and domain fields of verified Alberta licences from the same edition. Preserve the dated example when a fresh list arrives. The explorer reads the working list from the existing weekly import and attaches the current profile link only where a matching Alberta operator name remains. Compare every source tuple before changing the worked example. Run the tests and rebuild as above.

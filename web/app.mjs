@@ -1,3 +1,4 @@
+import {mountNames} from './site-names.mjs';
 import {websiteHost,normalize,indexRecord,matchDetails,chosenPair,pairURL} from "./lookup-model.mjs";
 import {setupFinder} from "./finder.mjs";
 import {startActions} from "./actions.mjs";
@@ -855,6 +856,7 @@ async function start() {
   element('load-status').hidden = true;
   element('operator-workspace').hidden = false;
   element('comparison-workspace').hidden = !sorted.length;
+  mountNames(operators, regulators.get('aglc'), element('authority-counts').dataset.retained.split(' ').includes('aglc'));
   enableWebsiteCheck();
   enableSearchShortcuts();
   findOperators();
@@ -864,7 +866,7 @@ async function start() {
     form.requestSubmit();
     return;
   }
-  if (['#regulators','#actions','#operators','#website-check'].includes(location.hash)) {
+  if (['#regulators','#actions','#operators','#website-check','#site-names'].includes(location.hash)) {
     document.querySelector(location.hash).scrollIntoView({block:'start'});
   }
   const slug = new URLSearchParams(location.search).get('operator');
