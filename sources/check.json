@@ -10,20 +10,20 @@
     "kahnawake": "2026-12-28T10:40:09+00:00",
     "tobique": "2026-12-28T10:40:09+00:00",
     "agco": "2026-12-28T10:40:09+00:00",
-    "ksa": "2026-12-24T04:03:36Z",
+    "ksa": "2026-12-28T12:39:08+00:00",
     "ukgc": "2026-12-28T10:40:09+00:00",
     "mga": "2026-12-28T10:40:09+00:00",
-    "cga": "2026-12-27T22:31:09+00:00",
+    "cga": "2026-12-28T12:41:47+00:00",
     "acma": "2026-12-23T08:05:37+00:00",
     "aglc": "2026-12-28T10:40:09+00:00",
-    "mgcb": "2026-12-24T04:01:39Z",
+    "mgcb": "2026-12-28T12:38:47+00:00",
     "ngc": "2026-12-28T10:40:09+00:00",
     "njccc": "2026-12-28T10:40:09+00:00"
   },
   "independent_checks": {
     "mgcb": {
       "kind": "direct",
-      "checked_at": "2026-12-24T04:01:39Z",
+      "checked_at": "2026-12-28T12:38:47+00:00",
       "note": "Independent Michigan verification matched all 15 saved register entries."
     },
     "acma": {
@@ -33,17 +33,30 @@
     },
     "ksa": {
       "kind": "direct",
-      "checked_at": "2026-12-24T04:03:36Z",
-      "note": "The Dutch register matched all 519 saved licence records. All 20 source documents for the selected enforcement decisions passed verification."
+      "checked_at": "2026-12-28T12:39:08+00:00",
+      "note": "The Dutch register matched all 519 saved licence records. The selected enforcement decisions passed verification."
+    },
+    "cga": {
+      "kind": "direct",
+      "checked_at": "2026-12-28T12:41:47+00:00",
+      "note": "Both Curaçao register PDFs matched the previously verified editions, including all 671 licence rows. The two individual certificate services returned HTTP 522 and remain unconfirmed."
     }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
   "failed_notice_indexes": [],
-  "failed_warning_lists": [
-    "domain warnings"
-  ],
+  "failed_warning_lists": [],
   "failed_certificate_checks": [
     "OGL/2023/174/0082",
     "OGL/2023/176/0095"
-  ]
+  ],
+  "independent_warning_check": {
+    "checked_at": "2026-12-28T12:40:38+00:00",
+    "previous_failures": [
+      "domain warnings"
+    ],
+    "items": {
+      "mga": 326,
+      "tobique": 191
+    }
+  }
 }
