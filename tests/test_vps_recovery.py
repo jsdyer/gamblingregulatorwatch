@@ -110,3 +110,61 @@ class IndependentSources(unittest.TestCase):
         self.pages = {vps.MGCB:MICHIGAN[:-5], vps.acma.EXPORT:b"[]", URL:b"denied"}
         with self.assertRaises(ValueError):
             self.collect()
+
+    def test_dutch_licences_and_enforcement_must_match_before_advancing(self):
+        current = json.loads((ROOT / "sources/ksa.json").read_bytes())
+        for key in ("checked_at", "observed_at"):
+            current[key] = AT[:10]
+        for row in current["licences"]:
+            row["date"] = AT[:10]
+        proof = vps.dutch_digest(current)
+        with patch.object(vps.ksa, "collect", return_value=current):
+            self.assertEqual(vps.netherlands(), proof)
+        old = json.loads(json.dumps(current))
+        old.update(checked_at=OLD, observed_at=OLD)
+        for record in old["licences"]:
+            record["date"] = OLD
+        self.write("ksa", old)
+        # Exercise rejected changes even in the presence of a correct second authority.
+        for changed in ("licences", "actions", "review", "extra"):
+            copy = json.loads(json.dumps(current))
+            if changed in ("licences", "actions"):
+                copy[changed][0]["entity"] += " revised"
+            bad = vps.dutch_digest(copy)
+            if changed == "review":
+                bad["review_sha256"] = "0" * 64
+            if changed == "extra":
+                bad["extra"] = True
+            with self.assertRaises(ValueError):
+                vps.apply({"ksa": bad, "mgcb": self.collect()["mgcb"]}, AT)
+            self.assertEqual(vps.read("ksa"), old)
+            self.assertEqual(vps.read("mgcb")["checked_at"], OLD)
+        before = vps.read("check")
+        vps.apply({"ksa": proof}, AT)
+        self.assertEqual(vps.read("ksa"), current)
+        status = vps.read("check")
+        self.assertEqual(status["source_checks"], {"ksa": AT})
+        for key in ("failed_sources", "last_attempt", "checked_at"):
+            self.assertEqual(status[key], before[key])
+        with self.assertRaises(ValueError):
+            vps.apply({"ksa": proof}, AT)
+
+    def test_outdated_roster_does_not_block_complete_independent_directory(self):
+        evidence = self.collect()
+        original = vps.read("cga")
+        day = "2026-11-29T00:00:00Z"
+        with self.assertRaises(ValueError):
+            vps.apply({**evidence, PERMIT:dict(evidence[PERMIT], extra="unexpected")}, day)
+        vps.apply(evidence, day)
+        self.assertEqual(vps.read("cga"), original)
+        check = vps.read("check")
+        self.assertEqual(check["source_checks"], {"mgcb":day, "acma":day})
+        self.assertEqual(check["failed_certificate_checks"], [PERMIT])
+        self.assertNotIn("certificate_verified_at", check)
+
+    def test_dutch_reader_accepts_only_pinned_decisions_and_public_register(self):
+        self.assertIn(vps.ksa.API, vps.KSA_URLS)
+        self.assertEqual(len(vps.KSA_URLS), len(vps.KSA_RECEIPTS)+1)
+        self.assertTrue(any(x.startswith("https://data.rechtspraak.nl/") for x in vps.KSA_URLS))
+        with self.assertRaises(ValueError):
+            vps.ksa.download("https://kansspelautoriteit.nl/other", None)

@@ -10,20 +10,20 @@
     "kahnawake": "2026-12-29T04:44:48+00:00",
     "tobique": "2026-12-29T04:44:48+00:00",
     "agco": "2026-12-29T04:44:48+00:00",
-    "ksa": "2026-12-28T12:39:08+00:00",
+    "ksa": "2026-12-29T06:56:46Z",
     "ukgc": "2026-12-29T04:44:48+00:00",
     "mga": "2026-12-29T04:44:48+00:00",
     "cga": "2026-12-28T22:41:30+00:00",
     "acma": "2026-12-23T08:05:37+00:00",
     "aglc": "2026-12-29T04:44:48+00:00",
-    "mgcb": "2026-12-28T12:38:47+00:00",
+    "mgcb": "2026-12-29T06:57:07Z",
     "ngc": "2026-12-29T04:44:48+00:00",
     "njccc": "2026-12-29T04:44:48+00:00"
   },
   "independent_checks": {
     "mgcb": {
       "kind": "direct",
-      "checked_at": "2026-12-28T12:38:47+00:00",
+      "checked_at": "2026-12-29T06:57:07Z",
       "note": "Independent Michigan verification matched all 15 saved register entries."
     },
     "acma": {
@@ -33,8 +33,8 @@
     },
     "ksa": {
       "kind": "direct",
-      "checked_at": "2026-12-28T12:39:08+00:00",
-      "note": "The Dutch register matched all 519 saved licence records. The selected enforcement decisions passed verification."
+      "checked_at": "2026-12-29T06:56:46Z",
+      "note": "The Dutch register matched all 519 saved licences. All 20 reviewed decision receipts matched."
     }
   },
   "checked_at": "2026-11-30T09:53:27+00:00",
