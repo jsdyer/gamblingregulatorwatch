@@ -4,6 +4,27 @@
     "checked_at": "2026-12-29",
     "items": [
       {
+        "host": "ryr0b.com",
+        "published_as": "https://www.ryr0b.com:11076/",
+        "date": "2026-12-29",
+        "status": "Published notice",
+        "evidence": "https://www.mga.org.mt/player-hub/unauthorised-urls/"
+      },
+      {
+        "host": "leo999d.bet",
+        "published_as": "https://leo999d.bet/",
+        "date": "2026-12-29",
+        "status": "Published notice",
+        "evidence": "https://www.mga.org.mt/player-hub/unauthorised-urls/"
+      },
+      {
+        "host": "jazzsports.ag",
+        "published_as": "https://jazzsports.ag/",
+        "date": "2026-12-29",
+        "status": "Published notice",
+        "evidence": "https://www.mga.org.mt/player-hub/unauthorised-urls/"
+      },
+      {
         "host": "lopocacasino.ch",
         "published_as": "https://lopocacasino.ch/",
         "date": "2026-12-15",
