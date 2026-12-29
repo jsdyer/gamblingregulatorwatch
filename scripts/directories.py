@@ -1,6 +1,7 @@
 """Readable, source-linked pages for the authority files and review inbox."""
 from html import escape
 from tobique import tobique_calendar
+from paused import pause_notice
 from cga_profile import certificate_panel
 from licence_fees import PATH as FEE_PATH
 from register_views import year_chart
@@ -129,7 +130,7 @@ def write_directories(stage, ed, checks, render_page, link, put, register_rows, 
         cards.append(f'<li>{link("./"+rid+"/",reg["name"])} — {enc(reg["jurisdiction"])}. {reg["licence_count"]:,} licence records and {reg["action_count"]:,} published enforcement records.</li>')
     desc = "Compare licence records, enforcement coverage, reporting periods and official sources."
     body = '<h1>Gambling regulators and their public records</h1><p>'+desc+'</p><p>'+link('../'+FEE_PATH,'Compare public licence fees')+'</p><ul>'+''.join(cards)+'</ul>'
-    put(stage/"regulators/index.html",render_page("regulators/","Gambling regulator records by jurisdiction",desc,body))
+    put(stage/"regulators/index.html",render_page("regulators/","Gambling regulator records by jurisdiction",desc,body + pause_notice()))
     return urls
 
 

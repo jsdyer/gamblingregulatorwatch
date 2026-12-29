@@ -44,7 +44,7 @@
   "data_info": {
     "mode": "snapshot",
     "cadence": "Weekly",
-    "detail": "Weekly register checks cover Canadian operators and selected international directories. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
+    "detail": "Weekly register checks cover Canadian operators and selected international directories. Tobique licence and warning checks are paused. Alberta and the three U.S. states have listings only. Enforcement, fee schedules and accounts have separate coverage and dates.",
     "probes": [
       {
         "label": "Latest source snapshot",
@@ -89,10 +89,6 @@
     {
       "path": "licence-fees/",
       "title": "Compare online gambling licence costs and annual fees"
-    },
-    {
-      "path": "regulators/tobique/",
-      "title": "Look up Tobique gaming licence holders by expiry month"
     },
     {
       "path": "records/carrer-n-v-ef16f8d7ed/",

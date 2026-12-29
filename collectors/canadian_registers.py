@@ -1,6 +1,6 @@
 """Refresh one reviewed file's public licence register, leaving its decisions untouched.
 
-From the repository root run e.g. python collectors/canadian_registers.py tobique.
+From the repository root run e.g. python collectors/canadian_registers.py kahnawake.
 Add --input /path/to/register.html --observed YYYY-MM-DD to replay a saved edition.
 For Ontario, both the operator and site totals must match the directory header.
 Uses lxml for Ontario's grouped operator cards. Dates are UTC. A failed download or parse never replaces data.
@@ -191,6 +191,8 @@ def main():
     cli.add_argument('--input', type=Path)
     cli.add_argument('--observed', type=date.fromisoformat)
     args = cli.parse_args()
+    if args.authority in json.loads((ROOT / 'config/paused-regulators.json').read_text()):
+        cli.error(f'Register collection paused for {args.authority}')
     if args.input and not args.observed:
         cli.error('Saved files require their original --observed date')
     observed = (args.observed or datetime.now(timezone.utc).date()).isoformat()

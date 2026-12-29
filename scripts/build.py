@@ -7,7 +7,8 @@ import json
 import shutil
 from tempfile import TemporaryDirectory
 from xml.etree import ElementTree as ET
-from model import ROOT, load_edition, read, url
+from model import PAUSED, ROOT, load_edition, read, url
+from paused import pause_notice, paused_pages, split_receipts
 from search_metadata import add_search_metadata
 from warning_pages import render_warnings
 import revenue
@@ -299,7 +300,10 @@ def render(stage, ed):
     if not ed["operators"] or not ed["built_at"]:
         raise ValueError("A dated, populated edition is required")
     regs = {r["id"]:r for r in ed["regulators"]}
-    shutil.copytree(ROOT/"web",stage,dirs_exist_ok=True)
+    if set(regs).intersection(PAUSED):
+        raise ValueError("Paused sources cannot appear in a live edition")
+    excluded = shutil.ignore_patterns(*(rid+".js" for rid in PAUSED))
+    shutil.copytree(ROOT/"web",stage,dirs_exist_ok=True,ignore=excluded)
     dump(stage/"data/edition.json",ed)
     status = dict(edition_date=ed["built_at"], **ed["stats"])
     check = ROOT/"sources/check.json"
@@ -320,6 +324,8 @@ def render(stage, ed):
                     raise ValueError("Old CGA observation attached to the wrong edition")
             status["cga_register"] = dict(edition=regs["cga"]["source_versions"]["licences"]["as_of"],
                                            rows=len(permits), distinct=len({l["licence_id"] for l in permits}))
+    warnings = read(ROOT/"sources/warnings.json")
+    split_receipts(status, warnings)
     dump(stage/"data/status.json",status)
     register_rows = licence_rows(ed["operators"])
     schedules = read(ROOT/"config/licence-fees.json")
@@ -335,7 +341,6 @@ def render(stage, ed):
     pages = ["", "records/", FEE_PATH, revenue.PATH, duty.PATH] + write_directories(
         stage,ed,status,shell,link,put,register_rows,schedules,accounts)
     inbox = ROOT/"sources/notice-index.json"
-    warnings = read(ROOT/"sources/warnings.json")
     dump(stage/"data/warnings.json", warnings)
     pages.extend(render_warnings(stage,warnings,shell,link,put))
     more = link("./records/warnings/","Check a website against published domain warnings")+" · "+link("./regulators/","Browse regulator profiles")
@@ -381,6 +386,7 @@ def render(stage, ed):
         raise ValueError("Incomplete Alberta example")
     html = html.replace("{{ALBERTA}}", e(json.dumps(snapshot, separators=(",", ":"))))
     html = html.replace("{{EXPLORER}}", e(json.dumps(explorer, separators=(",", ":"))))
+    html = html.replace("{{PAUSED}}", pause_notice())
     html = html.replace("{{FEATURE}}", featured_record)
     html = html.replace("{{COLLECTION}}", collection_overview(ed, status))
     # Keep the expected lists available when the separate warning file cannot load.
@@ -428,7 +434,8 @@ def render(stage, ed):
     body = (f'<h1>Gambling operator records</h1><p>Find licence entries and regulatory decisions for {len(ops):,} named entities. '
             'Each authority has its own coverage and check date. Verify current status with the official register.</p>'
             f'<p>{link("./warnings/","Search regulator domain warnings")} · {link("../#operators","Explore decisions")} · {link("../#coverage","Read the coverage notes")}</p>'
-            + operator_directory(ops, regs, link, "./"))
+            + pause_notice() + operator_directory(ops, regs, link, "./"))
+    paused_pages(stage, ops, shell, put)
     put(stage/"records/index.html",shell("records/","Gambling licence lookup by company or licence number",
         "Filter published gambling records by legal name, licence number or regulator. Check dated decisions and follow links to the official registers.",body))
     root = ET.Element("urlset",xmlns="http://www.sitemaps.org/schemas/sitemap/0.9")

@@ -30,7 +30,7 @@ jobs:
           refresh=true
           if [[ "$GITHUB_EVENT_NAME" == push && "$BEFORE" != 0000000000000000000000000000000000000000 ]]; then
             git fetch --no-tags --depth=1 origin "$BEFORE"
-            changes=$(git diff --name-only "$BEFORE" HEAD -- collectors/ config/regulators.json scripts/refresh.py)
+            changes=$(git diff --name-only "$BEFORE" HEAD -- collectors/ config/regulators.json config/paused-regulators.json scripts/refresh.py)
             if [[ -z "$changes" ]]; then refresh=false; fi
           fi
           echo "refresh=$refresh" >> "$GITHUB_OUTPUT"

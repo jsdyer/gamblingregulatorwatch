@@ -50,7 +50,10 @@ def refresh():
     path = ROOT/"sources/warnings.json"
     edition = json.loads(path.read_text()) if path.exists() else {}
     failures = []
+    paused = json.loads((ROOT/"config/paused-regulators.json").read_text())
     for rid, url in SOURCES.items():
+        if rid in paused:
+            continue  # Preserve the saved list and its original check date.
         try:
             req = Request(url, headers={"User-Agent":"CoolCode regulatory record index (+https://coolcode.ca/)"})
             with urlopen(req,timeout=45) as response:

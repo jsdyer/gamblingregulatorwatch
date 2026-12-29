@@ -8,16 +8,20 @@ import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from model import ROOT, edition, read
+from model import PAUSED, ROOT, active_regulators, edition, read
 from cga_profile import certificate_receipt
 
 
 def collect(regulator):
+    if regulator in PAUSED:
+        raise ValueError(f"Register collection paused for {regulator}")
     filename = regulator + ".json"
     with TemporaryDirectory() as directory:
         work = Path(directory)
         shutil.copytree(ROOT/"collectors", work/"collectors",ignore=shutil.ignore_patterns("__pycache__"))
         (work/"sources").mkdir()
+        (work/"config").mkdir()
+        shutil.copy2(ROOT/"config/paused-regulators.json", work/"config")
         cached = ROOT/"sources"/filename
         captured = work/"sources"/filename
         shutil.copy2(cached, captured)
@@ -48,7 +52,7 @@ def collect(regulator):
 
 
 def main():
-    regulators = read(ROOT/"config/regulators.json")
+    regulators = active_regulators(ROOT)
     with ThreadPoolExecutor(max_workers=3) as pool:
         results = dict(pool.map(collect, regulators))
     if not any(results.values()):

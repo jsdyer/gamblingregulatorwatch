@@ -26,6 +26,8 @@ class QuietHandler(SimpleHTTPRequestHandler):
 def main():
     dist = ROOT / "dist"
     edition = json.loads((dist / "data/edition.json").read_text(encoding="utf-8"))
+    warnings = json.loads((dist / "data/warnings.json").read_text())
+    list_count = len(warnings)
     operators = edition["operators"]
     regulators = edition["regulators"]
     assert operators and regulators
@@ -151,8 +153,8 @@ def main():
                     sources = page.locator("#site-sources")
                     expect(sources).to_contain_text(f"of {len(regulators)} registers")
                     expect(sources.locator('tr[data-kind="Register"]')).to_have_count(len(regulators))
-                    expect(sources.locator('tr[data-kind="Warning list"]')).to_have_count(2)
-                    expect(sources).to_contain_text("2 of 2 warning lists")
+                    expect(sources.locator('tr[data-kind="Warning list"]')).to_have_count(list_count)
+                    expect(sources).to_contain_text(f"{list_count} of {list_count} warning list")
                     sources.locator("summary").first.click()
                     britain = sources.locator('tr[data-authority="ukgc"]')
                     expect(britain).to_contain_text("Not searched")
@@ -169,8 +171,8 @@ def main():
                     page.get_by_role("button",name="Try a register entry").click()
                     expect(page.locator("#site-result")).to_contain_text("Warning lists unavailable")
                     expect(page.locator("#site-result")).not_to_contain_text("0 warning matches")
-                    expect(sources.locator('tr[data-kind="Warning list"] b')).to_have_text(["Unavailable", "Unavailable"])
-                    expect(sources.locator('tr[data-kind="Warning list"] a')).to_have_count(2)
+                    expect(sources.locator('tr[data-kind="Warning list"] b')).to_have_text(["Unavailable"] * list_count)
+                    expect(sources.locator('tr[data-kind="Warning list"] a')).to_have_count(list_count)
                     expect(page.locator("#site-result")).to_contain_text("Official listing")
                     page.unroute("**/data/warnings.json")
                     page.reload()

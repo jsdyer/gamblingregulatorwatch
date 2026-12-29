@@ -4,11 +4,32 @@ from lxml import html
 from xml.etree import ElementTree as ET
 from urllib.parse import urlsplit
 import json
+import re
+from model import PAUSED, read, edition
 root=Path(__file__).resolve().parents[1]/"dist"
 site="https://coolcode.ca/gamblingregulatorwatch/"
 ed=json.loads((root/"data/edition.json").read_text())
 sitemap=[item.text for item in ET.parse(root/"sitemap.xml").findall('.//{*}loc')]
 assert len(sitemap)==len(set(sitemap))
+if "tobique" in PAUSED:
+ status=read(root/"data/status.json")
+ assert status["paused_sources"]["tobique"]["homepage"] == "https://thetgc.ca/"
+ assert "tobique" not in status["source_checks"] and "tobique" not in read(root/"data/warnings.json")
+ assert all(reg["id"] != "tobique" for reg in ed["regulators"])
+ assert not (root/"tobique.js").exists()
+ archive = edition([read(root.parent/"sources/tobique.json")], read(root.parent/"sources/identities.json"))
+ live = {op["slug"] for op in ed["operators"]}
+ paths = ["regulators/tobique/", "records/warnings/tobique/"]
+ paths.extend("records/"+op["slug"]+"/" for op in archive["operators"] if op["slug"] not in live)
+ for path in paths:
+  doc = html.fromstring((root/path/"index.html").read_text())
+  assert site+path not in sitemap and doc.xpath('//meta[@name="robots" and @content="noindex"]'), path
+  assert doc.xpath('//a[@href="https://thetgc.ca/"]'), path
+ for path in root.rglob("*"):
+  if path.suffix in {".json", ".html", ".js", ".mjs", ".xml"}:
+   text = path.read_text()
+   if "thetgc.ca" in text:
+    assert not re.search(r"""thetgc\.ca(?!/["'])""", text, re.I), path
 # Individual profiles can be opened directly, including ones outside the sitemap.
 icon = root / "favicon.svg"
 assert icon.is_file() and ET.parse(icon).getroot().tag == "{http://www.w3.org/2000/svg}svg"

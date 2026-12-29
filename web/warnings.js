@@ -109,7 +109,7 @@ async function enableLookup() {
       }
     }
     title.textContent = found ? found+" exact "+(found===1?"match":"matches")+" for "+host :
-      "No exact published host match for "+host+" in these saved lists.";
+      "No exact published host match for "+host+" in the saved warnings.";
   });
   input.addEventListener("input",clear);
   reset.onclick = () => { clear(); form.reset(); input.focus(); };
@@ -119,5 +119,5 @@ async function enableLookup() {
 
 if (table) browseList();
 else enableLookup().catch(() => {
-  output.textContent = "The combined search is unavailable. Filter either saved list below.";
+  output.textContent = "The search is unavailable. Browse saved warnings below.";
 });

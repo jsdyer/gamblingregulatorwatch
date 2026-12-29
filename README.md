@@ -4,11 +4,11 @@ Explore public gambling licence and enforcement records by legal entity, trading
 
 <!-- coolcode:guide -->
 Group Alberta’s site listings by the operator name printed on each card. Select a square to see which other sites name that operator. Switch to the December 25 example to follow six listings back to one name, then open the linked evidence.
-Paste a website into the opening search to check exact hosts in the Alberta and Nevada register fields and in Malta and Tobique warning lists. Try an unlisted example and read **Where did we look?** to see how many rows were searched and when the records were saved. Open the list of registers to check separately for direct links, including iGaming Ontario’s site directory and Great Britain’s domain search. Compare the other examples to see how a listing differs from a warning. For a brand or company name, narrow matches by the jurisdiction counts and check the source date.
+Paste a website into the opening search to check exact hosts in the Alberta and Nevada register fields and in Malta’s warning list. Try an unlisted example and read **Where did we look?** to see how many rows were searched and when the records were saved. Open the list of registers to check separately for direct links, including iGaming Ontario’s site directory and Great Britain’s domain search. Compare the other examples to see how a listing differs from a warning. For a brand or company name, narrow matches by the jurisdiction counts and check the source date.
 
 Start in Alberta with a site or host name to find the operator named by Alberta iGaming Corporation. Michigan pairs casinos with platforms, Nevada lists interactive operators and New Jersey distinguishes physical hotel licensees from internet affiliates. Follow the separate New Jersey link to verify approved online sites.
 Search by legal entity, trading name or a published licence number. Try OGL/2023/174/0082 with its slashes. Choose a jurisdiction and select Find operators here to narrow the directory, or show only operators with published actions when available. A profile links each licence and published action to its issuing authority. Compare the coverage and dates before interpreting repeat cases or documented revocation intervals.
-Choose a month in the Tobique expiry calendar and filter its holder rows by licence class or company. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number.
+Tobique licence and warning checks are paused. For current information, visit the Tobique Gaming Commission homepage linked in the tool. For a Curaçao operator, the record timeline distinguishes the issue date, listed expiry, effective decisions and the dated register that reports them. Use the linked source to check the licence number.
 Compare public fees in Alberta, Ontario, Kahnawà:ke, Michigan, Nevada, New Jersey, Curaçao, Malta and Great Britain. Change the number of years to see when Nevada charges again and how New Jersey credits the deposit. Other examples vary site counts, permits or gaming revenue. Company records do not disclose invoices.
 Explore annual accounts for Ontario, Malta and Great Britain. Switch each breakdown to shares per hundred to see where the money comes from.
 Try UK Remote Gaming Duty on a fictional casino. Change the prizes or an earlier loss to see how the April 2026 rate change affects the amount due.
@@ -18,9 +18,7 @@ On the Great Britain, Ontario, Kahnawà:ke and Australian authority pages, use *
 
 BML Group Limited’s Malta licence profile links to its historical corporate-registry entry in ICIJ and to the [CoolCode Field Note on Canadian connections in offshore records](https://coolcode.ca/field-notes/reading-offshore-records/). Corporate-registry appearances are stored separately from enforcement data.
 
-On the Tobique profile, type a legal name to see up to five matching entries above the calendar. Search ignores accents, spacing and punctuation. The table contains all matches and remains available without JavaScript. Name matching helps locate possible entries. Verify the company name and class with the Commission before interpreting a date. The separate warning list covers domains.
-
-Tobique-only holder summaries use the saved observation date and each class’s listed expiry. Where a profile has one observed Malta verification seal, its opening summary gives the seal status and observation date separately from any dated decision. Check the issuing authority for later changes.
+Where a profile has one observed Malta verification seal, its opening summary gives the seal status and observation date separately from any dated decision. Check the issuing authority for later changes.
 
 ## Behind the Alberta site listings
 
@@ -48,7 +46,7 @@ A separate review can appear in `sources/check.json` under `independent_checks`.
 | Authority | Automatic register coverage | Enforcement coverage |
 | --- | --- | --- |
 | Kahnawà:ke Gaming Commission | Public interactive permit-holder directory | Selected notices with documented procedural stages |
-| Tobique Gaming Commission | Published B2B and B2C licence list with expiry | Named-entity cases only where supported by a decision |
+| [Tobique Gaming Commission](https://thetgc.ca/) | Paused since 29 December 2026 | Excluded from current searches |
 | AGLC / Alberta | AiGC site listings, published hosts and operator credits | Listings only |
 | Michigan Gaming Control Board | Casino headings, tribes where listed, platforms and authorized activities | Listings only |
 | Nevada Gaming Commission | Interactive gaming operator listings | Listings only |
@@ -110,7 +108,7 @@ The [licence fee comparison](https://coolcode.ca/gamblingregulatorwatch/licence-
 
 Regulator IDs live in `config/regulators.json`. Add the source definition, reviewed receipts and importer together. Use the exact legal name in each underlying document. Keep publication, observation, decision, effective and expiry dates separate. Store confirmed name variations with independent official receipts in `sources/identities.json`. Add a corroborated jurisdiction pair to `config/foreign-matches.json` with evidence from both authorities. Business names in search results are navigation aids.
 
-The opening register picker derives counts and source dates from the selected authority. Its charts open on the authority profile. Tobique groups listed expiries by month and class; a holder can have both B2B and B2C entries. Curaçao groups explicit roster expiry dates by year and keeps entries with no listed date separate. The Netherlands uses the published end of each permission term. Expand a year on either profile to inspect every included holder, status and source. Great Britain's activity end dates describe a separate event and are excluded from expiry charts. For other sources without a per-licence expiry field, the authority profile describes the available records. Curaçao operator timelines preserve separate issue, expiry, action and register dates. The homepage links matching `use_cases` from `tool.json` and includes those named profiles in the sitemap when their underlying records are present.
+The opening register picker derives counts and source dates from the selected authority. Its charts open on the authority profile. Curaçao groups explicit roster expiry dates by year and keeps entries with no listed date separate. The Netherlands uses the published end of each permission term. Expand a year on either profile to inspect every included holder, status and source. Great Britain's activity end dates describe a separate event and are excluded from expiry charts. For other sources without a per-licence expiry field, the authority profile describes the available records. Curaçao operator timelines preserve separate issue, expiry, action and register dates. The homepage links matching `use_cases` from `tool.json` and includes those named profiles in the sitemap when their underlying records are present.
 
 Set `eligible` explicitly on an action after verifying its outcome. Reuse its `case_id` across all stages of a proceeding. Set `foreign_penalty` only on qualifying sanctions. Give a current licence observation its `date_basis`, any earlier official `status_as_of`, and its activity/scope. Supplier-only licences are excluded from an operating-licence finding. Include start and end dates for measured intervals only when the source supports both. Keep source-language receipts with every observation.
 
@@ -118,7 +116,15 @@ The build creates static paths under `records/` for the named entities. The chil
 
 Search terms and filters are processed in the browser. The live CoolCode deployment uses the shared aggregate tool counter. See the operator's source record to verify a specific question or report a correction through the site's issue link.
 
-The Friday source refresh checks the official Malta and Tobique warning lists independently. On a failed download or layout change, the previous list retains its original check date. The search runs locally over those saved lists.
+The Friday source refresh checks Malta’s official warning list. On a failed download or layout change, the previous list retains its original check date. Searches run locally over the saved warnings.
+
+### Paused checks
+
+Since 29 December 2026, `config/paused-regulators.json` excludes Tobique from scheduled and manual register imports, warning checks, live searches, downloads and the sitemap. Old regulator, warning and holder-only URLs show a noindex notice linking to the Commission homepage. Shared company profiles still show evidence from active authorities. The recovery job only accepts its existing, unrelated source allowlist.
+
+Keep `sources/tobique.json`, the Tobique portions of `sources/warnings.json`, `sources/identities.json` and `sources/check.json`, and all previous editions. A successful refresh elsewhere never advances the suspended check dates. The public status file reports the last saved dates separately under `paused_sources.tobique`.
+
+To resume after review, remove the pause entry, update the coverage text, guide, tests and use cases, then verify a fresh register and warning list before publishing. Leave the source in `config/regulators.json` while paused.
 
 The operator directory filters legal names, licence references and authorities locally. The Malta page includes the same search within its selected records. Company profiles show separate source check dates, retained data warnings and official register links.
 

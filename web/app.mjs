@@ -685,7 +685,7 @@ function enableWebsiteCheck() {
   }).then(data=>{
     warnings=data || null;
     const usable=websiteCoverage(edition.regulators,sites,retained,expected,warnings,'').lists.filter(row=>row.scanned);
-    const list=usable.find(row=>row.id==='tobique') || usable[0];
+    const list=usable[0];
     if (list) example('Try a published warning',websiteHost(warnings[list.id].items.find(item=>websiteHost(item.host)).host),'example-warning');
     show();
   }).catch(()=>{warnings=null;show();});

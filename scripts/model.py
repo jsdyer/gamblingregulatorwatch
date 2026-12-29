@@ -15,6 +15,13 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+PAUSED = read(ROOT / "config/paused-regulators.json")
+
+
+def active_regulators(root):
+    return [rid for rid in read(root / "config/regulators.json") if rid not in PAUSED]
+
+
 def key(value):
     return " ".join(unicodedata.normalize("NFC", value).casefold().split())
 
@@ -159,9 +166,14 @@ def edition(sources, identities=(), foreign_matches=()):
 
 def load_edition():
     directory = ROOT / "sources"
-    ids = read(ROOT / "config/regulators.json")
+    ids = active_regulators(ROOT)
     sources = [read(directory / (i + ".json")) for i in ids]
     if [s["id"] for s in sources] != ids:
         raise ValueError("Source IDs and configured filenames must agree")
     alias_file = directory / "identities.json"
-    return edition(sources, read(alias_file) if alias_file.exists() else [],read(ROOT/"config/foreign-matches.json"))
+    # Keep historical cross-register receipts in the archive, out of current profiles.
+    identities = read(alias_file) if alias_file.exists() else []
+    paused_hosts = {urlsplit(entry["homepage"]).hostname for entry in PAUSED.values()}
+    identities = [row for row in identities
+                  if not any(urlsplit(link).hostname in paused_hosts for link in row["urls"])]
+    return edition(sources, identities, read(ROOT/"config/foreign-matches.json"))

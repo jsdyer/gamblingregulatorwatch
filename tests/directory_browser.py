@@ -25,7 +25,11 @@ def check_directory(page, base):
         expect(page.locator("#evidence-filter")).to_have_value("")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
         page.set_viewport_size({"width": 320, "height": 800})
-        page.goto(base + "records/warnings/tobique/")
+        for path in ("regulators/tobique/", "records/warnings/tobique/"):
+            page.goto(base + path)
+            expect(page.locator(".pause-notice a")).to_have_attribute("href", "https://thetgc.ca/")
+            expect(page.locator("#warning-table, #calendar-title")).to_have_count(0)
+        page.goto(base + "records/warnings/mga/")
         page.wait_for_selector("#warning-host")
         rows = page.locator("#warning-table tbody tr")
         host = rows.first.get_attribute("data-host")
@@ -53,7 +57,7 @@ def check_directory(page, base):
         address = page.url
         page.fill("#warning-host", "https://www." + host + "/my-account?secret=123")
         page.press("#warning-host", "Enter")
-        expect(page.locator("#warning-results article").filter(has_text="Tobique Gaming Commission")).to_have_count(len(matches))
+        expect(page.locator("#warning-results article").filter(has_text="Malta Gaming Authority")).to_have_count(len(matches))
         assert "secret" not in page.inner_text("#warning-results") and address == page.url
         assert "secret" not in page.input_value("#warning-host")
         page.fill("#warning-host", "absent.example.invalid")

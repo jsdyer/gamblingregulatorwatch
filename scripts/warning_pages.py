@@ -1,5 +1,6 @@
 """Render the published URL lists for reading and exact-host lookup."""
 from html import escape
+from paused import pause_notice
 
 
 def render_warnings(stage, sources, shell, link, put):
@@ -54,7 +55,7 @@ def render_warnings(stage, sources, shell, link, put):
                     options("status","Listing","All listings",values))
         body = ('<div class="warning-page"><h1>'+name+' domain warnings</h1><p>'+text+' Checked '+checked+'. '
                 +link(source["source"],"Original warning list")+'</p><p>A missing match cannot establish licence status. '
-                +link("../","Search both warning lists")+'</p>'
+                +link("../","Search warnings by domain")+'</p>'
                 +lookup_form(controls)+
                 f'<div class="directory-guide"><p id="warning-results" role="status">{count:,} published entries.</p>'
                 '<a class="directory-top" href="#warning-host" hidden>Back to filters ↑</a></div>'
@@ -62,10 +63,10 @@ def render_warnings(stage, sources, shell, link, put):
                 +'</th><th>Listing</th><th>Source</th></tr></thead><tbody>'+''.join(rows)+'</tbody></table>'
                 '<script type="module" src="../../../warnings.js?v=2"></script></div>')
         put(stage/url/"index.html",shell(url,name+" domain warnings",text,body))
-    desc = "Look up a gambling website in the published Tobique and Malta warning lists. See the dates, listing status and links to the regulators."
-    body = ('<div class="warning-page"><h1>Does a regulator list this gambling website?</h1><p>'+desc+'</p>'+lookup_form()+
+    desc = "Look up an exact domain in published gambling warnings. Check the date, listing status and link to the regulator’s original notice."
+    body = ('<div class="warning-page"><h1>Does a regulator list this gambling website?</h1><p>'+desc+'</p>'+pause_notice()+lookup_form()+
             '<div id="warning-results" role="status"></div>'+safety+
-            '<h2>Browse the published lists</h2><ul class="warning-lists">'+''.join(nav)+'</ul>'
+            '<h2>Browse by regulator</h2><ul class="warning-lists">'+''.join(nav)+'</ul>'
             '<script type="module" src="../../warnings.js?v=2"></script></div>')
     put(stage/path/"index.html",shell(path,"Gambling website licence warnings by domain",desc,body))
     return pages
