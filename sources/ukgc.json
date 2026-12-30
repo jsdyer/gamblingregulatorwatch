@@ -839,7 +839,7 @@
     },
     {
       "entity": "MICHAEL CANNON LIMITED",
-      "licence_id": "100874-A-342186-002",
+      "licence_id": "100874-A-342186-003",
       "account_id": "100874",
       "status": "Active",
       "date": "2026-12-30",
@@ -853,7 +853,7 @@
     },
     {
       "entity": "MICHAEL CANNON LIMITED",
-      "licence_id": "100874-N-342185-005",
+      "licence_id": "100874-N-342185-006",
       "account_id": "100874",
       "status": "Active",
       "date": "2026-12-30",
@@ -2137,29 +2137,31 @@
     },
     {
       "entity": "Dogs Trust Lotteries Limited",
-      "licence_id": "102062-N-000000-000",
+      "licence_id": "102062-N-343315-001",
       "account_id": "102062",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-30",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Non-Remote — Society Lottery",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102062",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-29"
     },
     {
       "entity": "Dogs Trust Lotteries Limited",
-      "licence_id": "102062-R-000000-000",
+      "licence_id": "102062-R-343314-001",
       "account_id": "102062",
-      "status": "Pending",
+      "status": "Active",
       "date": "2026-12-30",
-      "date_basis": "Register observed",
+      "date_basis": "Active activity observed in official register",
       "scope": "Remote — Society Lottery",
       "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/102062",
-      "eligible": false,
-      "active": false,
-      "operator_licence": true
+      "eligible": true,
+      "active": true,
+      "operator_licence": true,
+      "start_date": "2026-12-29"
     },
     {
       "entity": "Apple Photo Booths UK Limited",
@@ -55410,7 +55412,7 @@
   ],
   "denominator": {
     "label": "Active operating accounts with a published operating decision in the preceding 365 days",
-    "denominator": 2138,
+    "denominator": 2139,
     "numerator": 27,
     "action_count": 27,
     "action_label": "Published operating decisions for accounts in this active cohort",
