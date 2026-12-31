@@ -7,7 +7,7 @@
   "listing_label": "Interactive gaming listings",
   "lookup": "Which interactive gaming operators does Nevada list?",
   "coverage": "Each row pairs the listed brand and company. This narrow directory excludes the broader population of physical casinos and sports books. A listed website does not establish which services are operating today.",
-  "checked_at": "2026-12-30",
+  "checked_at": "2026-12-31",
   "licences": [
     {
       "entity": "South Point Poker LLC",
@@ -15,7 +15,7 @@
       "domain": "realgaming.com",
       "status": "Listed interactive gaming operator",
       "scope": "Published host · realgaming.com",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "date_basis": "observed",
       "url": "https://www.gaming.nv.gov/gaming-commission/online-gaming"
     },
@@ -25,7 +25,7 @@
       "domain": "www.wsop.com",
       "status": "Listed interactive gaming operator",
       "scope": "Published host · www.wsop.com",
-      "date": "2026-12-30",
+      "date": "2026-12-31",
       "date_basis": "observed",
       "url": "https://www.gaming.nv.gov/gaming-commission/online-gaming"
     }
@@ -33,8 +33,8 @@
   "actions": [],
   "source_versions": {
     "licences": {
-      "observed": "2026-12-30",
-      "sha256": "7cb1b286109993608babb72cf2db642c99146c317d031f70d8ac0d9b1f8ca2b0"
+      "observed": "2026-12-31",
+      "sha256": "1fd0ca6c362f2d7d5eced753ed00af3544e8301be174326a49c8aac9a482afaf"
     }
   }
 }
