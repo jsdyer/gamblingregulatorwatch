@@ -7,7 +7,7 @@
   "enforcement_url": "https://www.gamblingcommission.gov.uk/public-register/regulatory-actions/full",
   "observed_at": "2026-12-31",
   "checked_at": "2026-12-31",
-  "coverage": "The official exports list 2,625 business accounts and 4,511 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
+  "coverage": "The official exports list 2,625 business accounts and 4,513 licence-activity rows. Rows sharing a licence number, account, status, type and activity dates are grouped. Status applies to the listed activity. The action register contains 141 entries. 102 operating-account sanctions or settlements are included, plus 6 separately identified historical notices. Personal licence decisions are excluded. A retained action register and historical selection are not a complete enforcement history; settlement payments and penalties are distinct.",
   "licences": [
     {
       "entity": "Digital Gaming Solutions Limited",
@@ -765,6 +765,19 @@
       "active": true,
       "operator_licence": true,
       "start_date": "2026-04-13"
+    },
+    {
+      "entity": "Clobet Limited",
+      "licence_id": "100831-R-000000-000",
+      "account_id": "100831",
+      "status": "Pending",
+      "date": "2026-12-31",
+      "date_basis": "Register observed",
+      "scope": "Remote — Pool Betting",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/100831",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
     },
     {
       "entity": "Clobet Limited",
@@ -22608,6 +22621,19 @@
     },
     {
       "entity": "Fitzdares Limited",
+      "licence_id": "000400-R-000000-000",
+      "account_id": "400",
+      "status": "Pending",
+      "date": "2026-12-31",
+      "date_basis": "Register observed",
+      "scope": "Remote — Betting Intermediary",
+      "url": "https://www.gamblingcommission.gov.uk/public-register/business/detail/400",
+      "eligible": false,
+      "active": false,
+      "operator_licence": true
+    },
+    {
+      "entity": "Fitzdares Limited",
       "licence_id": "000400-R-103839-030",
       "account_id": "400",
       "status": "Active",
@@ -25571,7 +25597,7 @@
     },
     {
       "entity": "Rendezvous Amusements Limited",
-      "licence_id": "043699-N-322625-006",
+      "licence_id": "043699-N-322625-007",
       "account_id": "43699",
       "status": "Active",
       "date": "2026-12-31",
@@ -44753,7 +44779,7 @@
     },
     {
       "entity": "Clarkson Bell Ltd",
-      "licence_id": "061486-R-336626-004",
+      "licence_id": "061486-R-336626-005",
       "account_id": "61486",
       "status": "Active",
       "date": "2026-12-31",
@@ -44767,7 +44793,7 @@
     },
     {
       "entity": "Clarkson Bell Ltd",
-      "licence_id": "061486-R-336626-004",
+      "licence_id": "061486-R-336626-005",
       "account_id": "61486",
       "status": "Active",
       "date": "2026-12-31",
